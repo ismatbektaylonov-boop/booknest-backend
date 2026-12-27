@@ -3,6 +3,8 @@ import { APP_FILTER, APP_PIPE } from '@nestjs/core';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ApolloDriver, type ApolloDriverConfig } from '@nestjs/apollo';
 import { GraphQLModule } from '@nestjs/graphql';
+import type { Request, Response } from 'express';
+import { AuthModule } from './auth/auth.module.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { validateEnvironment, type Environment } from './config/environment.js';
@@ -13,27 +15,52 @@ import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true, validate: validateEnvironment }),
+    ConfigModule.forRoot({
+      isGlobal: true,
+      ignoreEnvFile: process.env.NODE_ENV === 'test',
+      validate: validateEnvironment,
+    }),
     DatabaseModule,
     HealthModule,
+    AuthModule,
     GraphQLModule.forRootAsync<ApolloDriverConfig>({
       driver: ApolloDriver,
       inject: [ConfigService],
       useFactory: (config: ConfigService<Environment, true>) => ({
         autoSchemaFile: true,
         path: '/graphql',
+        context: ({ req, res }: { req: Request; res: Response }) => ({
+          req,
+          res,
+        }),
         playground: config.get('NODE_ENV', { infer: true }) === 'development',
-        introspection: config.get('NODE_ENV', { infer: true }) === 'development',
+        introspection:
+          config.get('NODE_ENV', { infer: true }) === 'development',
         formatError: (error) => ({
-          message: error.extensions?.code === 'INTERNAL_SERVER_ERROR' ? 'Internal server error' : error.message,
-          extensions: { code: error.extensions?.code ?? 'INTERNAL_SERVER_ERROR' },
+          message:
+            error.extensions?.code === 'INTERNAL_SERVER_ERROR'
+              ? 'Internal server error'
+              : error.message,
+          extensions: {
+            code: error.extensions?.code ?? 'INTERNAL_SERVER_ERROR',
+          },
         }),
       }),
     }),
   ],
   controllers: [AppController],
-  providers: [AppService, AppResolver,
-    { provide: APP_PIPE, useFactory: () => new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true }) },
+  providers: [
+    AppService,
+    AppResolver,
+    {
+      provide: APP_PIPE,
+      useFactory: () =>
+        new ValidationPipe({
+          transform: true,
+          whitelist: true,
+          forbidNonWhitelisted: true,
+        }),
+    },
     { provide: APP_FILTER, useClass: HttpExceptionFilter },
   ],
 })

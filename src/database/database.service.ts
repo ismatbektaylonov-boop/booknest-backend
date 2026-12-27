@@ -1,6 +1,12 @@
-import { Injectable, Logger, OnApplicationShutdown, OnModuleInit } from '@nestjs/common';
+import {
+  Injectable,
+  Logger,
+  OnApplicationShutdown,
+  OnModuleInit,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { createConnection, type Connection } from 'mongoose';
+import { createConnection, type Connection, type Schema } from 'mongoose';
 import type { Environment } from '../config/environment.js';
 
 @Injectable()
@@ -22,17 +28,44 @@ export class DatabaseService implements OnModuleInit, OnApplicationShutdown {
   }
 
   private connect(uri: string): void {
-    const connection = createConnection(uri, { dbName: 'BookNest', serverSelectionTimeoutMS: 5000 });
+    const connection = createConnection(uri, {
+      dbName: 'BookNest',
+      serverSelectionTimeoutMS: 5000,
+      bufferCommands: false,
+    });
     this.connection = connection;
     connection.on('error', () => this.logger.error('MongoDB connection error'));
-    connection.on('disconnected', () => this.logger.warn('MongoDB disconnected'));
-    void connection.asPromise().then(() => {
-      this.logger.log('MongoDB connected');
-    }).catch(async () => {
-      this.logger.error('MongoDB connection failed; retrying');
-      await connection.close().catch(() => undefined);
-      if (!this.stopping) this.retry = setTimeout(() => this.connect(uri), 5000);
-    });
+    connection.on('disconnected', () =>
+      this.logger.warn('MongoDB disconnected'),
+    );
+    void connection
+      .asPromise()
+      .then(() => {
+        this.logger.log('MongoDB connected');
+      })
+      .catch(async () => {
+        this.logger.error('MongoDB connection failed; retrying');
+        await connection.close().catch(() => undefined);
+        if (!this.stopping)
+          this.retry = setTimeout(() => this.connect(uri), 5000);
+      });
+  }
+
+  async waitForConnection(): Promise<void> {
+    if (!this.connection) throw new ServiceUnavailableException();
+    await this.connection.asPromise();
+  }
+
+  async getModel<T>(name: string, schema: Schema<T>) {
+    const connection = this.connection;
+    if (connection?.readyState !== 1) {
+      throw new ServiceUnavailableException();
+    }
+
+    const model = connection.model<T>(name, schema);
+    // Await unique and TTL index creation before accepting writes.
+    await model.init();
+    return model;
   }
 
   async isReady(): Promise<boolean> {
