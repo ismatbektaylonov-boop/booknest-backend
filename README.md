@@ -109,6 +109,86 @@ query ActiveMembers {
 
 Supply `memberEmail`, `memberPassword`, and `memberNick` in the signup variables. Login takes `memberEmail` and `memberPassword`.
 
+## Destinations and categories
+
+`CountryModule` owns countries and their ISO 3166-1 alpha-2 codes and ISO 4217 currency codes. `CityModule` links cities to countries by MongoDB ObjectId and verifies that the parent exists before writing. `CategoryModule` maintains independent category records with an editable display order. MongoDB enforces unique country codes and country and category slugs, case-insensitive category names, and city slugs scoped to their country.
+
+Slugs are generated at creation and stay stable after renaming. Country codes and city parent IDs are also fixed at creation. Images and descriptions are optional and can be cleared with `null`. City coordinates must fall within the latitude and longitude bounds, and time zones must be valid IANA identifiers.
+
+Public queries only return `ACTIVE` records. City queries also require an active country. Archiving sets a record to `ARCHIVED` without deleting it. Editing an archived record requires restoring it first. Restoring sets the requested record to `ACTIVE`. Country archival and restore leave city records and statuses intact, so a city that was independently inactive or archived stays hidden after its country is restored.
+
+### GraphQL
+
+| Access        | Operations                                                                                                         |
+| ------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Public        | `getCountries`, `getCountry`, `getCities`, `getCity`, `getCategories`, `getFeaturedCountries`, `getFeaturedCities` |
+| Administrator | `createCountry`, `updateCountry`, `archiveCountry`, `restoreCountry`, `getAllCountriesByAdmin`                     |
+| Administrator | `createCity`, `updateCity`, `archiveCity`, `restoreCity`, `getAllCitiesByAdmin`                                    |
+| Administrator | `createCategory`, `updateCategory`, `archiveCategory`, `restoreCategory`, `getAllCategoriesByAdmin`                |
+
+All list operations return `items`, `total`, `page`, and `pageSize`. Pages start at 1, with 20 results by default and a maximum of 50 per page. Search is case-insensitive and treats punctuation literally. Sort by `NAME_ASC`, `NAME_DESC`, or `NEWEST`. Categories use ascending `categoryOrder` by default. Country and city lists support a `featured` filter, city lists accept `countryId`, and admin lists accept `status`. The dedicated featured queries always filter for featured records.
+
+```graphql
+query Explore {
+  getCountry(slug: "south-korea") {
+    _id
+    countryName
+    countryCurrency
+  }
+  getCity(countrySlug: "south-korea", citySlug: "seoul") {
+    cityName
+    cityTimezone
+  }
+  getCities(input: { search: "seoul", page: 1, pageSize: 10, sort: NAME_ASC }) {
+    total
+    items {
+      _id
+      countryId
+      cityName
+      citySlug
+    }
+  }
+  getCategories {
+    items {
+      categoryName
+      categoryOrder
+    }
+  }
+}
+
+mutation CreateCountry {
+  createCountry(
+    input: { countryName: "Canada", countryCode: "CA", countryCurrency: "CAD" }
+  ) {
+    _id
+    countrySlug
+  }
+}
+
+query ArchivedCountries {
+  getAllCountriesByAdmin(input: { status: ARCHIVED }) {
+    total
+    items {
+      _id
+      countryName
+      countryStatus
+    }
+  }
+}
+```
+
+Send an administrator access token in the `Authorization` header for administrative operations. `USER` and `MANAGER` tokens cannot manage the catalog.
+
+### Destination seed
+
+With the intended MongoDB configured, run:
+
+```sh
+npm run seed:destinations
+```
+
+The seed supplies 8 countries, 23 cities, and 6 categories. It matches countries by code, cities by country and slug, and categories by slug or name. Reruns insert missing records and preserve existing fields and timestamps. The seed leaves image fields empty. City coordinates and time zones are sourced from the [GeoNames gazetteer](https://www.geonames.org/export/) (CC BY 4.0) and checked against the [IANA Time Zone Database](https://www.iana.org/time-zones). Country and currency codes follow [ISO 3166-1](https://www.iso.org/iso-3166-country-codes.html) and the [SIX ISO 4217 register](https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html).
+
 ## Verification
 
 ```sh
@@ -119,4 +199,4 @@ npm run build
 npm audit
 ```
 
-The auth e2e suite starts a separate temporary MongoDB process with generated JWT secrets, tests the real indexes and GraphQL API, then stops the instance. The first run may download MongoDB 8.0.18. The suite requires local loopback access and does not use the application's MongoDB URI or data.
+The auth and catalog e2e suites each start a separate temporary MongoDB process with generated JWT secrets, test the real indexes and GraphQL API, then stop the instance. The first run may download MongoDB 8.0.18. The suites require local loopback access and run against their own temporary databases.
