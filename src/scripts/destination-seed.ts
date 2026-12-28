@@ -1,44 +1,12 @@
-import type { Model, QueryFilter } from 'mongoose';
 import {
   CATEGORY_NAME_COLLATION,
   CategorySchema,
 } from '../category/category.schema.js';
 import { CitySchema } from '../city/city.schema.js';
-import { duplicateKey } from '../common/catalog/catalog.js';
+import { insertIfMissing } from './insert-if-missing.js';
 import { CountrySchema } from '../country/country.schema.js';
 import type { DatabaseService } from '../database/database.service.js';
 import { categories, destinations } from './destination-data.js';
-
-async function insertIfMissing<T>(
-  model: Model<T>,
-  filter: QueryFilter<T>,
-  fields: object,
-  collation?: typeof CATEGORY_NAME_COLLATION,
-) {
-  const now = new Date();
-  try {
-    return await model
-      .findOneAndUpdate(
-        filter,
-        { $setOnInsert: { ...fields, createdAt: now, updatedAt: now } },
-        {
-          upsert: true,
-          timestamps: false,
-          returnDocument: 'after',
-          runValidators: true,
-          collation,
-        },
-      )
-      .orFail()
-      .lean();
-  } catch (error) {
-    if (duplicateKey(error)) {
-      const existing = await model.findOne(filter, null, { collation }).lean();
-      if (existing) return existing;
-    }
-    throw error;
-  }
-}
 
 export async function seedDestinations(database: DatabaseService) {
   const [countries, cities, categoryModel] = await Promise.all([
