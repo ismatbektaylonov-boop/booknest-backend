@@ -189,6 +189,74 @@ npm run seed:destinations
 
 The seed supplies 8 countries, 23 cities, and 6 categories. It matches countries by code, cities by country and slug, and categories by slug or name. Reruns insert missing records and preserve existing fields and timestamps. The seed leaves image fields empty. City coordinates and time zones are sourced from the [GeoNames gazetteer](https://www.geonames.org/export/) (CC BY 4.0) and checked against the [IANA Time Zone Database](https://www.iana.org/time-zones). Country and currency codes follow [ISO 3166-1](https://www.iso.org/iso-3166-country-codes.html) and the [SIX ISO 4217 register](https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html).
 
+## Hotel and amenity management
+
+`HotelModule` owns hotel records and references the country, city, category, assigned manager, and amenities by MongoDB ObjectId. The city must belong to the selected country. GeoJSON locations use `Point` with `[longitude, latitude]` coordinates and a MongoDB `2dsphere` index. Check-in and check-out are local `HH:MM` values. The API resolves `hotelTimezone` from the city's current IANA time zone.
+
+`AmenityModule` owns ordered, reusable amenity records with unique slugs and case-insensitive names. Administrators can activate or deactivate an amenity, archive it, and restore it. Archiving keeps references intact. Public hotel responses and amenity filters include only active amenities.
+
+Hotels start as `DRAFT`. Publishing from `DRAFT` or `INACTIVE` requires an active country, city and category, valid active amenities, and an active `MANAGER` if one is assigned. A publishable hotel has a name, 1–5 stars, description, address, location, check-in and check-out times, and one cover image. Administrators can deactivate an active hotel or archive a draft, active, or inactive hotel. Restoring an archived hotel returns it to `DRAFT`. Archived records are retained. An active hotel is hidden immediately when its country, city, or category becomes inactive or archived.
+
+Images are supplied as metadata. Each entry has an HTTPS URL, alternative text, sort order, and an `isCover` flag. Galleries accept up to 20 unique URLs and one cover. Supply URLs only for images you have permission to use. BookNest does not fetch or upload images in this phase. Policies are optional structured text. Sending `hotelPolicies` replaces the current policy object.
+
+| Access        | Operations                                                                                                                                                                                   |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Public        | `getHotels`, `getHotel`, `getFeaturedHotels`, `getHotelsByCountry`, `getHotelsByCity`, `getHotelsByCategory`, `getAmenities`                                                                 |
+| Administrator | `createHotel`, `updateHotelByAdmin`, `publishHotel`, `deactivateHotel`, `archiveHotel`, `restoreHotel`, `assignHotelManager`, `removeHotelManager`, `getAllHotelsByAdmin`, `getHotelByAdmin` |
+| Administrator | `createAmenity`, `updateAmenity`, `archiveAmenity`, `restoreAmenity`, `getAllAmenitiesByAdmin`                                                                                               |
+| Manager       | `getMyHotels`, `updateMyHotel`                                                                                                                                                               |
+
+Managers can list assigned hotels and edit their description, image gallery, amenities, and policies. Hotel ownership is checked again in the database update. Administrator operations control assignment, status, featured flag, and the rest of the protected fields. Public responses omit manager identifiers.
+
+Hotel lists use the same pagination shape and 50-item cap as destinations. They support literal text search, exact star filters, country, city, category and featured filters, and an `amenityIds` filter that requires all selected amenities. Sort by newest, name, or stars. Administrator and manager lists also support status filtering.
+
+```graphql
+query BrowseHotels($cityId: ID!, $input: HotelListInput!) {
+  getHotelsByCity(cityId: $cityId, input: $input) {
+    page
+    pageSize
+    total
+    items {
+      hotelName
+      hotelSlug
+      hotelStars
+      hotelAmenities
+      hotelTimezone
+      hotelImages {
+        url
+        alt
+        isCover
+      }
+    }
+  }
+}
+
+mutation CreateDraft($input: CreateHotelInput!) {
+  createHotel(input: $input) {
+    _id
+    hotelSlug
+    hotelStatus
+  }
+}
+
+mutation EditAssignedHotel($id: ID!, $input: UpdateMyHotelInput!) {
+  updateMyHotel(id: $id, input: $input) {
+    _id
+    hotelDescription
+  }
+}
+```
+
+Use an administrator access token for `createHotel` and an assigned manager's token for `updateMyHotel`. For example, hotel list variables can include `input: { search: "hotel", stars: 5, sort: STARS_DESC, pageSize: 20 }` in GraphQL input syntax.
+
+To insert the twelve starter amenities, run:
+
+```sh
+npm run seed:amenities
+```
+
+The seed inserts missing amenities by slug or name and preserves existing fields, statuses, and timestamps. Hotel fixtures exist only in the isolated hotel test suite.
+
 ## Verification
 
 ```sh
@@ -199,4 +267,4 @@ npm run build
 npm audit
 ```
 
-The auth and catalog e2e suites each start a separate temporary MongoDB process with generated JWT secrets, test the real indexes and GraphQL API, then stop the instance. The first run may download MongoDB 8.0.18. The suites require local loopback access and run against their own temporary databases.
+The auth, catalog, and hotel e2e suites each start a separate temporary MongoDB process with generated JWT secrets, test the real indexes and GraphQL API, then stop the instance. The first run may download MongoDB 8.0.18. The suites require local loopback access and run against their own temporary databases.

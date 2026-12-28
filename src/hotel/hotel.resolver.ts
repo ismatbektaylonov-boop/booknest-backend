@@ -1,5 +1,6 @@
 import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql';
-import { Public, Roles } from '../auth/auth.decorators.js';
+import { AuthenticatedMember, Public, Roles } from '../auth/auth.decorators.js';
+import type { AuthenticatedSession } from '../auth/auth.service.js';
 import { objectId } from '../common/catalog/catalog.js';
 import { MemberRole } from '../member/member.schema.js';
 import {
@@ -7,6 +8,7 @@ import {
   HotelListInput,
   ManagedHotelListInput,
   UpdateHotelByAdminInput,
+  UpdateMyHotelInput,
 } from './hotel.dto.js';
 import { HotelStatus } from './hotel.enums.js';
 import {
@@ -140,5 +142,24 @@ export class HotelResolver {
   @Mutation(() => ManagedHotel)
   removeHotelManager(@Args('id', { type: () => ID }) id: string) {
     return this.hotels.assignManager(id, null);
+  }
+
+  @Roles(MemberRole.MANAGER)
+  @Query(() => ManagedHotelPage)
+  getMyHotels(
+    @AuthenticatedMember() owner: AuthenticatedSession,
+    @Args('input', { defaultValue: {} }) input: ManagedHotelListInput,
+  ) {
+    return this.hotels.managerList(owner, input);
+  }
+
+  @Roles(MemberRole.MANAGER)
+  @Mutation(() => ManagedHotel)
+  updateMyHotel(
+    @AuthenticatedMember() owner: AuthenticatedSession,
+    @Args('id', { type: () => ID }) id: string,
+    @Args('input') input: UpdateMyHotelInput,
+  ) {
+    return this.hotels.updateByManager(owner, id, input);
   }
 }
