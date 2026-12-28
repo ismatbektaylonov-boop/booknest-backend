@@ -5,6 +5,7 @@ import { ApolloDriver, type ApolloDriverConfig } from '@nestjs/apollo';
 import { GraphQLModule } from '@nestjs/graphql';
 import type { Request, Response } from 'express';
 import { AmenityModule } from './amenity/amenity.module.js';
+import { HotelModule } from './hotel/hotel.module.js';
 import { CountryModule } from './country/country.module.js';
 import { CityModule } from './city/city.module.js';
 import { CategoryModule } from './category/category.module.js';
@@ -31,6 +32,7 @@ import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
     CityModule,
     CategoryModule,
     AmenityModule,
+    HotelModule,
     GraphQLModule.forRootAsync<ApolloDriverConfig>({
       driver: ApolloDriver,
       inject: [ConfigService],

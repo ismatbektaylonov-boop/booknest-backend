@@ -1,0 +1,144 @@
+import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql';
+import { Public, Roles } from '../auth/auth.decorators.js';
+import { objectId } from '../common/catalog/catalog.js';
+import { MemberRole } from '../member/member.schema.js';
+import {
+  CreateHotelInput,
+  HotelListInput,
+  ManagedHotelListInput,
+  UpdateHotelByAdminInput,
+} from './hotel.dto.js';
+import { HotelStatus } from './hotel.enums.js';
+import {
+  Hotel,
+  HotelPage,
+  ManagedHotel,
+  ManagedHotelPage,
+} from './hotel.model.js';
+import { HotelService } from './hotel.service.js';
+
+@Resolver()
+export class HotelResolver {
+  constructor(private readonly hotels: HotelService) {}
+
+  @Public()
+  @Query(() => HotelPage)
+  getHotels(@Args('input', { defaultValue: {} }) input: HotelListInput) {
+    return this.hotels.publicList(input);
+  }
+
+  @Public()
+  @Query(() => Hotel)
+  getHotel(@Args('slug') slug: string) {
+    return this.hotels.publicBySlug(slug);
+  }
+
+  @Public()
+  @Query(() => HotelPage)
+  getFeaturedHotels(
+    @Args('input', { defaultValue: {} }) input: HotelListInput,
+  ) {
+    return this.hotels.publicList(input, true);
+  }
+
+  @Public()
+  @Query(() => HotelPage)
+  getHotelsByCountry(
+    @Args('countryId', { type: () => ID }) id: string,
+    @Args('input', { defaultValue: {} }) input: HotelListInput,
+  ) {
+    return this.hotels.publicList(input, input.featured, {
+      countryId: objectId(id),
+    });
+  }
+
+  @Public()
+  @Query(() => HotelPage)
+  getHotelsByCity(
+    @Args('cityId', { type: () => ID }) id: string,
+    @Args('input', { defaultValue: {} }) input: HotelListInput,
+  ) {
+    return this.hotels.publicList(input, input.featured, {
+      cityId: objectId(id),
+    });
+  }
+
+  @Public()
+  @Query(() => HotelPage)
+  getHotelsByCategory(
+    @Args('categoryId', { type: () => ID }) id: string,
+    @Args('input', { defaultValue: {} }) input: HotelListInput,
+  ) {
+    return this.hotels.publicList(input, input.featured, {
+      categoryId: objectId(id),
+    });
+  }
+
+  @Roles(MemberRole.ADMIN)
+  @Query(() => ManagedHotelPage)
+  getAllHotelsByAdmin(
+    @Args('input', { defaultValue: {} }) input: ManagedHotelListInput,
+  ) {
+    return this.hotels.adminList(input);
+  }
+
+  @Roles(MemberRole.ADMIN)
+  @Query(() => ManagedHotel)
+  getHotelByAdmin(@Args('id', { type: () => ID }) id: string) {
+    return this.hotels.adminById(id);
+  }
+
+  @Roles(MemberRole.ADMIN)
+  @Mutation(() => ManagedHotel)
+  createHotel(@Args('input') input: CreateHotelInput) {
+    return this.hotels.create(input);
+  }
+
+  @Roles(MemberRole.ADMIN)
+  @Mutation(() => ManagedHotel)
+  updateHotelByAdmin(
+    @Args('id', { type: () => ID }) id: string,
+    @Args('input') input: UpdateHotelByAdminInput,
+  ) {
+    return this.hotels.updateByAdmin(id, input);
+  }
+
+  @Roles(MemberRole.ADMIN)
+  @Mutation(() => ManagedHotel)
+  publishHotel(@Args('id', { type: () => ID }) id: string) {
+    return this.hotels.changeStatus(id, HotelStatus.ACTIVE);
+  }
+
+  @Roles(MemberRole.ADMIN)
+  @Mutation(() => ManagedHotel)
+  deactivateHotel(@Args('id', { type: () => ID }) id: string) {
+    return this.hotels.changeStatus(id, HotelStatus.INACTIVE);
+  }
+
+  @Roles(MemberRole.ADMIN)
+  @Mutation(() => ManagedHotel)
+  archiveHotel(@Args('id', { type: () => ID }) id: string) {
+    return this.hotels.changeStatus(id, HotelStatus.ARCHIVED);
+  }
+
+  @Roles(MemberRole.ADMIN)
+  @Mutation(() => ManagedHotel)
+  restoreHotel(@Args('id', { type: () => ID }) id: string) {
+    return this.hotels.changeStatus(id, HotelStatus.DRAFT);
+  }
+
+  @Roles(MemberRole.ADMIN)
+  @Mutation(() => ManagedHotel)
+  assignHotelManager(
+    @Args('id', { type: () => ID }) id: string,
+    @Args('managerId', { type: () => ID }) managerId: string,
+  ) {
+    return this.hotels.assignManager(id, managerId);
+  }
+
+  @Roles(MemberRole.ADMIN)
+  @Mutation(() => ManagedHotel)
+  removeHotelManager(@Args('id', { type: () => ID }) id: string) {
+    return this.hotels.assignManager(id, null);
+  }
+}

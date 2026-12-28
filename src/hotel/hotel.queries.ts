@@ -1,0 +1,167 @@
+import type { PipelineStage, Types } from 'mongoose';
+import { CatalogStatus } from '../common/catalog/catalog.dto.js';
+import { literalSearch, objectId } from '../common/catalog/catalog.js';
+import type { HotelListInput } from './hotel.dto.js';
+import { HotelSort, type HotelStatus } from './hotel.enums.js';
+import type { HotelRecord } from './hotel.schema.js';
+
+export function hotelFilters(
+  input: HotelListInput,
+  status?: HotelStatus,
+  featured = input.featured,
+) {
+  const search = literalSearch(input.search);
+  return {
+    ...(status && { hotelStatus: status }),
+    ...(featured !== undefined && { hotelFeatured: featured }),
+    ...(input.stars !== undefined && { hotelStars: input.stars }),
+    ...(input.countryId && { countryId: objectId(input.countryId) }),
+    ...(input.cityId && { cityId: objectId(input.cityId) }),
+    ...(input.categoryId && { categoryId: objectId(input.categoryId) }),
+    ...(input.amenityIds?.length && {
+      hotelAmenities: { $all: input.amenityIds.map(objectId) },
+    }),
+    ...(search && {
+      $or: [
+        { hotelName: search },
+        { hotelSlug: search },
+        { hotelDescription: search },
+      ],
+    }),
+  };
+}
+
+export function hotelSort(sort = HotelSort.NEWEST): Record<string, 1 | -1> {
+  switch (sort) {
+    case HotelSort.NAME_ASC:
+      return { hotelName: 1, _id: 1 };
+    case HotelSort.NAME_DESC:
+      return { hotelName: -1, _id: -1 };
+    case HotelSort.STARS_ASC:
+      return { hotelStars: 1, _id: 1 };
+    case HotelSort.STARS_DESC:
+      return { hotelStars: -1, _id: -1 };
+    case HotelSort.NEWEST:
+      return { createdAt: -1, _id: -1 };
+  }
+}
+
+export function withCity(active = false): PipelineStage.FacetPipelineStage[] {
+  return [
+    {
+      $lookup: {
+        from: 'cities',
+        localField: 'cityId',
+        foreignField: '_id',
+        as: 'city',
+        pipeline: [
+          ...(active ? [{ $match: { cityStatus: CatalogStatus.ACTIVE } }] : []),
+          { $project: { cityTimezone: 1, countryId: 1 } },
+        ],
+      },
+    },
+    ...(active
+      ? [
+          {
+            $match: {
+              'city.0': { $exists: true },
+              $expr: { $eq: ['$countryId', { $first: '$city.countryId' }] },
+            },
+          },
+        ]
+      : []),
+    { $set: { hotelTimezone: { $first: '$city.cityTimezone' } } },
+    { $unset: 'city' },
+  ];
+}
+
+export function publicDestinations(): PipelineStage[] {
+  const joins = [
+    { collection: 'countries', field: 'countryId', status: 'countryStatus' },
+    { collection: 'categories', field: 'categoryId', status: 'categoryStatus' },
+  ];
+  return [
+    ...withCity(true),
+    ...joins.flatMap<PipelineStage>(({ collection, field, status }) => [
+      {
+        $lookup: {
+          from: collection,
+          localField: field,
+          foreignField: '_id',
+          as: 'activeDestination',
+          pipeline: [
+            { $match: { [status]: CatalogStatus.ACTIVE } },
+            { $project: { _id: 1 } },
+          ],
+        },
+      },
+      { $match: { 'activeDestination.0': { $exists: true } } },
+      { $unset: 'activeDestination' },
+    ]),
+  ];
+}
+
+export function publicAmenities(
+  filter?: string[],
+): PipelineStage.FacetPipelineStage[] {
+  return [
+    {
+      $lookup: {
+        from: 'amenities',
+        localField: 'hotelAmenities',
+        foreignField: '_id',
+        as: 'activeAmenities',
+        pipeline: [
+          { $match: { amenityStatus: CatalogStatus.ACTIVE } },
+          { $project: { _id: 1 } },
+        ],
+      },
+    },
+    {
+      $set: {
+        hotelAmenities: {
+          $filter: {
+            input: '$hotelAmenities',
+            as: 'id',
+            cond: { $in: ['$$id', '$activeAmenities._id'] },
+          },
+        },
+      },
+    },
+    { $unset: ['activeAmenities', 'managerId'] },
+    ...(filter?.length
+      ? [{ $match: { hotelAmenities: { $all: filter.map(objectId) } } }]
+      : []),
+  ];
+}
+
+export type HotelViewRecord = Omit<HotelRecord, 'revision'> & {
+  hotelTimezone?: string | null;
+};
+
+export function toHotel(record: HotelViewRecord) {
+  const {
+    _id,
+    countryId,
+    cityId,
+    categoryId,
+    managerId,
+    hotelAmenities,
+    hotelImages,
+    ...hotel
+  } = record;
+  return {
+    ...hotel,
+    _id: _id.toHexString(),
+    countryId: countryId.toHexString(),
+    cityId: cityId.toHexString(),
+    categoryId: categoryId.toHexString(),
+    managerId: managerId?.toHexString() ?? null,
+    hotelAmenities: hotelAmenities.map((id: Types.ObjectId) =>
+      id.toHexString(),
+    ),
+    hotelImages: [...hotelImages].sort(
+      (left, right) => left.sortOrder - right.sortOrder,
+    ),
+  };
+}
