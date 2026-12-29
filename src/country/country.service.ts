@@ -1,3 +1,11 @@
+import { DEFAULT_LOCALE, type Locale } from '../i18n/locale.js';
+import {
+  CATALOG_TEXT,
+  localizedFields,
+  localizedSearch,
+  translationsForInsert,
+  translationUpdate,
+} from '../i18n/translated-text.js';
 import {
   BadRequestException,
   Injectable,
@@ -10,7 +18,6 @@ import {
   allowedUpdate,
   catalogSort,
   findCatalogPage,
-  literalSearch,
   makeSlug,
   objectId,
   rejectDuplicate,
@@ -51,6 +58,7 @@ export class CountryService {
     const record = await rejectDuplicate(
       model.create({
         ...allowedUpdate(input, updateFields),
+        translations: translationsForInsert(input.translations, CATALOG_TEXT),
         countryCode: input.countryCode,
         countrySlug: makeSlug(input.countryName),
       }),
@@ -65,7 +73,11 @@ export class CountryService {
       model
         .findOneAndUpdate(
           { _id: objectId(id), countryStatus: { $ne: CatalogStatus.ARCHIVED } },
-          { $set: allowedUpdate(input, updateFields) },
+          translationUpdate(
+            allowedUpdate(input, updateFields),
+            input.translations,
+            CATALOG_TEXT,
+          ),
           { returnDocument: 'after', runValidators: true },
         )
         .lean(),
@@ -101,8 +113,12 @@ export class CountryService {
     return toCountry(record);
   }
 
-  publicList(input: CountryListInput, featured = input.featured) {
-    return this.list(input, CatalogStatus.ACTIVE, featured);
+  publicList(
+    input: CountryListInput,
+    locale: Locale,
+    featured = input.featured,
+  ) {
+    return this.list(input, CatalogStatus.ACTIVE, featured, locale);
   }
 
   adminList(input: AdminCountryListInput) {
@@ -113,38 +129,48 @@ export class CountryService {
     input: CountryListInput,
     status?: CatalogStatus,
     featured = input.featured,
+    locale?: Locale,
   ) {
     const model = await this.model();
     const result = await findCatalogPage(
       model,
-      this.filters(input, status, featured),
+      this.filters(input, status, featured, locale),
       input,
       catalogSort('countryName', input.sort),
     );
-    return { ...result, items: result.items.map(toCountry) };
+    return {
+      ...result,
+      items: result.items.map((row) => {
+        const record = toCountry(row);
+        return locale
+          ? localizedFields(record, locale, {
+              name: 'countryName',
+              description: 'countryDescription',
+            })
+          : record;
+      }),
+    };
   }
 
   private filters(
     input: CountryListInput,
     status?: CatalogStatus,
     featured = input.featured,
+    locale?: Locale,
   ) {
-    const pattern = literalSearch(input.search);
     return {
       ...(status && { countryStatus: status }),
       ...(featured !== undefined && { countryFeatured: featured }),
 
-      ...(pattern && {
-        $or: [
-          { countryName: pattern },
-          { countrySlug: pattern },
-          { countryCode: pattern },
-        ],
-      }),
+      ...localizedSearch(input.search, locale, [
+        'countryName',
+        'countrySlug',
+        'countryCode',
+      ]),
     };
   }
 
-  async bySlug(slug: string) {
+  async bySlug(slug: string, locale = DEFAULT_LOCALE) {
     const model = await this.model();
     const country = await model
       .findOne({
@@ -153,7 +179,10 @@ export class CountryService {
       })
       .lean();
     if (!country) throw new NotFoundException('Country not found');
-    return toCountry(country);
+    return localizedFields(toCountry(country), locale, {
+      name: 'countryName',
+      description: 'countryDescription',
+    });
   }
 
   async requireExisting(id: Types.ObjectId) {

@@ -1,9 +1,11 @@
+import { CATALOG_TEXT, translationSchema } from '../i18n/translated-text.js';
 import { Schema } from 'mongoose';
 import { CatalogStatus } from '../common/catalog/catalog.dto.js';
 import { COUNTRY_CODES, CURRENCY_CODES } from './country-codes.js';
 
 export const CountrySchema = new Schema(
   {
+    translations: translationSchema(CATALOG_TEXT),
     countryName: { type: String, required: true, trim: true },
     countrySlug: {
       type: String,

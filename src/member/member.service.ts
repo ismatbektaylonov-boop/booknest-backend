@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE } from '../i18n/locale.js';
 import {
   BadRequestException,
   ConflictException,
@@ -36,6 +37,7 @@ function toMember(record: MemberRecord) {
     memberPhone,
     memberImage,
     memberCountry,
+    memberPreferredLanguage,
     memberBookings,
     memberReviews,
     memberFavorites,
@@ -53,6 +55,7 @@ function toMember(record: MemberRecord) {
     memberPhone,
     memberImage,
     memberCountry,
+    memberPreferredLanguage: memberPreferredLanguage ?? DEFAULT_LOCALE,
     memberBookings,
     memberReviews,
     memberFavorites,
@@ -194,7 +197,14 @@ export class MemberService {
     const member = await model
       .findOneAndUpdate(
         { _id: id, memberStatus: MemberStatus.ACTIVE },
-        { $set: profileFields(input) },
+        {
+          $set: {
+            ...profileFields(input),
+            ...(input.memberPreferredLanguage !== undefined && {
+              memberPreferredLanguage: input.memberPreferredLanguage,
+            }),
+          },
+        },
         { returnDocument: 'after', runValidators: true },
       )
       .lean();

@@ -1,4 +1,5 @@
 import { Field, ID, Int, ObjectType } from '@nestjs/graphql';
+import { Locale } from '../i18n/locale.js';
 import { MemberRole, MemberStatus } from './member.schema.js';
 
 @ObjectType()
@@ -12,6 +13,7 @@ export class Member {
   @Field(() => String, { nullable: true }) memberPhone?: string | null;
   @Field(() => String, { nullable: true }) memberImage?: string | null;
   @Field(() => String, { nullable: true }) memberCountry?: string | null;
+  @Field(() => Locale) memberPreferredLanguage!: Locale;
   @Field(() => Int) memberBookings!: number;
   @Field(() => Int) memberReviews!: number;
   @Field(() => Int) memberFavorites!: number;

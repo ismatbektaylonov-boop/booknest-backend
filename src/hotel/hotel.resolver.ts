@@ -1,3 +1,5 @@
+import { CatalogLocale } from '../i18n/catalog-locale.decorator.js';
+import type { Locale } from '../i18n/locale.js';
 import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { AuthenticatedMember, Public, Roles } from '../auth/auth.decorators.js';
 import type { AuthenticatedSession } from '../auth/auth.service.js';
@@ -25,22 +27,26 @@ export class HotelResolver {
 
   @Public()
   @Query(() => HotelPage)
-  getHotels(@Args('input', { defaultValue: {} }) input: HotelListInput) {
-    return this.hotels.publicList(input);
+  getHotels(
+    @Args('input', { defaultValue: {} }) input: HotelListInput,
+    @CatalogLocale() locale: Locale,
+  ) {
+    return this.hotels.publicList(input, locale);
   }
 
   @Public()
   @Query(() => Hotel)
-  getHotel(@Args('slug') slug: string) {
-    return this.hotels.publicBySlug(slug);
+  getHotel(@Args('slug') slug: string, @CatalogLocale() locale: Locale) {
+    return this.hotels.publicBySlug(slug, locale);
   }
 
   @Public()
   @Query(() => HotelPage)
   getFeaturedHotels(
     @Args('input', { defaultValue: {} }) input: HotelListInput,
+    @CatalogLocale() locale: Locale,
   ) {
-    return this.hotels.publicList(input, true);
+    return this.hotels.publicList(input, locale, true);
   }
 
   @Public()
@@ -48,8 +54,9 @@ export class HotelResolver {
   getHotelsByCountry(
     @Args('countryId', { type: () => ID }) id: string,
     @Args('input', { defaultValue: {} }) input: HotelListInput,
+    @CatalogLocale() locale: Locale,
   ) {
-    return this.hotels.publicList(input, input.featured, {
+    return this.hotels.publicList(input, locale, input.featured, {
       countryId: objectId(id),
     });
   }
@@ -59,8 +66,9 @@ export class HotelResolver {
   getHotelsByCity(
     @Args('cityId', { type: () => ID }) id: string,
     @Args('input', { defaultValue: {} }) input: HotelListInput,
+    @CatalogLocale() locale: Locale,
   ) {
-    return this.hotels.publicList(input, input.featured, {
+    return this.hotels.publicList(input, locale, input.featured, {
       cityId: objectId(id),
     });
   }
@@ -70,8 +78,9 @@ export class HotelResolver {
   getHotelsByCategory(
     @Args('categoryId', { type: () => ID }) id: string,
     @Args('input', { defaultValue: {} }) input: HotelListInput,
+    @CatalogLocale() locale: Locale,
   ) {
-    return this.hotels.publicList(input, input.featured, {
+    return this.hotels.publicList(input, locale, input.featured, {
       categoryId: objectId(id),
     });
   }

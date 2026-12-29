@@ -20,6 +20,7 @@ import { TokenService } from './token.service.js';
     SessionModule,
     ThrottlerModule.forRoot([{ limit: 30, ttl: 60_000 }]),
   ],
+  exports: [AuthService],
   providers: [
     AuthResolver,
     AuthService,

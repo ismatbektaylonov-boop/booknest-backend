@@ -1,3 +1,5 @@
+import { CatalogLocale } from '../i18n/catalog-locale.decorator.js';
+import type { Locale } from '../i18n/locale.js';
 import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { Public, Roles } from '../auth/auth.decorators.js';
 import { MemberRole } from '../member/member.schema.js';
@@ -16,8 +18,11 @@ export class CategoryResolver {
 
   @Public()
   @Query(() => CategoryPage)
-  getCategories(@Args('input', { defaultValue: {} }) input: CategoryListInput) {
-    return this.service.publicList(input);
+  getCategories(
+    @Args('input', { defaultValue: {} }) input: CategoryListInput,
+    @CatalogLocale() locale: Locale,
+  ) {
+    return this.service.publicList(input, locale);
   }
 
   @Roles(MemberRole.ADMIN)

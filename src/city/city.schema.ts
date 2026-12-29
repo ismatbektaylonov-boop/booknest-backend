@@ -1,9 +1,11 @@
+import { CATALOG_TEXT, translationSchema } from '../i18n/translated-text.js';
 import { Schema } from 'mongoose';
 import { CatalogStatus } from '../common/catalog/catalog.dto.js';
 import { isIanaTimezone } from './city-timezone.js';
 
 export const CitySchema = new Schema(
   {
+    translations: translationSchema(CATALOG_TEXT),
     cityName: { type: String, required: true, trim: true },
     citySlug: { type: String, required: true, immutable: true },
     cityDescription: String,

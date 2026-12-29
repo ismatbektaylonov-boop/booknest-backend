@@ -1,3 +1,4 @@
+import { HotelTranslations } from '../i18n/translation.model.js';
 import { Field, Float, ID, Int, ObjectType } from '@nestjs/graphql';
 import { CatalogPage, CatalogRecord } from '../common/catalog/catalog.model.js';
 import { HotelStatus } from './hotel.enums.js';
@@ -54,6 +55,8 @@ export class Hotel extends CatalogRecord {
 
 @ObjectType()
 export class ManagedHotel extends Hotel {
+  @Field(() => HotelTranslations, { nullable: true })
+  translations?: HotelTranslations;
   @Field(() => ID, { nullable: true }) managerId?: string | null;
 }
 

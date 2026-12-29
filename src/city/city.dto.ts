@@ -1,4 +1,8 @@
 import {
+  CatalogTranslationsInput,
+  TranslationInput,
+} from '../i18n/translation.dto.js';
+import {
   Field,
   Float,
   ID,
@@ -31,6 +35,9 @@ import { isIanaTimezone } from './city-timezone.js';
 
 @InputType()
 export class CreateCityInput {
+  @TranslationInput(() => CatalogTranslationsInput)
+  translations?: CatalogTranslationsInput;
+
   @Field()
   @trimmed
   @IsString()

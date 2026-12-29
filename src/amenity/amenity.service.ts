@@ -1,3 +1,11 @@
+import { type Locale } from '../i18n/locale.js';
+import {
+  CATALOG_TEXT,
+  localizedFields,
+  localizedSearch,
+  translationsForInsert,
+  translationUpdate,
+} from '../i18n/translated-text.js';
 import { Injectable, NotFoundException } from '@nestjs/common';
 
 import { CatalogStatus } from '../common/catalog/catalog.dto.js';
@@ -5,7 +13,6 @@ import {
   allowedUpdate,
   catalogSort,
   findCatalogPage,
-  literalSearch,
   makeSlug,
   objectId,
   rejectDuplicate,
@@ -44,6 +51,7 @@ export class AmenityService {
     const record = await rejectDuplicate(
       model.create({
         ...allowedUpdate(input, updateFields),
+        translations: translationsForInsert(input.translations, CATALOG_TEXT),
         amenitySlug: makeSlug(input.amenityName),
       }),
       'Amenity name or slug already exists',
@@ -60,7 +68,11 @@ export class AmenityService {
             _id: objectId(id),
             amenityStatus: { $ne: CatalogStatus.ARCHIVED },
           },
-          { $set: allowedUpdate(input, updateFields) },
+          translationUpdate(
+            allowedUpdate(input, updateFields),
+            input.translations,
+            CATALOG_TEXT,
+          ),
           { returnDocument: 'after', runValidators: true },
         )
         .lean(),
@@ -96,35 +108,51 @@ export class AmenityService {
     return toAmenity(record);
   }
 
-  publicList(input: AmenityListInput) {
-    return this.list(input, CatalogStatus.ACTIVE);
+  publicList(input: AmenityListInput, locale: Locale) {
+    return this.list(input, CatalogStatus.ACTIVE, locale);
   }
 
   adminList(input: AdminAmenityListInput) {
     return this.list(input, input.status);
   }
 
-  private async list(input: AmenityListInput, status?: CatalogStatus) {
+  private async list(
+    input: AmenityListInput,
+    status?: CatalogStatus,
+    locale?: Locale,
+  ) {
     const model = await this.model();
     const result = await findCatalogPage(
       model,
-      this.filters(input, status),
+      this.filters(input, status, locale),
       input,
       input.sort
         ? catalogSort('amenityName', input.sort)
         : ({ amenityOrder: 1, amenityName: 1, _id: 1 } as const),
     );
-    return { ...result, items: result.items.map(toAmenity) };
+    return {
+      ...result,
+      items: result.items.map((row) => {
+        const record = toAmenity(row);
+        return locale
+          ? localizedFields(record, locale, {
+              name: 'amenityName',
+              description: 'amenityDescription',
+            })
+          : record;
+      }),
+    };
   }
 
-  private filters(input: AmenityListInput, status?: CatalogStatus) {
-    const pattern = literalSearch(input.search);
+  private filters(
+    input: AmenityListInput,
+    status?: CatalogStatus,
+    locale?: Locale,
+  ) {
     return {
       ...(status && { amenityStatus: status }),
 
-      ...(pattern && {
-        $or: [{ amenityName: pattern }, { amenitySlug: pattern }],
-      }),
+      ...localizedSearch(input.search, locale, ['amenityName', 'amenitySlug']),
     };
   }
 }

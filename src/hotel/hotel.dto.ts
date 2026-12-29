@@ -1,4 +1,9 @@
 import {
+  HotelManagerTranslationsInput,
+  HotelTranslationsInput,
+  TranslationInput,
+} from '../i18n/translation.dto.js';
+import {
   Field,
   Float,
   ID,
@@ -125,6 +130,9 @@ export class HotelPoliciesInput {
 
 @InputType()
 export class UpdateMyHotelInput {
+  @TranslationInput(() => HotelManagerTranslationsInput)
+  translations?: HotelManagerTranslationsInput;
+
   @Field(() => String, { nullable: true })
   @IsOptional()
   @trimmed
@@ -156,7 +164,12 @@ export class UpdateMyHotelInput {
 }
 
 @InputType()
-export class CreateHotelInput extends UpdateMyHotelInput {
+export class CreateHotelInput extends OmitType(UpdateMyHotelInput, [
+  'translations',
+] as const) {
+  @TranslationInput(() => HotelTranslationsInput)
+  translations?: HotelTranslationsInput;
+
   @Field()
   @trimmed
   @IsString()

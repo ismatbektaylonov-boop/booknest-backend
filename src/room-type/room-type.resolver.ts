@@ -1,3 +1,5 @@
+import { CatalogLocale } from '../i18n/catalog-locale.decorator.js';
+import type { Locale } from '../i18n/locale.js';
 import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { AuthenticatedMember, Public, Roles } from '../auth/auth.decorators.js';
 import type { AuthenticatedSession } from '../auth/auth.service.js';
@@ -26,8 +28,9 @@ export class RoomTypeResolver {
   getRoomTypesByHotel(
     @Args('hotelSlug') hotelSlug: string,
     @Args('input', { defaultValue: {} }) input: RoomTypeListInput,
+    @CatalogLocale() locale: Locale,
   ) {
-    return this.roomTypes.publicList(hotelSlug, input);
+    return this.roomTypes.publicList(hotelSlug, input, locale);
   }
 
   @Public()
@@ -35,8 +38,9 @@ export class RoomTypeResolver {
   getRoomType(
     @Args('hotelSlug') hotelSlug: string,
     @Args('roomTypeSlug') roomTypeSlug: string,
+    @CatalogLocale() locale: Locale,
   ) {
-    return this.roomTypes.publicBySlug(hotelSlug, roomTypeSlug);
+    return this.roomTypes.publicBySlug(hotelSlug, roomTypeSlug, locale);
   }
 
   @Roles(MemberRole.ADMIN)

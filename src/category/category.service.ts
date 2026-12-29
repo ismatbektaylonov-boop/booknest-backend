@@ -1,3 +1,11 @@
+import { type Locale } from '../i18n/locale.js';
+import {
+  CATALOG_TEXT,
+  localizedFields,
+  localizedSearch,
+  translationsForInsert,
+  translationUpdate,
+} from '../i18n/translated-text.js';
 import { Injectable, NotFoundException } from '@nestjs/common';
 
 import { CatalogStatus } from '../common/catalog/catalog.dto.js';
@@ -5,7 +13,6 @@ import {
   allowedUpdate,
   catalogSort,
   findCatalogPage,
-  literalSearch,
   makeSlug,
   objectId,
   rejectDuplicate,
@@ -44,6 +51,7 @@ export class CategoryService {
     const record = await rejectDuplicate(
       model.create({
         ...allowedUpdate(input, updateFields),
+        translations: translationsForInsert(input.translations, CATALOG_TEXT),
         categorySlug: makeSlug(input.categoryName),
       }),
       'Category name or slug already exists',
@@ -60,7 +68,11 @@ export class CategoryService {
             _id: objectId(id),
             categoryStatus: { $ne: CatalogStatus.ARCHIVED },
           },
-          { $set: allowedUpdate(input, updateFields) },
+          translationUpdate(
+            allowedUpdate(input, updateFields),
+            input.translations,
+            CATALOG_TEXT,
+          ),
           { returnDocument: 'after', runValidators: true },
         )
         .lean(),
@@ -96,35 +108,54 @@ export class CategoryService {
     return toCategory(record);
   }
 
-  publicList(input: CategoryListInput) {
-    return this.list(input, CatalogStatus.ACTIVE);
+  publicList(input: CategoryListInput, locale: Locale) {
+    return this.list(input, CatalogStatus.ACTIVE, locale);
   }
 
   adminList(input: AdminCategoryListInput) {
     return this.list(input, input.status);
   }
 
-  private async list(input: CategoryListInput, status?: CatalogStatus) {
+  private async list(
+    input: CategoryListInput,
+    status?: CatalogStatus,
+    locale?: Locale,
+  ) {
     const model = await this.model();
     const result = await findCatalogPage(
       model,
-      this.filters(input, status),
+      this.filters(input, status, locale),
       input,
       input.sort
         ? catalogSort('categoryName', input.sort)
         : ({ categoryOrder: 1, categoryName: 1, _id: 1 } as const),
     );
-    return { ...result, items: result.items.map(toCategory) };
+    return {
+      ...result,
+      items: result.items.map((row) => {
+        const record = toCategory(row);
+        return locale
+          ? localizedFields(record, locale, {
+              name: 'categoryName',
+              description: 'categoryDescription',
+            })
+          : record;
+      }),
+    };
   }
 
-  private filters(input: CategoryListInput, status?: CatalogStatus) {
-    const pattern = literalSearch(input.search);
+  private filters(
+    input: CategoryListInput,
+    status?: CatalogStatus,
+    locale?: Locale,
+  ) {
     return {
       ...(status && { categoryStatus: status }),
 
-      ...(pattern && {
-        $or: [{ categoryName: pattern }, { categorySlug: pattern }],
-      }),
+      ...localizedSearch(input.search, locale, [
+        'categoryName',
+        'categorySlug',
+      ]),
     };
   }
 }

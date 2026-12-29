@@ -18,6 +18,8 @@ import { validateEnvironment, type Environment } from './config/environment.js';
 import { DatabaseModule } from './database/database.module.js';
 import { HealthModule } from './health/health.module.js';
 import { AppResolver } from './graphql/app.resolver.js';
+import { I18nModule } from './i18n/i18n.module.js';
+import { I18nService } from './i18n/i18n.service.js';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
 
 @Module({
@@ -39,13 +41,18 @@ import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
     RoomModule,
     GraphQLModule.forRootAsync<ApolloDriverConfig>({
       driver: ApolloDriver,
-      inject: [ConfigService],
-      useFactory: (config: ConfigService<Environment, true>) => ({
+      imports: [I18nModule],
+      inject: [ConfigService, I18nService],
+      useFactory: (
+        config: ConfigService<Environment, true>,
+        i18n: I18nService,
+      ) => ({
         autoSchemaFile: true,
         path: '/graphql',
         context: ({ req, res }: { req: Request; res: Response }) => ({
           req,
           res,
+          catalogLocale: i18n.forRequest(req, res),
         }),
         playground: config.get('NODE_ENV', { infer: true }) === 'development',
         introspection:

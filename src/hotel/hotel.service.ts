@@ -1,3 +1,10 @@
+import type { Locale } from '../i18n/locale.js';
+import {
+  HOTEL_TEXT,
+  HOTEL_MANAGER_TEXT,
+  translationsForInsert,
+  translationUpdate,
+} from '../i18n/translated-text.js';
 import {
   BadRequestException,
   ConflictException,
@@ -36,6 +43,7 @@ import { HotelStatus } from './hotel.enums.js';
 import {
   hotelFilters,
   hotelSort,
+  localizedHotel,
   publicAmenities,
   publicDestinations,
   toHotel,
@@ -207,6 +215,7 @@ export class HotelService {
     const hotel = await rejectDuplicate(
       model.create({
         ...allowedUpdate(input, adminFields),
+        translations: translationsForInsert(input.translations, HOTEL_TEXT),
         ...ids,
         hotelAmenities,
         hotelSlug: makeSlug(input.hotelName),
@@ -218,6 +227,7 @@ export class HotelService {
 
   publicList(
     input: HotelListInput,
+    locale: Locale,
     featured = input.featured,
     scope?: Partial<
       Record<'countryId' | 'cityId' | 'categoryId', Types.ObjectId>
@@ -225,8 +235,12 @@ export class HotelService {
   ) {
     return this.page(
       input,
-      { ...hotelFilters(input, HotelStatus.ACTIVE, featured), ...scope },
+      {
+        ...hotelFilters(input, HotelStatus.ACTIVE, featured, locale),
+        ...scope,
+      },
       true,
+      locale,
     );
   }
 
@@ -249,6 +263,7 @@ export class HotelService {
     input: HotelListInput,
     filter: QueryFilter<HotelRecord>,
     publicView: boolean,
+    locale?: Locale,
   ) {
     const model = await this.model();
     const projection = publicView ? publicAmenities() : withCity();
@@ -270,14 +285,16 @@ export class HotelService {
       { $facet: { items, counts: [{ $count: 'total' }] } },
     ]);
     return {
-      items: result.items.map(toHotel),
+      items: result.items.map((row) =>
+        locale ? localizedHotel(row, locale) : toHotel(row),
+      ),
       total: result.counts[0]?.total ?? 0,
       page: input.page,
       pageSize: input.pageSize,
     };
   }
 
-  async publicBySlug(slug: string) {
+  async publicBySlug(slug: string, locale: Locale) {
     const model = await this.model();
     const [hotel] = await model.aggregate<HotelViewRecord>([
       {
@@ -291,7 +308,7 @@ export class HotelService {
       { $limit: 1 },
     ]);
     if (!hotel) throw new NotFoundException('Hotel not found');
-    return toHotel(hotel);
+    return localizedHotel(hotel, locale);
   }
 
   async adminById(id: string) {
@@ -325,14 +342,14 @@ export class HotelService {
 
   private async write(
     current: Awaited<ReturnType<HotelService['current']>>,
-    fields: Record<string, unknown>,
+    changes: ReturnType<typeof translationUpdate>,
     knownTimezone?: string,
   ) {
     const { model, scope, hotel } = current;
     const next = await model
       .findOneAndUpdate(
         { ...scope, revision: hotel.revision },
-        { $set: fields, $inc: { revision: 1 } },
+        { ...changes, $inc: { revision: 1 } },
         { returnDocument: 'after', runValidators: true },
       )
       .lean<HotelRecord>();
@@ -405,7 +422,15 @@ export class HotelService {
       Object.assign(fields, destination);
     }
     if (active) this.assertPublishable({ ...current.hotel, ...fields });
-    return this.write(current, fields, hotelTimezone);
+    return this.write(
+      current,
+      translationUpdate(
+        fields,
+        input.translations,
+        managerId ? HOTEL_MANAGER_TEXT : HOTEL_TEXT,
+      ),
+      hotelTimezone,
+    );
   }
 
   async assignManager(id: string, memberId: string | null) {
@@ -416,7 +441,7 @@ export class HotelService {
       );
     const managerId = memberId === null ? null : objectId(memberId);
     if (managerId) await this.verifyManager(managerId);
-    return this.write(current, { managerId });
+    return this.write(current, { $set: { managerId } });
   }
 
   async changeStatus(id: string, next: HotelStatus) {
@@ -445,6 +470,6 @@ export class HotelService {
           : undefined,
       ]);
     }
-    return this.write(current, { hotelStatus: next }, hotelTimezone);
+    return this.write(current, { $set: { hotelStatus: next } }, hotelTimezone);
   }
 }

@@ -1,3 +1,4 @@
+import { CatalogTranslations } from '../i18n/translation.model.js';
 import { Field, Float, ID, Int, ObjectType } from '@nestjs/graphql';
 import { CatalogPage, CatalogRecord } from '../common/catalog/catalog.model.js';
 import { HotelImage } from '../hotel/hotel.model.js';
@@ -40,6 +41,8 @@ class RoomInventoryCounts {
 
 @ObjectType()
 export class ManagedRoomType extends RoomType {
+  @Field(() => CatalogTranslations, { nullable: true })
+  translations?: CatalogTranslations;
   @Field(() => RoomInventoryCounts) inventory!: RoomInventoryCounts;
 }
 

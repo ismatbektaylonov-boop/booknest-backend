@@ -1,3 +1,11 @@
+import { DEFAULT_LOCALE, type Locale } from '../i18n/locale.js';
+import {
+  CATALOG_TEXT,
+  localizedFields,
+  localizedSearch,
+  translationsForInsert,
+  translationUpdate,
+} from '../i18n/translated-text.js';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import type { InferSchemaType, PipelineStage, Types } from 'mongoose';
 import { CountryService } from '../country/country.service.js';
@@ -6,7 +14,6 @@ import {
   allowedUpdate,
   catalogSort,
   findCatalogPage,
-  literalSearch,
   makeSlug,
   objectId,
   rejectDuplicate,
@@ -64,6 +71,7 @@ export class CityService {
     const record = await rejectDuplicate(
       model.create({
         ...allowedUpdate(input, updateFields),
+        translations: translationsForInsert(input.translations, CATALOG_TEXT),
         countryId,
         citySlug: makeSlug(input.cityName),
       }),
@@ -78,7 +86,11 @@ export class CityService {
       model
         .findOneAndUpdate(
           { _id: objectId(id), cityStatus: { $ne: CatalogStatus.ARCHIVED } },
-          { $set: allowedUpdate(input, updateFields) },
+          translationUpdate(
+            allowedUpdate(input, updateFields),
+            input.translations,
+            CATALOG_TEXT,
+          ),
           { returnDocument: 'after', runValidators: true },
         )
         .lean(),
@@ -114,13 +126,17 @@ export class CityService {
     return toCity(record);
   }
 
-  async publicList(input: CityListInput, featured = input.featured) {
+  async publicList(
+    input: CityListInput,
+    locale: Locale,
+    featured = input.featured,
+  ) {
     const model = await this.model();
     const [result] = await model.aggregate<{
       items: CityRecord[];
       counts: { total: number }[];
     }>([
-      { $match: this.filters(input, CatalogStatus.ACTIVE, featured) },
+      { $match: this.filters(input, CatalogStatus.ACTIVE, featured, locale) },
       { $sort: catalogSort('cityName', input.sort) },
       ...this.activeCountry(),
       {
@@ -134,7 +150,12 @@ export class CityService {
       },
     ]);
     return {
-      items: result.items.map(toCity),
+      items: result.items.map((row) =>
+        localizedFields(toCity(row), locale, {
+          name: 'cityName',
+          description: 'cityDescription',
+        }),
+      ),
       total: result.counts[0]?.total ?? 0,
       page: input.page,
       pageSize: input.pageSize,
@@ -160,17 +181,17 @@ export class CityService {
     input: CityListInput,
     status?: CatalogStatus,
     featured = input.featured,
+    locale?: Locale,
   ) {
-    const pattern = literalSearch(input.search);
     return {
       ...(status && { cityStatus: status }),
       ...(featured !== undefined && { cityFeatured: featured }),
       ...(input.countryId && { countryId: objectId(input.countryId) }),
-      ...(pattern && { $or: [{ cityName: pattern }, { citySlug: pattern }] }),
+      ...localizedSearch(input.search, locale, ['cityName', 'citySlug']),
     };
   }
 
-  async bySlug(countrySlug: string, citySlug: string) {
+  async bySlug(countrySlug: string, citySlug: string, locale = DEFAULT_LOCALE) {
     const country = await this.countries.bySlug(countrySlug);
     const model = await this.model();
     const [city] = await model.aggregate<CityRecord>([
@@ -185,7 +206,10 @@ export class CityService {
       { $limit: 1 },
     ]);
     if (!city) throw new NotFoundException('City not found');
-    return toCity(city);
+    return localizedFields(toCity(city), locale, {
+      name: 'cityName',
+      description: 'cityDescription',
+    });
   }
 
   private activeCountry(): PipelineStage[] {

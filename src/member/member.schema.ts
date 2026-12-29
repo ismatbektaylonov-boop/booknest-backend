@@ -1,5 +1,6 @@
 import { registerEnumType } from '@nestjs/graphql';
 import { Schema } from 'mongoose';
+import { DEFAULT_LOCALE, Locale } from '../i18n/locale.js';
 
 export enum MemberRole {
   USER = 'USER',
@@ -43,6 +44,11 @@ export const MemberSchema = new Schema(
     memberPhone: String,
     memberImage: String,
     memberCountry: String,
+    memberPreferredLanguage: {
+      type: String,
+      enum: Locale,
+      default: DEFAULT_LOCALE,
+    },
     memberBookings: { type: Number, default: 0, required: true },
     memberReviews: { type: Number, default: 0, required: true },
     memberFavorites: { type: Number, default: 0, required: true },

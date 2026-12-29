@@ -1,4 +1,4 @@
-import { Field, InputType, Int } from '@nestjs/graphql';
+import { Field, InputType, Int, OmitType } from '@nestjs/graphql';
 import { Transform } from 'class-transformer';
 import {
   IsEmail,
@@ -14,6 +14,7 @@ import {
   ValidateIf,
 } from 'class-validator';
 import { registerEnumType } from '@nestjs/graphql';
+import { Locale } from '../i18n/locale.js';
 import { MemberRole, MemberStatus } from './member.schema.js';
 
 export function normalizeEmail(email: string): string {
@@ -86,10 +87,17 @@ export class UpdateMemberInput {
   @present
   @Matches(/^[A-Z]{2}$/)
   memberCountry?: string;
+
+  @Field(() => Locale, { nullable: true })
+  @present
+  @IsEnum(Locale)
+  memberPreferredLanguage?: Locale;
 }
 
 @InputType()
-export class AdminUpdateMemberInput extends UpdateMemberInput {
+export class AdminUpdateMemberInput extends OmitType(UpdateMemberInput, [
+  'memberPreferredLanguage',
+] as const) {
   @Field(() => MemberRole, { nullable: true })
   @present
   @IsEnum(MemberRole)

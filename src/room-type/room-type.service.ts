@@ -1,3 +1,9 @@
+import type { Locale } from '../i18n/locale.js';
+import {
+  CATALOG_TEXT,
+  translationsForInsert,
+  translationUpdate,
+} from '../i18n/translated-text.js';
 import {
   BadRequestException,
   ConflictException,
@@ -40,6 +46,7 @@ import { RoomTypeStatus } from './room-type.enums.js';
 import {
   groupInventory,
   inventoryStage,
+  localizedRoomType,
   publicRoomAmenities,
   publicRoomTypeRelations,
   roomTypeFilters,
@@ -181,6 +188,7 @@ export class RoomTypeService {
         throw new BadRequestException('A room currency is required');
       const fields = {
         ...allowedUpdate(input, editable),
+        translations: translationsForInsert(input.translations, CATALOG_TEXT),
         roomCurrency,
         roomTypeSlug,
         hotelId,
@@ -249,7 +257,7 @@ export class RoomTypeService {
       const updated = await model
         .findOneAndUpdate(
           scope,
-          { $set: fields },
+          translationUpdate(fields, input.translations, CATALOG_TEXT),
           { returnDocument: 'after', runValidators: true, session },
         )
         .lean();
@@ -369,7 +377,7 @@ export class RoomTypeService {
     return hotel._id;
   }
 
-  async publicBySlug(hotelSlug: string, roomTypeSlug: string) {
+  async publicBySlug(hotelSlug: string, roomTypeSlug: string, locale: Locale) {
     const hotelId = await this.publicHotelId(hotelSlug);
     const model = await this.model();
     const [record] = await model.aggregate<RoomTypeView>([
@@ -384,16 +392,21 @@ export class RoomTypeService {
       ...publicRoomAmenities(),
     ]);
     if (!record) throw new NotFoundException('Room type not found');
-    return toRoomType(record);
+    return localizedRoomType(record, locale);
   }
 
-  async publicList(slug: string, input: RoomTypeListInput) {
+  async publicList(slug: string, input: RoomTypeListInput, locale: Locale) {
     const hotelId = await this.publicHotelId(slug);
     return this.page(
       input,
-      { ...roomTypeFilters(input), hotelId, roomStatus: RoomTypeStatus.ACTIVE },
+      {
+        ...roomTypeFilters(input, locale),
+        hotelId,
+        roomStatus: RoomTypeStatus.ACTIVE,
+      },
       [],
       true,
+      locale,
     );
   }
 
@@ -426,6 +439,7 @@ export class RoomTypeService {
     filter: QueryFilter<RoomTypeRecord>,
     ownership: PipelineStage[],
     publicView: boolean,
+    locale?: Locale,
   ) {
     const model = await this.model();
     const filterAmenities = publicView && !!input.amenityIds?.length;
@@ -450,7 +464,9 @@ export class RoomTypeService {
     return {
       page: input.page,
       pageSize: input.pageSize,
-      items: page.items.map(toRoomType),
+      items: page.items.map((row) =>
+        locale ? localizedRoomType(row, locale) : toRoomType(row),
+      ),
       total: page.counts[0]?.total ?? 0,
     };
   }

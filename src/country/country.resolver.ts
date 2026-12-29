@@ -1,3 +1,5 @@
+import { CatalogLocale } from '../i18n/catalog-locale.decorator.js';
+import type { Locale } from '../i18n/locale.js';
 import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { Public, Roles } from '../auth/auth.decorators.js';
 import { MemberRole } from '../member/member.schema.js';
@@ -16,22 +18,26 @@ export class CountryResolver {
 
   @Public()
   @Query(() => CountryPage)
-  getCountries(@Args('input', { defaultValue: {} }) input: CountryListInput) {
-    return this.service.publicList(input);
+  getCountries(
+    @Args('input', { defaultValue: {} }) input: CountryListInput,
+    @CatalogLocale() locale: Locale,
+  ) {
+    return this.service.publicList(input, locale);
   }
 
   @Public()
   @Query(() => Country)
-  getCountry(@Args('slug') slug: string) {
-    return this.service.bySlug(slug);
+  getCountry(@Args('slug') slug: string, @CatalogLocale() locale: Locale) {
+    return this.service.bySlug(slug, locale);
   }
 
   @Public()
   @Query(() => CountryPage)
   getFeaturedCountries(
     @Args('input', { defaultValue: {} }) input: CountryListInput,
+    @CatalogLocale() locale: Locale,
   ) {
-    return this.service.publicList(input, true);
+    return this.service.publicList(input, locale, true);
   }
 
   @Roles(MemberRole.ADMIN)

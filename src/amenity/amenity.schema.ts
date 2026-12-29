@@ -1,8 +1,10 @@
+import { CATALOG_TEXT, translationSchema } from '../i18n/translated-text.js';
 import { Schema } from 'mongoose';
 import { CatalogStatus } from '../common/catalog/catalog.dto.js';
 
 export const AmenitySchema = new Schema(
   {
+    translations: translationSchema(CATALOG_TEXT),
     amenityName: { type: String, required: true, trim: true },
     amenitySlug: {
       type: String,

@@ -1,6 +1,12 @@
+import type { Locale } from '../i18n/locale.js';
+import {
+  HOTEL_POLICY_TEXT,
+  localizedFields,
+  localizedSearch,
+} from '../i18n/translated-text.js';
 import type { PipelineStage, Types } from 'mongoose';
 import { CatalogStatus } from '../common/catalog/catalog.dto.js';
-import { literalSearch, objectId } from '../common/catalog/catalog.js';
+import { objectId } from '../common/catalog/catalog.js';
 import type { HotelListInput } from './hotel.dto.js';
 import { HotelSort, type HotelStatus } from './hotel.enums.js';
 import type { HotelRecord } from './hotel.schema.js';
@@ -9,8 +15,8 @@ export function hotelFilters(
   input: HotelListInput,
   status?: HotelStatus,
   featured = input.featured,
+  locale?: Locale,
 ) {
-  const search = literalSearch(input.search);
   return {
     ...(status && { hotelStatus: status }),
     ...(featured !== undefined && { hotelFeatured: featured }),
@@ -21,13 +27,11 @@ export function hotelFilters(
     ...(input.amenityIds?.length && {
       hotelAmenities: { $all: input.amenityIds.map(objectId) },
     }),
-    ...(search && {
-      $or: [
-        { hotelName: search },
-        { hotelSlug: search },
-        { hotelDescription: search },
-      ],
-    }),
+    ...localizedSearch(input.search, locale, [
+      'hotelName',
+      'hotelSlug',
+      'hotelDescription',
+    ]),
   };
 }
 
@@ -165,5 +169,24 @@ export function toHotel(record: HotelViewRecord) {
     hotelImages: [...hotelImages].sort(
       (left, right) => left.sortOrder - right.sortOrder,
     ),
+  };
+}
+
+export function localizedHotel(record: HotelViewRecord, locale: Locale) {
+  const hotel = localizedFields(toHotel(record), locale, {
+    name: 'hotelName',
+    description: 'hotelDescription',
+  });
+  const translated = record.translations?.[locale];
+  const policies = { ...hotel.hotelPolicies };
+  for (const key of HOTEL_POLICY_TEXT) {
+    const value = translated?.[key];
+    if (value) policies[key] = value;
+  }
+  return {
+    ...hotel,
+    hotelPolicies: Object.keys(policies).length
+      ? policies
+      : hotel.hotelPolicies,
   };
 }

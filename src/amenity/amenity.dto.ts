@@ -1,3 +1,7 @@
+import {
+  CatalogTranslationsInput,
+  TranslationInput,
+} from '../i18n/translation.dto.js';
 import { Field, InputType, Int, PartialType } from '@nestjs/graphql';
 import {
   IsEnum,
@@ -19,6 +23,9 @@ import {
 
 @InputType()
 export class CreateAmenityInput {
+  @TranslationInput(() => CatalogTranslationsInput)
+  translations?: CatalogTranslationsInput;
+
   @Field()
   @trimmed
   @IsString()

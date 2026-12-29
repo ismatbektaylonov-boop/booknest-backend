@@ -1,7 +1,9 @@
+import type { Locale } from '../i18n/locale.js';
+import { localizedFields, localizedSearch } from '../i18n/translated-text.js';
 import { BadRequestException } from '@nestjs/common';
 import type { PipelineStage } from 'mongoose';
 import { CatalogStatus } from '../common/catalog/catalog.dto.js';
-import { literalSearch, objectId } from '../common/catalog/catalog.js';
+import { objectId } from '../common/catalog/catalog.js';
 import { HotelStatus } from '../hotel/hotel.enums.js';
 import { publicDestinations } from '../hotel/hotel.queries.js';
 import { RoomStatus } from '../room/room.enums.js';
@@ -10,21 +12,18 @@ import type { RoomTypeListInput } from './room-type.dto.js';
 import { RoomTypeSort } from './room-type.enums.js';
 import type { RoomTypeRecord } from './room-type.schema.js';
 
-export function roomTypeFilters(input: RoomTypeListInput) {
-  const search = literalSearch(input.search);
+export function roomTypeFilters(input: RoomTypeListInput, locale?: Locale) {
   const groupSize =
     input.adults !== undefined || input.children !== undefined
       ? (input.adults ?? 1) + (input.children ?? 0)
       : 0;
   const guests = Math.max(groupSize, input.guests ?? 0);
   return {
-    ...(search && {
-      $or: [
-        { roomTypeName: search },
-        { roomTypeSlug: search },
-        { roomDescription: search },
-      ],
-    }),
+    ...localizedSearch(input.search, locale, [
+      'roomTypeName',
+      'roomTypeSlug',
+      'roomDescription',
+    ]),
     ...(input.currency && { roomCurrency: input.currency }),
     ...(input.adults !== undefined && {
       roomMaxAdults: { $gte: input.adults },
@@ -185,4 +184,11 @@ export function toRoomType(record: RoomTypeView) {
     roomImages: [...roomImages].sort((a, b) => a.sortOrder - b.sortOrder),
     inventory: inventoryRows?.[0] ?? emptyInventory,
   };
+}
+
+export function localizedRoomType(record: RoomTypeView, locale: Locale) {
+  return localizedFields(toRoomType(record), locale, {
+    name: 'roomTypeName',
+    description: 'roomDescription',
+  });
 }

@@ -1,3 +1,5 @@
+import { CatalogLocale } from '../i18n/catalog-locale.decorator.js';
+import type { Locale } from '../i18n/locale.js';
 import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { Public, Roles } from '../auth/auth.decorators.js';
 import { MemberRole } from '../member/member.schema.js';
@@ -16,8 +18,11 @@ export class CityResolver {
 
   @Public()
   @Query(() => CityPage)
-  getCities(@Args('input', { defaultValue: {} }) input: CityListInput) {
-    return this.service.publicList(input);
+  getCities(
+    @Args('input', { defaultValue: {} }) input: CityListInput,
+    @CatalogLocale() locale: Locale,
+  ) {
+    return this.service.publicList(input, locale);
   }
 
   @Public()
@@ -25,14 +30,18 @@ export class CityResolver {
   getCity(
     @Args('countrySlug') countrySlug: string,
     @Args('citySlug') citySlug: string,
+    @CatalogLocale() locale: Locale,
   ) {
-    return this.service.bySlug(countrySlug, citySlug);
+    return this.service.bySlug(countrySlug, citySlug, locale);
   }
 
   @Public()
   @Query(() => CityPage)
-  getFeaturedCities(@Args('input', { defaultValue: {} }) input: CityListInput) {
-    return this.service.publicList(input, true);
+  getFeaturedCities(
+    @Args('input', { defaultValue: {} }) input: CityListInput,
+    @CatalogLocale() locale: Locale,
+  ) {
+    return this.service.publicList(input, locale, true);
   }
 
   @Roles(MemberRole.ADMIN)

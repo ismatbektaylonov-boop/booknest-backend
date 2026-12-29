@@ -1,3 +1,4 @@
+import { CATALOG_TEXT, translationSchema } from '../i18n/translated-text.js';
 import { Schema, type InferSchemaType, type Types } from 'mongoose';
 import { validGallery } from '../hotel/hotel.validation.js';
 import { ROOM_CURRENCIES } from './room-currencies.js';
@@ -30,6 +31,7 @@ const ImageSchema = new Schema(
 
 export const RoomTypeSchema = new Schema(
   {
+    translations: translationSchema(CATALOG_TEXT),
     hotelId: {
       type: Schema.Types.ObjectId,
       ref: 'Hotel',

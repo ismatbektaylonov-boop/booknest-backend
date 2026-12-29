@@ -1,3 +1,7 @@
+import {
+  CatalogTranslationsInput,
+  TranslationInput,
+} from '../i18n/translation.dto.js';
 import { Field, InputType, OmitType, PartialType } from '@nestjs/graphql';
 import {
   IsBoolean,
@@ -20,6 +24,9 @@ import { COUNTRY_CODES, CURRENCY_CODES } from './country-codes.js';
 
 @InputType()
 export class CreateCountryInput {
+  @TranslationInput(() => CatalogTranslationsInput)
+  translations?: CatalogTranslationsInput;
+
   @Field()
   @trimmed
   @IsString()

@@ -1,4 +1,8 @@
 import {
+  CatalogTranslationsInput,
+  TranslationInput,
+} from '../i18n/translation.dto.js';
+import {
   Field,
   Float,
   ID,
@@ -56,6 +60,9 @@ export class RoomBedInput {
 
 @InputType()
 export class CreateRoomTypeInput {
+  @TranslationInput(() => CatalogTranslationsInput)
+  translations?: CatalogTranslationsInput;
+
   @Field(() => ID)
   @IsMongoId()
   hotelId!: string;

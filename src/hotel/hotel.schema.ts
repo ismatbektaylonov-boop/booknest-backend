@@ -1,3 +1,4 @@
+import { HOTEL_TEXT, translationSchema } from '../i18n/translated-text.js';
 import { Schema, type InferSchemaType, type Types } from 'mongoose';
 import { HotelStatus } from './hotel.enums.js';
 import {
@@ -37,6 +38,7 @@ const PoliciesSchema = new Schema(
 
 export const HotelSchema = new Schema(
   {
+    translations: translationSchema(HOTEL_TEXT),
     hotelName: { type: String, required: true, trim: true, maxlength: 120 },
     hotelSlug: { type: String, required: true, unique: true, immutable: true },
     hotelDescription: String,
