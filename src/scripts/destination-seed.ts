@@ -1,3 +1,4 @@
+import { localizeCatalogSeeds } from './catalog-localization.js';
 import {
   CATEGORY_NAME_COLLATION,
   CategorySchema,
@@ -61,4 +62,7 @@ export async function seedDestinations(database: DatabaseService) {
       CATEGORY_NAME_COLLATION,
     );
   }
+  const db = countries.db.db;
+  if (!db) throw new Error('MongoDB is not connected');
+  await localizeCatalogSeeds(db, { apply: true, group: 'destinations' });
 }

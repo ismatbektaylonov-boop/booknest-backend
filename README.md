@@ -327,6 +327,63 @@ query AssignedInventory($hotelId: ID!) {
 
 Inventory counts describe operational stock. Date-based availability will require a separate reservation model keyed by room and stay date, with transactional claims and a price snapshot for each booking. Phase 05 ships no real room fixtures or date-based inventory writes.
 
+## Catalog localization
+
+BookNest supports English (`en`, the default), Uzbek (`uz`), Korean (`ko`), Russian (`ru`), and Japanese (`ja`). On public catalog queries, `Accept-Language` selects the highest-weight supported language. Regional tags such as `en-US`, `ko-KR`, and `uz-UZ` use their base language. An unsupported explicit header selects English. With the header omitted, a valid bearer session can supply the member's saved preference, otherwise the API uses English. This selection is scoped to the request.
+
+```sh
+curl http://localhost:7005/graphql -H 'Content-Type: application/json' \
+  -H 'Accept-Language: ko' -d '{"query":"query($slug:String!){getCountry(slug:$slug){countryName countryDescription}}","variables":{"slug":"japan"}}'
+
+curl http://localhost:7005/graphql -H 'Content-Type: application/json' \
+  -H 'Accept-Language: uz' -d '{"query":"{ getAmenities { items { amenityName } } }"}'
+```
+
+Countries, cities, categories, amenities, hotels, and room types have optional `translations.<locale>` objects. Each translated name or description is selected independently. Missing or cleared text falls back to the original English field. Hotels also localize each policy independently. Official hotel names stay canonical unless an administrator provides a localized display name. Existing name and description fields are still strings, and slugs remain stable in every language.
+
+Management operations return canonical text and can select the full translation tree. For example, an administrator can run:
+
+```graphql
+mutation TranslateCountry($id: ID!) {
+  updateCountry(
+    id: $id
+    input: {
+      translations: {
+        ko: { description: "새로운 설명" }
+        uz: { name: "Yaponiya" }
+      }
+    }
+  ) {
+    countryName
+    translations {
+      ko {
+        name
+        description
+      }
+      uz {
+        name
+      }
+    }
+  }
+}
+```
+
+Provide only the languages and fields to edit. An explicit `null` clears an individual field and prevents the seed from restoring it. Other fields and languages stay intact. Allowed keys are `name` and `description`. Hotel entries also accept `cancellationPolicy`, `childPolicy`, `petPolicy`, `smokingPolicy`, and `additionalInformation`. Assigned hotel managers can translate descriptions and policies and can translate the names and descriptions of their assigned hotels' room types. Administrator operations retain control of hotel names and protected fields. Members can set their own `memberPreferredLanguage` with `updateMember(input: { memberPreferredLanguage: uz })`.
+
+Catalog search matches the selected language's name and the existing English search fields. Matching remains literal and case-insensitive, with composed and decomposed Unicode supported. Current sort orders, filters, pagination, and visibility rules still apply.
+
+For a future Next.js client, configure the same locales in [next-intl](https://next-intl.dev/docs/routing/configuration) and send the active UI locale as `Accept-Language`. Use GraphQL `extensions.code` values such as `BAD_USER_INPUT`, `UNAUTHENTICATED`, and `FORBIDDEN` to select messages in the frontend's own locale dictionaries. Avoid relying on the English message text for application logic. The API sends the selected language in `Content-Language`.
+
+### Localized seeds and migration
+
+The destination and amenity seeds include localized text for 8 countries, 23 cities, 6 categories, and 12 amenities. Canonical English is supplied by the original seed fields. A rerun fills missing fields while preserving editor-supplied values and timestamps. If the canonical text was changed, the seed skips its missing translations so it does not introduce translations of stale copy.
+
+```sh
+npm run migrate:localization -- --dry-run
+```
+
+The default migration mode is read-only. It reports expected and matched records, fields already present, fields skipped because the canonical text changed, and fields it would fill. It creates no collections or indexes. After explicit approval for the target database, `npm run migrate:localization -- --apply` fills eligible missing fields on existing records. The normal `seed:destinations` and `seed:amenities` commands can also insert missing catalog records and therefore write to the configured database. Run tests and preview migrations against isolated MongoDB first.
+
 ## Verification
 
 ```sh
@@ -337,4 +394,4 @@ npm run build
 npm audit
 ```
 
-The auth, catalog, hotel, and room e2e suites each use a separate temporary MongoDB instance with generated JWT secrets, then stop the instance. The room suite starts a replica set to exercise real transactions. The first run may download MongoDB 8.0.18. The suites require local loopback access and run against their own temporary databases.
+The auth, catalog, hotel, room, and localization e2e suites each use a separate temporary MongoDB instance with generated JWT secrets, then stop the instance. The room and localization suites start replica sets to exercise real transactions. The first run may download MongoDB 8.0.18. The suites require local loopback access and run against their own temporary databases.

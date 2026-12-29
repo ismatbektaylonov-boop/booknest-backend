@@ -22,7 +22,8 @@
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
     "seed:admin": "npm run build && node dist/scripts/seed-admin.js",
     "seed:destinations": "npm run build && node dist/scripts/seed-destinations.js",
-    "seed:amenities": "npm run build && node dist/scripts/seed-amenities.js"
+    "seed:amenities": "npm run build && node dist/scripts/seed-amenities.js",
+    "migrate:localization": "npm run build && node dist/scripts/migrate-localization.js"
   },
   "dependencies": {
     "@apollo/server": "^5.5.5",
