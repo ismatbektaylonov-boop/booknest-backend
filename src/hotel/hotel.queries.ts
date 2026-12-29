@@ -75,29 +75,31 @@ export function withCity(active = false): PipelineStage.FacetPipelineStage[] {
   ];
 }
 
-export function publicDestinations(): PipelineStage[] {
+export function publicDestinations(): PipelineStage.FacetPipelineStage[] {
   const joins = [
     { collection: 'countries', field: 'countryId', status: 'countryStatus' },
     { collection: 'categories', field: 'categoryId', status: 'categoryStatus' },
   ];
   return [
     ...withCity(true),
-    ...joins.flatMap<PipelineStage>(({ collection, field, status }) => [
-      {
-        $lookup: {
-          from: collection,
-          localField: field,
-          foreignField: '_id',
-          as: 'activeDestination',
-          pipeline: [
-            { $match: { [status]: CatalogStatus.ACTIVE } },
-            { $project: { _id: 1 } },
-          ],
+    ...joins.flatMap<PipelineStage.FacetPipelineStage>(
+      ({ collection, field, status }) => [
+        {
+          $lookup: {
+            from: collection,
+            localField: field,
+            foreignField: '_id',
+            as: 'activeDestination',
+            pipeline: [
+              { $match: { [status]: CatalogStatus.ACTIVE } },
+              { $project: { _id: 1 } },
+            ],
+          },
         },
-      },
-      { $match: { 'activeDestination.0': { $exists: true } } },
-      { $unset: 'activeDestination' },
-    ]),
+        { $match: { 'activeDestination.0': { $exists: true } } },
+        { $unset: 'activeDestination' },
+      ],
+    ),
   ];
 }
 

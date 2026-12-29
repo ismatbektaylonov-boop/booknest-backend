@@ -257,6 +257,76 @@ npm run seed:amenities
 
 The seed inserts missing amenities by slug or name and preserves existing fields, statuses, and timestamps. Hotel fixtures exist only in the isolated hotel test suite.
 
+## Room types and physical inventory
+
+A room type belongs to one hotel. Its generated slug is unique within that hotel and survives renaming. It stores capacity, beds, base pricing, images, and amenity references. A physical room belongs to a hotel and a room type at that same hotel. Physical room numbers are normalized for case, Unicode width, and whitespace before the per-hotel uniqueness check. The floor is optional text, such as `B1`. A physical room can move to another room type at the same hotel.
+
+Capacity is independent of the bed count. Each bed type appears at most once with a positive integer quantity. Adult capacity must be at least one. The total capacity must accommodate the maximum adult count and the maximum child count with at least one adult. It cannot exceed the adult and child limits combined. A search for adults and children checks both individual limits and their combined count.
+
+`roomBasePrice` is a positive safe integer in the minor units of `roomCurrency`. In GraphQL, `MinorUnitAmount` accepts numeric integers up to `9007199254740991`. The API returns the integer, the ISO 4217 currency, and its `roomCurrencyMinorUnits` exponent. For example, a value of `1500` means ¥1,500 in JPY, $15.00 in USD, or 1.500 KWD. A new room type defaults to the hotel's current country currency. Changing a stored currency requires an explicit replacement amount. Price sorting requires a currency filter. Currency precision follows the [SIX ISO 4217 register](https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html).
+
+Room types begin as `DRAFT`. Only an administrator can publish a draft or inactive type, deactivate an active type, archive it, or restore it to draft. Publication requires completed details, validated capacity and pricing, one HTTPS cover image, active referenced amenities, a public parent hotel, and at least one `ACTIVE` physical room. Public results hide room types when their hotel, country, city, or category is hidden, or when no active physical room remains. Public results also filter out inactive amenities.
+
+Physical rooms begin as `ACTIVE` and can move between `ACTIVE`, `MAINTENANCE`, and `OUT_OF_SERVICE`. Archiving is terminal, and archived records continue to reserve their room numbers. The private inventory summary is calculated from physical room records and includes the total plus a count for each status. Managers can edit room details, images, amenities, capacity, pricing, and physical rooms only for their assigned hotels. Room and room type writes verify ownership in the same MongoDB transaction as the inventory change. MongoDB Atlas or a local replica set is required for these writes.
+
+| Access        | Operations                                                                                                                                                               |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Public        | `getRoomTypesByHotel`, `getRoomType`                                                                                                                                     |
+| Administrator | `createRoomType`, `updateRoomTypeByAdmin`, `publishRoomType`, `deactivateRoomType`, `archiveRoomType`, `restoreRoomType`, `getAllRoomTypesByAdmin`, `getRoomTypeByAdmin` |
+| Administrator | `createRoom`, `updateRoomByAdmin`, `updateRoomStatusByAdmin`, `getAllRoomsByAdmin`                                                                                       |
+| Manager       | `getMyRoomTypes`, `createMyRoomType`, `updateMyRoomType`, `getMyRooms`, `createMyRoom`, `updateMyRoom`, `updateMyRoomStatus`                                             |
+
+The public API accepts hotel and room type slugs. Lists support search, a maximum of 50 items per page, capacity and amenity filters, and name or price sorting. A price sort needs an explicit `currency`. Private lists also support hotel and status filters. Public room types expose no physical room identifiers, room numbers or inventory totals.
+
+```graphql
+query BrowseRoomTypes($hotelSlug: String!) {
+  getRoomTypesByHotel(
+    hotelSlug: $hotelSlug
+    input: {
+      adults: 2
+      children: 1
+      currency: "JPY"
+      sort: PRICE_ASC
+      pageSize: 10
+    }
+  ) {
+    total
+    items {
+      roomTypeSlug
+      roomMaxGuests
+      roomBasePrice
+      roomCurrency
+      roomCurrencyMinorUnits
+    }
+  }
+}
+
+mutation AddPhysicalRoom($input: CreateRoomInput!) {
+  createRoom(input: $input) {
+    _id
+    roomNumber
+    roomStatus
+  }
+}
+
+query AssignedInventory($hotelId: ID!) {
+  getMyRoomTypes(input: { hotelId: $hotelId }) {
+    items {
+      roomTypeSlug
+      inventory {
+        total
+        active
+        maintenance
+        outOfService
+        archived
+      }
+    }
+  }
+}
+```
+
+Inventory counts describe operational stock. Date-based availability will require a separate reservation model keyed by room and stay date, with transactional claims and a price snapshot for each booking. Phase 05 ships no real room fixtures or date-based inventory writes.
+
 ## Verification
 
 ```sh
@@ -267,4 +337,4 @@ npm run build
 npm audit
 ```
 
-The auth, catalog, and hotel e2e suites each start a separate temporary MongoDB process with generated JWT secrets, test the real indexes and GraphQL API, then stop the instance. The first run may download MongoDB 8.0.18. The suites require local loopback access and run against their own temporary databases.
+The auth, catalog, hotel, and room e2e suites each use a separate temporary MongoDB instance with generated JWT secrets, then stop the instance. The room suite starts a replica set to exercise real transactions. The first run may download MongoDB 8.0.18. The suites require local loopback access and run against their own temporary databases.
