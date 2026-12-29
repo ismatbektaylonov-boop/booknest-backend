@@ -9,7 +9,7 @@ class HotelLocation {
 }
 
 @ObjectType()
-class HotelImage {
+export class HotelImage {
   @Field() url!: string;
   @Field() alt!: string;
   @Field(() => Int) sortOrder!: number;
