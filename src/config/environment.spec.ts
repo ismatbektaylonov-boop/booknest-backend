@@ -8,6 +8,7 @@ describe('environment configuration', () => {
       PORT: 7005,
       CORS_ORIGIN: 'http://localhost:7006',
       MAX_STAY_NIGHTS: 30,
+      BOOKING_HOLD_MINUTES: 15,
       MONGODB_URI: '',
     });
     expect(validateEnvironment({ PORT: '7100' }).PORT).toBe(7100);
@@ -21,6 +22,17 @@ describe('environment configuration', () => {
     );
     expect(() => validateEnvironment({ MAX_STAY_NIGHTS: '366' })).toThrow(
       'MAX_STAY_NIGHTS',
+    );
+  });
+  it('validates the booking hold duration', () => {
+    expect(
+      validateEnvironment({ BOOKING_HOLD_MINUTES: '20' }).BOOKING_HOLD_MINUTES,
+    ).toBe(20);
+    expect(() => validateEnvironment({ BOOKING_HOLD_MINUTES: '61' })).toThrow(
+      'BOOKING_HOLD_MINUTES',
+    );
+    expect(() => validateEnvironment({ BOOKING_HOLD_MINUTES: '0' })).toThrow(
+      'BOOKING_HOLD_MINUTES',
     );
   });
   it('rejects invalid settings without disclosing their values', () => {
