@@ -23,6 +23,7 @@ If installation fails with an `edgesOut` error, use `npx --yes npm@11.6.0 instal
 | `JWT_REFRESH_SECRET`                          | Empty                   | Independent secret for refresh tokens.                                       |
 | `JWT_ACCESS_EXPIRES_IN`                       | `15m`                   | Fixed access token lifetime.                                                 |
 | `JWT_REFRESH_EXPIRES_IN`                      | `7d`                    | Fixed refresh session lifetime.                                              |
+| `MAX_STAY_NIGHTS`                             | `30`                    | Maximum stay length in calendar nights, from 1 to 365.                       |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NICK` | Empty                   | Local or deployment settings for the administrator seed command.             |
 
 Shell environment values take precedence over `.env`. Startup requires both JWT secrets in production, when MongoDB is configured, or when either JWT secret is set. Development can run the foundation endpoints without MongoDB or secrets. In that mode `GET /health/ready` returns 503 and authentication is unavailable. Keep `.env` and any credentials out of Git.
@@ -325,7 +326,7 @@ query AssignedInventory($hotelId: ID!) {
 }
 ```
 
-Inventory counts describe operational stock. Date-based availability will require a separate reservation model keyed by room and stay date, with transactional claims and a price snapshot for each booking. Phase 05 ships no real room fixtures or date-based inventory writes.
+Inventory counts describe operational stock. See [Search and availability](#search-and-availability) for date-based room eligibility and the room-night model used by future bookings.
 
 ## Catalog localization
 
@@ -384,14 +385,181 @@ npm run migrate:localization -- --dry-run
 
 The default migration mode is read-only. It reports expected and matched records, fields already present, fields skipped because the canonical text changed, and fields it would fill. It creates no collections or indexes. After explicit approval for the target database, `npm run migrate:localization -- --apply` fills eligible missing fields on existing records. The normal `seed:destinations` and `seed:amenities` commands can also insert missing catalog records and therefore write to the configured database. Run tests and preview migrations against isolated MongoDB first.
 
+## Search and availability
+
+`SearchModule` combines language-aware catalog matching with the `AvailabilityModule` room-offer query. It applies public visibility rules and room eligibility before paginating hotels. The same room-offer rules power searches with dates and checks for a specific room type. **Searching and checking availability do not reserve inventory.**
+
+| Operation               | Result                                                                                                                                                                     |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `searchHotels`          | A page of qualifying hotels and their room type offers. Supply both stay dates for availability and a stay estimate. Omit both for catalog eligibility and nightly prices. |
+| `getAvailableRoomTypes` | A page of qualifying room type offers at one hotel for a dated stay.                                                                                                       |
+| `checkRoomAvailability` | A dated yes-or-no check for one room type, with a price estimate when eligible.                                                                                            |
+| `getSearchSuggestions`  | Separate lists of visible countries, cities, and hotels with localized names and stable IDs and slugs. Each list defaults to five results and can return up to ten.        |
+
+### Language and filters
+
+Send `Accept-Language` with the selected UI locale. The existing language rules apply, including regional variants, authenticated member preferences when the header is absent, and English fallback for individual fields. Use `Japan`, `Yaponiya`, `일본`, `Япония`, or `日本` with `en`, `uz`, `ko`, `ru`, or `ja` respectively to search for the same destination. Matching is case-insensitive and literal across the selected translation and canonical English. A record that matches both appears once. Slugs remain canonical in every locale.
+
+`searchHotels` accepts destination text, a country or city ID or slug, hotel name, category IDs, a list of hotel star ratings, hotel and room amenity IDs, and a featured flag. It also accepts guest counts, number of rooms, optional stay dates, nightly price bounds, a currency, and a geographic center and radius. The `geo` filter takes `latitude` from −90 to 90, `longitude` from −180 to 180, and `radiusKm` from 0.1 to 1,000. A result's `distanceKm` is populated when a geo filter is provided. Use `DISTANCE_ASC` only with this filter.
+
+List responses have one-based `page`, `pageSize`, `items`, and `total`. The default page size is 20, the maximum page size is 50, and pages are limited to 1,000. Hotel `total` counts hotels with qualifying offers after visibility, search, capacity, and, for dated requests, occupancy checks. A search with dates returns `dateAware: true`. An empty search or availability list returns `items: []` and a zero total when nothing matches. A page beyond the last match returns an empty `items` array with the original total. Each hotel includes up to 20 qualifying offers. Offers are sorted by nightly price when the request specifies a currency and by canonical room type name otherwise. Use `offerCount` for the total qualifying offers and `getAvailableRoomTypes` to page through dated offers for that hotel.
+
+Sort options are `NEWEST` (the default), `NAME_ASC`, `NAME_DESC`, `PRICE_ASC`, `PRICE_DESC`, `STARS_DESC`, and `DISTANCE_ASC`. Name sorting uses canonical hotel names for stable ordering across locales. Price sorting uses each hotel's cheapest qualifying nightly offer in the selected currency. Results use a unique ID as a tie-breaker.
+
+### Dates, room allocation, and prices
+
+Supply `checkIn` and `checkOut` as real calendar dates in `YYYY-MM-DD` format. Check-in must be today or later in the hotel's IANA time zone, and check-out must be later than check-in. A worldwide search evaluates the local date at each candidate hotel and skips hotels where check-in has already passed. A dated request for a specific hotel returns `BAD_USER_INPUT` in that case. The stay limit is `MAX_STAY_NIGHTS`, which defaults to 30 and accepts 1–365 calendar nights. Calendar arithmetic counts nights correctly over daylight-saving changes, leap days, and month or year boundaries.
+
+Occupancy uses the half-open interval `[checkIn, checkOut)`. It includes the check-in night and excludes the check-out night, so stays can meet on a check-out date. An offer needs enough distinct active physical rooms of one room type to accommodate the whole party. Each selected room must be unoccupied on **every** requested night. A room that is in maintenance, out of service, or archived does not qualify. The group must include at least one adult per requested room and fit the room type's adult, child, and total guest limits. Children default to zero and room quantity defaults to one. Requests are bounded to eight rooms, 152 children, and 160 guests in total. Each offer supplies all requested rooms from one room type.
+
+`nightlyPrice`, `minPrice`, and `maxPrice` are per room per night in integer minor units of the specified ISO 4217 currency. Supply a matching `currency` for price filtering or sorting, for example `"JPY"` or `"USD"`. Read `currencyMinorUnits` to format a price correctly. Offers carry their own currencies. The backend performs no currency conversion and does not compare prices across currencies.
+
+`estimatedTotalPrice` multiplies nightly price by rooms and calendar nights, with a safe-integer check. For example, 15,000 USD minor units per night for two rooms for three nights is 90,000 USD minor units. Dated searches and availability lists filter out offers whose stay estimates would overflow the safe-integer range. An otherwise eligible single-room-type check returns `BAD_USER_INPUT` for overflow. The estimate excludes taxes, fees, and pricing adjustments and is subject to booking confirmation. Undated searches have no night count or stay estimate.
+
+### GraphQL examples
+
+Use `POST http://localhost:7005/graphql` with `Content-Type: application/json` and, for example, `Accept-Language: ja-JP`.
+
+```graphql
+query Search($input: SearchHotelsInput!) {
+  searchHotels(input: $input) {
+    dateAware
+    total
+    page
+    pageSize
+    items {
+      hotel {
+        _id
+        hotelName
+        hotelSlug
+      }
+      country {
+        countryName
+      }
+      city {
+        cityName
+      }
+      category {
+        categoryName
+      }
+      amenities {
+        amenityName
+      }
+      distanceKm
+      offerCount
+      offers {
+        roomType {
+          roomTypeSlug
+          roomTypeName
+        }
+        roomAmenities {
+          amenityName
+          amenitySlug
+        }
+        nightlyPrice
+        currency
+        currencyMinorUnits
+        rooms
+        nights
+        estimatedTotalPrice
+      }
+    }
+  }
+}
+
+query AvailableTypes($input: AvailableRoomTypesInput!) {
+  getAvailableRoomTypes(input: $input) {
+    total
+    page
+    pageSize
+    items {
+      roomType {
+        roomTypeSlug
+        roomTypeName
+        roomMaxGuests
+      }
+      nightlyPrice
+      currency
+      currencyMinorUnits
+      rooms
+      nights
+      estimatedTotalPrice
+    }
+  }
+}
+
+query CheckRoom($input: CheckRoomAvailabilityInput!) {
+  checkRoomAvailability(input: $input) {
+    available
+    checkIn
+    checkOut
+    nights
+    rooms
+    currency
+    nightlyPrice
+    estimatedTotalPrice
+  }
+}
+
+query Suggestions($input: SearchSuggestionsInput!) {
+  getSearchSuggestions(input: $input) {
+    countries {
+      _id
+      name
+      slug
+    }
+    cities {
+      _id
+      name
+      slug
+      countrySlug
+    }
+    hotels {
+      _id
+      name
+      slug
+      countrySlug
+    }
+  }
+}
+```
+
+For an undated search, use `{"input":{"destination":"日本","adults":2,"page":1,"pageSize":10,"sort":"NAME_ASC"}}`. For a dated room check, use `{"input":{"hotelSlug":"your-hotel","roomTypeSlug":"your-room-type","checkIn":"2027-06-13","checkOut":"2027-06-16","adults":2,"children":1,"rooms":1}}`, replacing the slugs and dates with your selections. For `AvailableTypes`, send the hotel slug, dates, party size, and optional pagination. For suggestions, use `{"input":{"search":"日本","limit":5}}`.
+
+This search response shows the page metadata when no hotels qualify.
+
+```json
+{
+  "data": {
+    "searchHotels": {
+      "total": 0,
+      "dateAware": false,
+      "page": 1,
+      "pageSize": 10,
+      "items": []
+    }
+  }
+}
+```
+
+### Integration and performance
+
+Availability reads `roomnightoccupancies`, which has a unique compound index on `roomId` and local `stayDate`. Public results expose the offer and price, with physical room IDs, room numbers, inventory counts, occupancy, and reservation data kept private. Geospatial filtering uses the existing hotel `2dsphere` location index. Eligibility and room-night filtering happen in MongoDB before pagination. Search loads localized details only for the selected page. The application resolves the active city time zones near date rollover to apply the same calendar rules in worldwide search and individual hotel checks.
+
+For Phase 07, recheck dates, guest capacity, price, room status, and whole-stay occupancy when confirming a booking. Use the same room-night collection and claim each room and night atomically with the booking so a concurrent request cannot allocate those nights twice. Availability is a snapshot and can change before confirmation. This phase does not write reservations or holds.
+
+Handle invalid filters and dates using GraphQL `extensions.code` values such as `BAD_USER_INPUT`. A missing or hidden hotel or room type can return `NOT_FOUND`. Treat `available: false` as a valid check result. For an unavailable visible room type, the check can return its currency with null prices. Frontend caches should account for the effective language and authenticated member preference. Availability should be fetched again for a current estimate or after the party, dates, currency, or filters change.
+
 ## Verification
 
 ```sh
 npm run lint
+npx --no-install tsc --noEmit
 npm test
 npm run test:e2e
 npm run build
 npm audit
+npm audit --omit=dev
 ```
 
-The auth, catalog, hotel, room, and localization e2e suites each use a separate temporary MongoDB instance with generated JWT secrets, then stop the instance. The room and localization suites start replica sets to exercise real transactions. The first run may download MongoDB 8.0.18. The suites require local loopback access and run against their own temporary databases.
+The auth, catalog, hotel, room, localization, and search and availability e2e suites each use a separate temporary MongoDB instance with generated JWT secrets, then stop the instance. The room, localization, and search and availability suites start replica sets. The first run may download MongoDB 8.0.18. The suites require local loopback access and run against their own temporary databases.

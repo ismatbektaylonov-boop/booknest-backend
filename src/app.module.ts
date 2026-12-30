@@ -20,6 +20,7 @@ import { HealthModule } from './health/health.module.js';
 import { AppResolver } from './graphql/app.resolver.js';
 import { I18nModule } from './i18n/i18n.module.js';
 import { I18nService } from './i18n/i18n.service.js';
+import { SearchModule } from './search/search.module.js';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
 
 @Module({
@@ -39,6 +40,7 @@ import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
     HotelModule,
     RoomTypeModule,
     RoomModule,
+    SearchModule,
     GraphQLModule.forRootAsync<ApolloDriverConfig>({
       driver: ApolloDriver,
       imports: [I18nModule],

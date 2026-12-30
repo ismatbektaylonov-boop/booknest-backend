@@ -50,7 +50,10 @@ export function hotelSort(sort = HotelSort.NEWEST): Record<string, 1 | -1> {
   }
 }
 
-export function withCity(active = false): PipelineStage.FacetPipelineStage[] {
+export function withCity(
+  active = false,
+  includeDetails = false,
+): PipelineStage.FacetPipelineStage[] {
   return [
     {
       $lookup: {
@@ -60,7 +63,9 @@ export function withCity(active = false): PipelineStage.FacetPipelineStage[] {
         as: 'city',
         pipeline: [
           ...(active ? [{ $match: { cityStatus: CatalogStatus.ACTIVE } }] : []),
-          { $project: { cityTimezone: 1, countryId: 1 } },
+          ...(!includeDetails
+            ? [{ $project: { cityTimezone: 1, countryId: 1 } }]
+            : []),
         ],
       },
     },
@@ -75,33 +80,49 @@ export function withCity(active = false): PipelineStage.FacetPipelineStage[] {
         ]
       : []),
     { $set: { hotelTimezone: { $first: '$city.cityTimezone' } } },
-    { $unset: 'city' },
+    ...(includeDetails
+      ? [{ $set: { city: { $first: '$city' } } }]
+      : [{ $unset: 'city' }]),
   ];
 }
 
-export function publicDestinations(): PipelineStage.FacetPipelineStage[] {
+export function publicDestinations(
+  includeDetails = false,
+): PipelineStage.FacetPipelineStage[] {
   const joins = [
-    { collection: 'countries', field: 'countryId', status: 'countryStatus' },
-    { collection: 'categories', field: 'categoryId', status: 'categoryStatus' },
+    {
+      collection: 'countries',
+      field: 'countryId',
+      status: 'countryStatus',
+      as: 'country',
+    },
+    {
+      collection: 'categories',
+      field: 'categoryId',
+      status: 'categoryStatus',
+      as: 'category',
+    },
   ];
   return [
-    ...withCity(true),
+    ...withCity(true, includeDetails),
     ...joins.flatMap<PipelineStage.FacetPipelineStage>(
-      ({ collection, field, status }) => [
+      ({ collection, field, status, as }) => [
         {
           $lookup: {
             from: collection,
             localField: field,
             foreignField: '_id',
-            as: 'activeDestination',
+            as,
             pipeline: [
               { $match: { [status]: CatalogStatus.ACTIVE } },
-              { $project: { _id: 1 } },
+              ...(!includeDetails ? [{ $project: { _id: 1 } }] : []),
             ],
           },
         },
-        { $match: { 'activeDestination.0': { $exists: true } } },
-        { $unset: 'activeDestination' },
+        { $match: { [`${as}.0`]: { $exists: true } } },
+        ...(includeDetails
+          ? [{ $set: { [as]: { $first: `$${as}` } } }]
+          : [{ $unset: as }]),
       ],
     ),
   ];
@@ -109,6 +130,7 @@ export function publicDestinations(): PipelineStage.FacetPipelineStage[] {
 
 export function publicAmenities(
   filter?: string[],
+  includeDetails = false,
 ): PipelineStage.FacetPipelineStage[] {
   return [
     {
@@ -119,7 +141,9 @@ export function publicAmenities(
         as: 'activeAmenities',
         pipeline: [
           { $match: { amenityStatus: CatalogStatus.ACTIVE } },
-          { $project: { _id: 1 } },
+          ...(includeDetails
+            ? [{ $sort: { amenityOrder: 1 as const, _id: 1 as const } }]
+            : [{ $project: { _id: 1 } }]),
         ],
       },
     },
@@ -134,7 +158,7 @@ export function publicAmenities(
         },
       },
     },
-    { $unset: ['activeAmenities', 'managerId'] },
+    { $unset: includeDetails ? 'managerId' : ['activeAmenities', 'managerId'] },
     ...(filter?.length
       ? [{ $match: { hotelAmenities: { $all: filter.map(objectId) } } }]
       : []),
