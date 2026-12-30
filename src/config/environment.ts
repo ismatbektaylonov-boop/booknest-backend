@@ -17,6 +17,7 @@ const environmentSchema = z
       .default('development'),
     PORT: z.coerce.number().int().min(1).max(65535).default(7005),
     CORS_ORIGIN: z.url().default('http://localhost:7006'),
+    MAX_STAY_NIGHTS: z.coerce.number().int().min(1).max(365).default(30),
     MONGODB_URI: z
       .union([z.literal(''), z.string().regex(/^mongodb(?:\+srv)?:\/\//)])
       .default(''),
