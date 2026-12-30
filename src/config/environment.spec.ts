@@ -7,9 +7,21 @@ describe('environment configuration', () => {
       NODE_ENV: 'development',
       PORT: 7005,
       CORS_ORIGIN: 'http://localhost:7006',
+      MAX_STAY_NIGHTS: 30,
       MONGODB_URI: '',
     });
     expect(validateEnvironment({ PORT: '7100' }).PORT).toBe(7100);
+  });
+  it('validates the maximum stay configuration', () => {
+    expect(validateEnvironment({ MAX_STAY_NIGHTS: '45' }).MAX_STAY_NIGHTS).toBe(
+      45,
+    );
+    expect(() => validateEnvironment({ MAX_STAY_NIGHTS: '0' })).toThrow(
+      'MAX_STAY_NIGHTS',
+    );
+    expect(() => validateEnvironment({ MAX_STAY_NIGHTS: '366' })).toThrow(
+      'MAX_STAY_NIGHTS',
+    );
   });
   it('rejects invalid settings without disclosing their values', () => {
     expect(() => validateEnvironment({ PORT: 'not-a-port' })).toThrow('PORT');
