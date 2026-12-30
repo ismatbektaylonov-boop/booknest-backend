@@ -1,3 +1,4 @@
+import { protectReservedInventory } from '../inventory/reservation-protection.js';
 import { DEFAULT_LOCALE, type Locale } from '../i18n/locale.js';
 import {
   CATALOG_TEXT,
@@ -6,7 +7,11 @@ import {
   translationsForInsert,
   translationUpdate,
 } from '../i18n/translated-text.js';
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import type { InferSchemaType, PipelineStage, Types } from 'mongoose';
 import { CountryService } from '../country/country.service.js';
 import { CatalogStatus } from '../common/catalog/catalog.dto.js';
@@ -82,20 +87,41 @@ export class CityService {
 
   async update(id: string, input: UpdateCityInput) {
     const model = await this.model();
+    const _id = objectId(id);
+    const changes = translationUpdate(
+      allowedUpdate(input, updateFields),
+      input.translations,
+      CATALOG_TEXT,
+    );
+    let revision: number | { $exists: false } | undefined;
+    if (input.cityTimezone !== undefined) {
+      const prior = await model.findById(_id).select('cityTimezone __v').lean();
+      if (!prior) throw new NotFoundException('Editable city not found');
+      revision = prior.__v ?? { $exists: false };
+      if (prior.cityTimezone !== input.cityTimezone)
+        await protectReservedInventory(this.database, { cityId: _id });
+    }
     const record = await rejectDuplicate(
       model
         .findOneAndUpdate(
-          { _id: objectId(id), cityStatus: { $ne: CatalogStatus.ARCHIVED } },
-          translationUpdate(
-            allowedUpdate(input, updateFields),
-            input.translations,
-            CATALOG_TEXT,
-          ),
+          {
+            _id,
+            cityStatus: { $ne: CatalogStatus.ARCHIVED },
+            ...(revision === undefined ? {} : { __v: revision }),
+          },
+          {
+            ...changes,
+            ...(revision === undefined ? {} : { $inc: { __v: 1 } }),
+          },
           { returnDocument: 'after', runValidators: true },
         )
         .lean(),
       'City slug already exists in this country',
     );
+    if (!record && revision !== undefined)
+      throw new ConflictException(
+        'City changed while processing the request; retry',
+      );
     if (!record) throw new NotFoundException('Editable city not found');
     return toCity(record);
   }

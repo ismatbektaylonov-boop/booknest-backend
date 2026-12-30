@@ -31,10 +31,23 @@ export type OfferRecord = RoomTypeView & {
   offerAmenities?: OfferAmenityRecord[];
 };
 
-function excludeOccupiedRooms({
-  checkIn,
-  checkOut,
-}: StayRange): PipelineStage.FacetPipelineStage[] {
+export function capacityFilter({
+  adults,
+  children,
+  rooms,
+}: Pick<OfferCriteria, 'adults' | 'children' | 'rooms'>) {
+  // Balancing adults across homogeneous rooms leaves the maximum aggregate child capacity.
+  return {
+    roomMaxAdults: { $gte: Math.ceil(adults / rooms) },
+    roomMaxChildren: { $gte: Math.ceil(children / rooms) },
+    roomMaxGuests: { $gte: Math.ceil((adults + children) / rooms) },
+  };
+}
+
+export function excludeOccupiedRooms(
+  { checkIn, checkOut }: StayRange,
+  now: Date,
+): PipelineStage.FacetPipelineStage[] {
   return [
     {
       $lookup: {
@@ -43,7 +56,15 @@ function excludeOccupiedRooms({
         foreignField: 'roomId',
         as: 'occupiedNights',
         pipeline: [
-          { $match: { stayDate: { $gte: checkIn, $lt: checkOut } } },
+          {
+            $match: {
+              stayDate: { $gte: checkIn, $lt: checkOut },
+              $or: [
+                { holdExpiresAt: { $exists: false } },
+                { holdExpiresAt: { $gt: now } },
+              ],
+            },
+          },
           { $limit: 1 },
           { $project: { _id: 1 } },
         ],
@@ -57,16 +78,8 @@ export function qualifyRoomTypes(
   criteria: OfferCriteria,
   limitToSafeEstimate = true,
 ): PipelineStage.FacetPipelineStage[] {
-  const {
-    adults,
-    children,
-    rooms,
-    currency,
-    minPrice,
-    maxPrice,
-    roomAmenityIds,
-    stay,
-  } = criteria;
+  const { rooms, currency, minPrice, maxPrice, roomAmenityIds, stay, now } =
+    criteria;
   const maxSafePrice =
     stay && limitToSafeEstimate
       ? Math.floor(Number.MAX_SAFE_INTEGER / (rooms * stay.nights))
@@ -76,11 +89,7 @@ export function qualifyRoomTypes(
     {
       $match: {
         roomStatus: RoomTypeStatus.ACTIVE,
-        // A balanced adult allocation leaves enough aggregate child slots whenever
-        // the adult, child, and combined capacities all cover the group.
-        roomMaxAdults: { $gte: Math.ceil(adults / rooms) },
-        roomMaxChildren: { $gte: Math.ceil(children / rooms) },
-        roomMaxGuests: { $gte: Math.ceil((adults + children) / rooms) },
+        ...capacityFilter(criteria),
         roomBasePrice: {
           $gte: minPrice ?? 1,
           $lte: Math.min(maxPrice ?? maxSafePrice, maxSafePrice),
@@ -106,7 +115,7 @@ export function qualifyRoomTypes(
               $expr: { $eq: ['$hotelId', '$$offerHotelId'] },
             },
           },
-          ...(stay ? excludeOccupiedRooms(stay) : []),
+          ...(stay ? excludeOccupiedRooms(stay, now) : []),
           { $limit: rooms },
           { $project: { _id: 1 } },
         ],

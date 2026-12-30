@@ -1,3 +1,4 @@
+import { protectReservedInventory } from '../inventory/reservation-protection.js';
 import type { Locale } from '../i18n/locale.js';
 import {
   CATALOG_TEXT,
@@ -244,6 +245,16 @@ export class RoomTypeService {
         ...(requestedAmenities && { roomAmenities: requestedAmenities }),
       };
       const next = { ...current, ...fields };
+      if (
+        next.roomMaxAdults < current.roomMaxAdults ||
+        next.roomMaxChildren < current.roomMaxChildren ||
+        next.roomMaxGuests < current.roomMaxGuests
+      )
+        await protectReservedInventory(
+          this.database,
+          { hotelId, roomTypeId: _id },
+          session,
+        );
       validateDetails(next);
       const active = current.roomStatus === RoomTypeStatus.ACTIVE;
       if (active) assertPublishable(next);
@@ -300,6 +311,12 @@ export class RoomTypeService {
       if (!permitted[next].includes(current.roomStatus))
         throw new ConflictException('Invalid room type status transition');
 
+      if (current.roomStatus === RoomTypeStatus.ACTIVE)
+        await protectReservedInventory(
+          this.database,
+          { hotelId, roomTypeId: _id },
+          session,
+        );
       if (next === RoomTypeStatus.ACTIVE) {
         validateDetails(current);
         assertPublishable(current);

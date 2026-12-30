@@ -1,3 +1,4 @@
+import { protectReservedInventory } from '../inventory/reservation-protection.js';
 import {
   BadRequestException,
   ConflictException,
@@ -144,7 +145,8 @@ export class RoomService {
         await this.requireRoomType(types, room.hotelId, roomTypeId, session);
       return {
         ...allowedUpdate(input, ['roomNumber', 'roomFloor']),
-        ...(roomTypeId && { roomTypeId }),
+        ...(roomTypeId &&
+          !roomTypeId.equals(room.roomTypeId) && { roomTypeId }),
       };
     });
   }
@@ -183,6 +185,15 @@ export class RoomService {
         );
       const update = await fields(room, session);
       if (!update) return toRoom(room);
+      if (
+        update.roomTypeId !== undefined ||
+        (update.roomStatus && update.roomStatus !== RoomStatus.ACTIVE)
+      )
+        await protectReservedInventory(
+          this.database,
+          { hotelId: room.hotelId, allocatedRoomIds: room._id },
+          session,
+        );
       const saved = await rejectDuplicate(
         model
           .findOneAndUpdate(

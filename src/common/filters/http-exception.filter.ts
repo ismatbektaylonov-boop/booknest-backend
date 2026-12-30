@@ -45,7 +45,16 @@ export class HttpExceptionFilter implements ExceptionFilter {
       return new GraphQLError(
         Array.isArray(message) ? message.join(', ') : message,
         {
-          extensions: { code: graphqlCodes[status] ?? 'INTERNAL_SERVER_ERROR' },
+          extensions: {
+            code:
+              (typeof response === 'object' &&
+              'bookingCode' in response &&
+              typeof response.bookingCode === 'string'
+                ? response.bookingCode
+                : undefined) ??
+              graphqlCodes[status] ??
+              'INTERNAL_SERVER_ERROR',
+          },
         },
       );
     }

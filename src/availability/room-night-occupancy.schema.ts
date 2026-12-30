@@ -17,8 +17,15 @@ export const RoomNightOccupancySchema = new Schema(
       immutable: true,
       validate: isCalendarDate,
     },
+    bookingId: {
+      type: Schema.Types.ObjectId,
+      ref: 'Booking',
+      immutable: true,
+    },
+    holdExpiresAt: Date,
   },
   { collection: ROOM_NIGHT_OCCUPANCY_COLLECTION },
 );
 
 RoomNightOccupancySchema.index({ roomId: 1, stayDate: 1 }, { unique: true });
+RoomNightOccupancySchema.index({ bookingId: 1 }, { sparse: true });

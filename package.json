@@ -23,6 +23,7 @@
     "seed:admin": "npm run build && node dist/scripts/seed-admin.js",
     "seed:destinations": "npm run build && node dist/scripts/seed-destinations.js",
     "seed:amenities": "npm run build && node dist/scripts/seed-amenities.js",
+    "bookings:expire": "node dist/scripts/expire-booking-holds.js",
     "migrate:localization": "npm run build && node dist/scripts/migrate-localization.js"
   },
   "dependencies": {

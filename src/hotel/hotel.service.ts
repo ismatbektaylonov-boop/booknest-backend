@@ -1,3 +1,4 @@
+import { protectReservedInventory } from '../inventory/reservation-protection.js';
 import type { Locale } from '../i18n/locale.js';
 import {
   HOTEL_TEXT,
@@ -418,6 +419,13 @@ export class HotelService {
             ? current.hotel.categoryId
             : objectId(input.categoryId),
       };
+      if (
+        !destination.cityId.equals(current.hotel.cityId) ||
+        !destination.countryId.equals(current.hotel.countryId)
+      )
+        await protectReservedInventory(this.database, {
+          hotelId: current.hotel._id,
+        });
       hotelTimezone = await this.destination(destination, active);
       Object.assign(fields, destination);
     }
@@ -459,6 +467,10 @@ export class HotelService {
     };
     if (!permitted[next].includes(previous))
       throw new ConflictException('Invalid hotel status transition');
+    if (previous === HotelStatus.ACTIVE)
+      await protectReservedInventory(this.database, {
+        hotelId: current.hotel._id,
+      });
     let hotelTimezone: string | undefined;
     if (next === HotelStatus.ACTIVE) {
       this.assertPublishable(current.hotel);

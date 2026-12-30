@@ -53,6 +53,7 @@ export const MemberSchema = new Schema(
     memberReviews: { type: Number, default: 0, required: true },
     memberFavorites: { type: Number, default: 0, required: true },
     lastLoginAt: Date,
+    bookingRevision: { type: Number, select: false },
     credentialVersion: {
       type: Number,
       default: 0,

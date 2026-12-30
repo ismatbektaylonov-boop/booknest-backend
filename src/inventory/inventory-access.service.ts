@@ -4,7 +4,12 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import type { ClientSession, PipelineStage, Types } from 'mongoose';
+import type {
+  ClientSession,
+  PipelineStage,
+  QueryFilter,
+  Types,
+} from 'mongoose';
 import type { AuthenticatedSession } from '../auth/auth.service.js';
 import { objectId } from '../common/catalog/catalog.js';
 import { DatabaseService } from '../database/database.service.js';
@@ -52,6 +57,29 @@ export class InventoryAccessService {
     ];
   }
 
+  managerScope(actor: AuthenticatedSession) {
+    const { managerId } = this.scope(actor);
+    if (!managerId) throw new ForbiddenException();
+    return managerId;
+  }
+
+  async lockHotel(
+    hotelId: Types.ObjectId,
+    session: ClientSession,
+    scope: QueryFilter<HotelRecord>,
+  ) {
+    const model = await this.database.getModel('Hotel', HotelSchema);
+    const hotel = await model
+      .findOneAndUpdate(
+        { ...scope, _id: hotelId },
+        { $inc: { revision: 1 } },
+        { session, returnDocument: 'after', timestamps: false },
+      )
+      .lean<HotelRecord>();
+    if (!hotel) throw new NotFoundException('Hotel not found');
+    return hotel;
+  }
+
   async write<T>(
     actor: AuthenticatedSession,
     hotelId: Types.ObjectId,
@@ -61,14 +89,7 @@ export class InventoryAccessService {
     const model = await this.database.getModel('Hotel', HotelSchema);
     return model.db.transaction(async (session) => {
       // Hotel assignment and inventory writes contend on the same document.
-      const hotel = await model
-        .findOneAndUpdate(
-          { _id: hotelId, ...scope },
-          { $inc: { revision: 1 } },
-          { session, returnDocument: 'after', timestamps: false },
-        )
-        .lean<HotelRecord>();
-      if (!hotel) throw new NotFoundException('Hotel not found');
+      const hotel = await this.lockHotel(hotelId, session, scope);
       if (hotel.hotelStatus === HotelStatus.ARCHIVED)
         throw new ConflictException(
           'Restore the hotel before editing inventory',
