@@ -550,6 +550,144 @@ For Phase 07, recheck dates, guest capacity, price, room status, and whole-stay 
 
 Handle invalid filters and dates using GraphQL `extensions.code` values such as `BAD_USER_INPUT`. A missing or hidden hotel or room type can return `NOT_FOUND`. Treat `available: false` as a valid check result. For an unavailable visible room type, the check can return its currency with null prices. Frontend caches should account for the effective language and authenticated member preference. Availability should be fetched again for a current estimate or after the party, dates, currency, or filters change.
 
+## Demo booking and reservations
+
+BookNest can hold and confirm unpaid demo bookings. A confirmation records a BookNest reservation and protects its room nights in the demo system. It does not represent payment or a commercial hotel reservation. `paymentStatus` is separate from `bookingStatus` and is always `UNPAID` in this phase.
+
+### Lifecycle and inventory
+
+| Starting status | Allowed next status | Rule                                                                                                                                |
+| --------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `HELD`          | `CONFIRMED`         | The owning customer confirms while the hold is valid and the local check-in has not passed. The same room nights remain claimed.    |
+| `HELD`          | `CANCELLED`         | The customer or an administrator cancels before expiry.                                                                             |
+| `HELD`          | `EXPIRED`           | The hold deadline passes. Public availability ignores the claim immediately. Cleanup retains the booking and removes its occupancy. |
+| `CONFIRMED`     | `CANCELLED`         | The customer or administrator cancels before the local check-in calendar date under the demo policy.                                |
+| `CONFIRMED`     | `COMPLETED`         | An administrator or the currently assigned manager completes the booking on or after the local checkout date.                       |
+
+Cancellation, expiration, and completion retain the booking, snapshots, and lifecycle timestamps and release its occupancy. Terminal statuses cannot transition again. Retrying a successful confirmation, cancellation, or completion while the booking is still in that action's result state returns the existing record. The first cancellation reason is preserved. There are no refunds in the demo flow.
+
+`BOOKING_HOLD_MINUTES` defaults to 15 and accepts integers from 1 to 60. Use the returned `holdExpiresAt` to display a countdown, and handle a server rejection when the hold expires. Each member may have up to three active holds and ten successful new holds in a rolling minute. MongoDB serializes these checks per member across processes. A separate GraphQL rate limit allows 40 hold requests per minute per IP and per process.
+
+`BookingModule` uses the same local date and guest-capacity rules as search. It revalidates catalog publication, room type status, and physical room eligibility and allocates distinct rooms across the whole half-open stay `[checkIn, checkOut)`. Each claim lives in `roomnightoccupancies`. A replica-set transaction writes the booking and all claims together. The unique `(roomId, stayDate)` index prevents each physical room night from being claimed twice. Transactions share the hotel revision guard with room and room-type writes and manager reassignment. Creation also checks and writes the destination versions so concurrent catalog changes cannot pass stale visibility checks. Future active reservations protect physical room status or type, room-type capacity or publication, hotel relocation or depublication, and city timezone. The protection check can remain active briefly after checkout near worldwide date rollover. Catalog visibility changes alone leave existing bookings and their snapshots accessible to authorized callers.
+
+The transaction code retries transient failures and uncertain commits separately with bounded attempts. If a request returns `BOOKING_RETRY` or times out, retry with the original inputs. Holds are visible to availability immediately after commit. Confirmation removes the claim deadline, cancellation removes the claims, and new reservations reclaim expired holds transactionally. No TTL collection deletion is used for correctness.
+
+### Price, identity, and checkout
+
+Use GraphQL at `http://localhost:7005/graphql` with a bearer token. Send the UI locale in `Accept-Language`; the existing member language and English field fallback also apply. Booking display names come from the canonical hotel and room type names and their translations at the time of the hold. The guest's names, email, international phone (for example `+819012345678`), and optional special requests are private to authorized booking operations. Render guest text as plain text. The API does not return physical room IDs or numbers.
+
+1. Search and check availability. Pass the selected hotel and room type IDs, the same dates and guests, and the displayed nightly price and currency into checkout.
+2. Generate a new stable 16–128 character `idempotencyKey` for each intended hold. Keep the key across transport retries. The key and normalized request fingerprint are scoped to the authenticated member and hold creation. A matching retry returns the original booking identity and current lifecycle state. A changed payload with the same successful key returns `BOOKING_IDEMPOTENCY_CONFLICT`.
+3. Provide `expectedNightlyPrice` and `expectedCurrency` together to check a prior quote. On `BOOKING_PRICE_CHANGED`, refresh the offer and have the customer explicitly accept the new price before submitting it. When neither field is provided, the hold uses the current server price. The server never accepts a total from the client. `priceSnapshot` stores the per-room nightly minor units, currency and precision, nights, rooms, total accommodation minor units, and when it was captured. Confirmation retains this snapshot.
+4. Show the booking reference and the server's deadline from the hold. Confirm only as an unpaid demo reservation. If checkout ends, cancel using the same booking ID or reference to release inventory.
+
+```graphql
+mutation Hold($input: CreateBookingHoldInput!) {
+  createBookingHold(input: $input) {
+    _id
+    bookingReference
+    bookingStatus
+    paymentStatus
+    holdExpiresAt
+    priceSnapshot {
+      currency
+      currencyMinorUnits
+      nightlyPrice
+      numberOfNights
+      numberOfRooms
+      totalPrice
+    }
+  }
+}
+```
+
+```json
+{
+  "input": {
+    "hotelId": "<hotel ID from search>",
+    "roomTypeId": "<room type ID from search>",
+    "checkIn": "2030-05-01",
+    "checkOut": "2030-05-04",
+    "adults": 2,
+    "children": 0,
+    "rooms": 1,
+    "expectedNightlyPrice": 15000,
+    "expectedCurrency": "JPY",
+    "idempotencyKey": "<unique key for this attempt>",
+    "guestInformation": {
+      "firstName": "Akiko",
+      "lastName": "Example",
+      "email": "guest@example.test",
+      "phone": "+819012345678"
+    }
+  }
+}
+```
+
+```graphql
+mutation Confirm($booking: BookingLookupInput!) {
+  confirmBooking(input: $booking) {
+    bookingReference
+    bookingStatus
+    paymentStatus
+    confirmedAt
+  }
+}
+
+mutation Cancel($input: CancelBookingInput!) {
+  cancelBooking(input: $input) {
+    bookingReference
+    bookingStatus
+    cancelledAt
+  }
+}
+
+query History($filters: BookingListInput!, $booking: BookingLookupInput!) {
+  getMyBookings(input: $filters) {
+    total
+    page
+    pageSize
+    items {
+      bookingReference
+      bookingStatus
+    }
+  }
+  getMyBooking(input: $booking) {
+    bookingReference
+    bookingStatus
+    hotelName
+    roomTypeName
+  }
+}
+
+query Operations($filters: ManagedBookingListInput!) {
+  getMyHotelBookings(input: $filters) {
+    total
+    items {
+      bookingReference
+      bookingStatus
+    }
+  }
+}
+```
+
+Pass exactly one of `id` or `bookingReference` for a lookup. Customers can only access their own bookings. Administrators can use `getAllBookingsByAdmin`, `getBookingByAdmin`, `cancelBookingByAdmin`, and `completeBookingByAdmin`. Managers can use `getMyHotelBookings`, `getMyHotelBooking`, and `completeMyHotelBooking` for currently assigned hotels. Managers cannot cancel or edit payment or pricing. Managed lists support exact dates for `checkIn` and `checkOut`, a UTC calendar day for `createdDate`, and room currency, member, hotel, reference and status filters. List sort options are `NEWEST`, `OLDEST`, `CHECK_IN_ASC`, and `CHECK_IN_DESC`, with stable ID tie-breaks. `UPCOMING` includes stays whose local checkout date has not arrived, including in-progress stays. `PAST` includes stays on or after checkout. Combine period and status filters as needed.
+
+Use GraphQL `extensions.code` for frontend error handling. Booking codes include `BOOKING_HOLD_EXPIRED`, `BOOKING_HOLD_LIMIT`, `BOOKING_RATE_LIMIT`, `BOOKING_UNAVAILABLE`, `BOOKING_CAPACITY`, `BOOKING_INVALID_TRANSITION`, `BOOKING_PRICE_CHANGED`, `BOOKING_PRICE_UNAVAILABLE`, `BOOKING_IDEMPOTENCY_CONFLICT`, and `BOOKING_RETRY`.
+
+### Expiration cleanup and deployment
+
+After building, schedule the bounded cleanup command for the booking database. A batch defaults to 100 holds and accepts a maximum of 500. Run repeated batches if there is a backlog. Multiple processes can run safely because each cleanup transaction changes only a still-held expired booking and deletes only that booking's claims. Read paths treat expired holds as expired even before cleanup. Use a MongoDB replica set or Atlas for booking transactions.
+
+```sh
+npm run build
+npm run bookings:expire -- 100
+```
+
+There is no data backfill. Existing room-night rows without a booking or expiry retain their blocking behavior. The application initializes the booking collection and indexes through its existing model initialization path, including the room-night index on `bookingId`. If deployment uses restricted database credentials, arrange index creation before routing booking traffic. Roll out the updated search and availability code with booking writes so every reader understands deadlines.
+
+Future payment integration should use provider-side idempotency, verify payment events server-side, and reconcile a payment outcome with the hold lifecycle before deciding whether confirmation can proceed. Keep the captured price and currency as the payment basis and preserve a distinct payment state.
+
 ## Verification
 
 ```sh
@@ -562,4 +700,4 @@ npm audit
 npm audit --omit=dev
 ```
 
-The auth, catalog, hotel, room, localization, and search and availability e2e suites each use a separate temporary MongoDB instance with generated JWT secrets, then stop the instance. The room, localization, and search and availability suites start replica sets. The first run may download MongoDB 8.0.18. The suites require local loopback access and run against their own temporary databases.
+The auth, catalog, hotel, room, localization, search and availability, and booking e2e suites each use a separate temporary MongoDB instance with generated JWT secrets, then stop the instance. The room, localization, search and availability, and booking suites start replica sets. The first run may download MongoDB 8.0.18. The suites require local loopback access and run against their own temporary databases.
