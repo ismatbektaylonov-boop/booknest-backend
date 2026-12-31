@@ -2,6 +2,16 @@ import { Locale } from '../i18n/locale.js';
 import type { Translations } from '../i18n/translated-text.js';
 
 type Copy = readonly [name: string, description?: string];
+type SeedText = Translations<'name' | 'description'>;
+
+export function requireSeedText(
+  copies: Readonly<Record<string, SeedText>>,
+  key: string,
+): SeedText {
+  const copy = copies[key];
+  if (!copy) throw new Error('Localization seed is missing an expected entry');
+  return copy;
+}
 
 function texts(
   uz: Copy,
@@ -10,8 +20,8 @@ function texts(
   ja: Copy,
 ): Translations<'name' | 'description'> {
   const text = ([name, description]: Copy) => ({
-    name,
-    ...(description && { description }),
+    name: name.normalize('NFC'),
+    ...(description && { description: description.normalize('NFC') }),
   });
   return {
     [Locale.uz]: text(uz),
@@ -160,6 +170,42 @@ export const countryText = {
     [
       'ウズベキスタン',
       'シルクロードの街を巡り、タイル装飾、中庭のある宿、屋根付きの市場を楽しめます。',
+    ],
+  ),
+  US: texts(
+    [
+      'Amerika Qo‘shma Shtatlari',
+      'Nyu-York muzeylari, Janubiy Kaliforniya sohili yoki Mayamining suv bo‘yidagi mahallalariga sayohat rejalang.',
+    ],
+    [
+      '미국',
+      '뉴욕의 박물관, 남부 캘리포니아 해안, 마이애미의 수변 지역을 중심으로 도시 여행을 계획해 보세요.',
+    ],
+    [
+      'Соединённые Штаты',
+      'Спланируйте поездку вокруг музеев Нью-Йорка, побережья Южной Калифорнии или прибрежных районов Майами.',
+    ],
+    [
+      'アメリカ合衆国',
+      'ニューヨークの美術館、南カリフォルニアの海岸、マイアミの水辺の街を巡る旅を計画してみましょう。',
+    ],
+  ),
+  DE: texts(
+    [
+      'Germaniya',
+      'Berlin muzeylari, Myunxen bozor maydonlari va Gamburgning tarixiy suv bo‘yi hududlari orasida poyezdda sayohat qiling.',
+    ],
+    [
+      '독일',
+      '기차를 타고 베를린의 박물관, 뮌헨의 시장 광장, 함부르크의 역사적인 수변 지구를 둘러보세요.',
+    ],
+    [
+      'Германия',
+      'Путешествуйте на поезде между музеями Берлина, рыночными площадями Мюнхена и исторической набережной Гамбурга.',
+    ],
+    [
+      'ドイツ',
+      'ベルリンの博物館、ミュンヘンの市場広場、ハンブルクの歴史ある水辺を鉄道で巡りましょう。',
     ],
   ),
 } as const;
@@ -496,6 +542,108 @@ export const cityText = {
     [
       'ブハラ',
       '旧市街の近くに泊まり、ドーム屋根の商店街を歩いて巡りましょう。',
+    ],
+  ),
+  'new-york': texts(
+    [
+      'Nyu-York',
+      'Tongni Markaziy bog‘da o‘tkazing, keyin Ist-Riverdan o‘tib shahar manzarasi va mahalla kafelaridan bahramand bo‘ling.',
+    ],
+    [
+      '뉴욕',
+      '센트럴 파크에서 아침을 보낸 뒤 이스트강을 건너 스카이라인을 감상하고 동네 카페를 찾아보세요.',
+    ],
+    [
+      'Нью-Йорк',
+      'Проведите утро в Центральном парке, затем пересеките Ист-Ривер ради вида на небоскрёбы и уютных местных кафе.',
+    ],
+    [
+      'ニューヨーク',
+      '朝はセントラルパークで過ごし、午後はイースト川を渡って高層ビル群の眺めや街角のカフェを楽しみましょう。',
+    ],
+  ),
+  'los-angeles': texts(
+    [
+      'Los-Anjeles',
+      'Shahar markazidagi galereyalar va bozorlarni tomosha qilib, Tinch okeani sohilida sayr qiling.',
+    ],
+    [
+      '로스앤젤레스',
+      '도심의 갤러리와 시장을 둘러본 뒤 태평양 해안을 따라 산책해 보세요.',
+    ],
+    [
+      'Лос-Анджелес',
+      'Посетите галереи и рынки в центре города, а затем прогуляйтесь вдоль побережья Тихого океана.',
+    ],
+    [
+      'ロサンゼルス',
+      'ダウンタウンのギャラリーや市場を巡ったら、太平洋沿いを散歩してみましょう。',
+    ],
+  ),
+  miami: texts(
+    [
+      'Mayami',
+      'Kichik Gavanadagi Kuba kafelariga kirib, Biskayn ko‘rfazi bo‘ylab sayr qilishga vaqt ajrating.',
+    ],
+    [
+      '마이애미',
+      '리틀 하바나의 쿠바식 카페에 들르고 비스케인만 해안을 따라 산책할 시간을 내 보세요.',
+    ],
+    [
+      'Майами',
+      'Загляните в кубинские кафе Маленькой Гаваны и прогуляйтесь вдоль залива Бискейн.',
+    ],
+    [
+      'マイアミ',
+      'リトルハバナのキューバ風カフェに立ち寄り、ビスケーン湾沿いを散歩してみましょう。',
+    ],
+  ),
+  berlin: texts(
+    [
+      'Berlin',
+      'Sayrni Muzeylar orolidan boshlang, keyin Shpre daryosi bo‘ylab bog‘lar va gavjum mahallalarga boring.',
+    ],
+    [
+      '베를린',
+      '박물관섬에서 시작해 슈프레강을 따라 강변 공원과 활기찬 동네를 둘러보세요.',
+    ],
+    [
+      'Берлин',
+      'Начните с Музейного острова, а затем пройдите вдоль Шпрее к прибрежным паркам и оживлённым кварталам.',
+    ],
+    [
+      'ベルリン',
+      '博物館島から出発し、シュプレー川に沿って川辺の公園やにぎやかな街を訪ねましょう。',
+    ],
+  ),
+  munich: texts(
+    [
+      'Myunxen',
+      'Eski shahar va uning oziq-ovqat bozorini aylanib, keyin Ingliz bog‘ida sayr qiling.',
+    ],
+    ['뮌헨', '구시가지와 식료품 시장을 둘러본 뒤 영국정원을 산책해 보세요.'],
+    [
+      'Мюнхен',
+      'Осмотрите старый город и его продуктовый рынок, а затем прогуляйтесь по Английскому саду.',
+    ],
+    ['ミュンヘン', '旧市街と食料品市場を巡ったら、英国庭園を散歩しましょう。'],
+  ),
+  hamburg: texts(
+    [
+      'Gamburg',
+      'Kanallar bo‘ylab g‘ishtin omborlar yonidan o‘ting, so‘ng port paromidan Elba daryosi manzarasini tomosha qiling.',
+    ],
+    [
+      '함부르크',
+      '운하를 따라 붉은 벽돌 창고를 지나고, 항구 페리를 타고 엘베강 풍경을 즐겨 보세요.',
+    ],
+    [
+      'Гамбург',
+      'Пройдите вдоль каналов мимо кирпичных складов, а затем сядьте на портовый паром, чтобы полюбоваться Эльбой.',
+    ],
+    [
+      'ハンブルク',
+      '運河沿いにレンガ造りの倉庫を巡り、港のフェリーからエルベ川の眺めを楽しみましょう。',
     ],
   ),
 } as const;

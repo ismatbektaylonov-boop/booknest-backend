@@ -273,6 +273,71 @@ export const destinations: readonly SeedCountry[] = [
       ],
     ],
   },
+  {
+    name: 'United States',
+    slug: 'united-states',
+    code: 'US',
+    currency: 'USD',
+    timezone: 'America/New_York',
+    description:
+      'Plan a city break around New York’s museums, the Southern California coast, or Miami’s waterfront neighborhoods.',
+    cities: [
+      [
+        'New York',
+        'new-york',
+        40.71427,
+        -74.00597,
+        'Spend a morning in Central Park, then cross the East River for skyline views and neighborhood cafés.',
+      ],
+      [
+        'Los Angeles',
+        'los-angeles',
+        34.05223,
+        -118.24368,
+        'Pair the galleries and markets of downtown with a walk along the Pacific coast.',
+        'America/Los_Angeles',
+      ],
+      [
+        'Miami',
+        'miami',
+        25.77427,
+        -80.19366,
+        'Make time for Cuban cafés in Little Havana and a walk beside Biscayne Bay.',
+      ],
+    ],
+  },
+  {
+    name: 'Germany',
+    slug: 'germany',
+    code: 'DE',
+    currency: 'EUR',
+    timezone: 'Europe/Berlin',
+    description:
+      'Travel by rail between Berlin’s museums, Munich’s market squares, and Hamburg’s historic waterfront.',
+    cities: [
+      [
+        'Berlin',
+        'berlin',
+        52.52437,
+        13.41053,
+        'Start on Museum Island, then follow the Spree to riverside parks and lively neighborhoods.',
+      ],
+      [
+        'Munich',
+        'munich',
+        48.13743,
+        11.57549,
+        'Explore the old town and its food market before a walk through the English Garden.',
+      ],
+      [
+        'Hamburg',
+        'hamburg',
+        53.55073,
+        9.99302,
+        'Follow the canals past brick warehouses and take a harbor ferry for views of the Elbe.',
+      ],
+    ],
+  },
 ];
 
 export const categories = [
@@ -303,3 +368,7 @@ export const categories = [
   ],
   ['Private Villas', 'private-villas', 'Entire residences for a private stay.'],
 ] as const;
+
+export function seedCategoryFilter(name: string, slug: string) {
+  return { $or: [{ categorySlug: slug }, { categoryName: name }] };
+}

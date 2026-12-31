@@ -182,13 +182,28 @@ Send an administrator access token in the `Authorization` header for administrat
 
 ### Destination seed
 
-With the intended MongoDB configured, run:
+Preview the configured database before applying the seed.
 
 ```sh
-npm run seed:destinations
+npm run seed:destinations -- --dry-run
 ```
 
-The seed supplies 8 countries, 23 cities, and 6 categories. It matches countries by code, cities by country and slug, and categories by slug or name. Reruns insert missing records and preserve existing fields and timestamps. The seed leaves image fields empty. City coordinates and time zones are sourced from the [GeoNames gazetteer](https://www.geonames.org/export/) (CC BY 4.0) and checked against the [IANA Time Zone Database](https://www.iana.org/time-zones). Country and currency codes follow [ISO 3166-1](https://www.iso.org/iso-3166-country-codes.html) and the [SIX ISO 4217 register](https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html).
+The preview reports current and projected totals, pending country codes and city and category slugs, and seed-key conflicts. It reads existing documents without creating collections or indexes. Review the target database and preview before running `npm run seed:destinations -- --apply`. Calling the seed with no flags also applies it.
+
+The destination seed supplies 10 countries, 29 cities, and 6 categories. With the separate amenity seed, the expected catalog includes 12 amenities. The seed matches countries by code, cities by country ID and slug, and categories by slug or name. It inserts missing records with their translations and leaves every existing record and timestamp intact. Image fields are left empty.
+
+The expansion adds the United States (`US`, `USD`) and Germany (`DE`, `EUR`). Country and currency codes follow [ISO 3166-1](https://www.iso.org/iso-3166-country-codes.html) and the [SIX ISO 4217 register](https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html).
+
+| City        | Latitude |  Longitude | IANA time zone        | GeoNames record                                                |
+| ----------- | -------: | ---------: | --------------------- | -------------------------------------------------------------- |
+| New York    | 40.71427 |  -74.00597 | `America/New_York`    | [5128581](https://www.geonames.org/5128581/new-york-city.html) |
+| Los Angeles | 34.05223 | -118.24368 | `America/Los_Angeles` | [5368361](https://www.geonames.org/5368361/los-angeles.html)   |
+| Miami       | 25.77427 |  -80.19366 | `America/New_York`    | [4164138](https://www.geonames.org/4164138/miami.html)         |
+| Berlin      | 52.52437 |   13.41053 | `Europe/Berlin`       | [2950159](https://www.geonames.org/2950159/berlin.html)        |
+| Munich      | 48.13743 |   11.57549 | `Europe/Berlin`       | [2867714](https://www.geonames.org/2867714/munich.html)        |
+| Hamburg     | 53.55073 |    9.99302 | `Europe/Berlin`       | [2911298](https://www.geonames.org/2911298/hamburg.html)       |
+
+Coordinates come from the [GeoNames gazetteer](https://www.geonames.org/export/) (CC BY 4.0). Time zone identifiers were checked against the [IANA Time Zone Database](https://www.iana.org/time-zones). All destination descriptions are original.
 
 ## Hotel and amenity management
 
@@ -377,7 +392,7 @@ For a future Next.js client, configure the same locales in [next-intl](https://n
 
 ### Localized seeds and migration
 
-The destination and amenity seeds include localized text for 8 countries, 23 cities, 6 categories, and 12 amenities. Canonical English is supplied by the original seed fields. A rerun fills missing fields while preserving editor-supplied values and timestamps. If the canonical text was changed, the seed skips its missing translations so it does not introduce translations of stale copy.
+The seeds supply localized text for 10 countries, 29 cities, 6 categories, and 12 amenities. Destinations and categories receive canonical English and their translated fields when inserted. Use the localization migration to backfill eligible missing fields on existing records. It preserves editor-supplied values, explicit clears, and timestamps. A changed canonical field is skipped so the migration cannot attach a translation of stale copy.
 
 ```sh
 npm run migrate:localization -- --dry-run

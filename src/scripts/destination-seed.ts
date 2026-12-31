@@ -1,4 +1,3 @@
-import { localizeCatalogSeeds } from './catalog-localization.js';
 import {
   CATEGORY_NAME_COLLATION,
   CategorySchema,
@@ -7,7 +6,17 @@ import { CitySchema } from '../city/city.schema.js';
 import { insertIfMissing } from './insert-if-missing.js';
 import { CountrySchema } from '../country/country.schema.js';
 import type { DatabaseService } from '../database/database.service.js';
-import { categories, destinations } from './destination-data.js';
+import {
+  categories,
+  destinations,
+  seedCategoryFilter,
+} from './destination-data.js';
+import {
+  categoryText,
+  cityText,
+  countryText,
+  requireSeedText,
+} from './localized-seed-data.js';
 
 export async function seedDestinations(database: DatabaseService) {
   const [countries, cities, categoryModel] = await Promise.all([
@@ -27,6 +36,7 @@ export async function seedDestinations(database: DatabaseService) {
         countryCurrency: country.currency,
         countryDescription: country.description,
         countryFeatured: country.featured ?? false,
+        translations: requireSeedText(countryText, country.code),
       },
     );
 
@@ -44,6 +54,7 @@ export async function seedDestinations(database: DatabaseService) {
           cityTimezone: timezone ?? country.timezone,
           cityDescription: description,
           cityFeatured: index === 0,
+          translations: requireSeedText(cityText, slug),
         },
       );
     }
@@ -52,17 +63,15 @@ export async function seedDestinations(database: DatabaseService) {
   for (const [index, [name, slug, description]] of categories.entries()) {
     await insertIfMissing(
       categoryModel,
-      { $or: [{ categorySlug: slug }, { categoryName: name }] },
+      seedCategoryFilter(name, slug),
       {
         categoryName: name,
         categorySlug: slug,
         categoryDescription: description,
         categoryOrder: index + 1,
+        translations: requireSeedText(categoryText, slug),
       },
       CATEGORY_NAME_COLLATION,
     );
   }
-  const db = countries.db.db;
-  if (!db) throw new Error('MongoDB is not connected');
-  await localizeCatalogSeeds(db, { apply: true, group: 'destinations' });
 }

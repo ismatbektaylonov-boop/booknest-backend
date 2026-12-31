@@ -8,6 +8,7 @@ import {
   categoryText,
   cityText,
   countryText,
+  requireSeedText,
 } from './localized-seed-data.js';
 
 type CollectionName = 'countries' | 'cities' | 'categories' | 'amenities';
@@ -46,15 +47,6 @@ function namedDefinition(
     translations,
     collation: insensitive,
   };
-}
-
-function checkedCopy<T extends Record<string, SeedDefinition['translations']>>(
-  copies: T,
-  key: string,
-) {
-  const copy = (copies as Record<string, SeedDefinition['translations']>)[key];
-  if (!copy) throw new Error('Localization seed is missing an expected entry');
-  return copy;
 }
 
 async function planCollection(
@@ -179,7 +171,7 @@ export async function localizeCatalogSeeds(
         filter: { countryCode: code },
         prefix: 'country',
         canonical: { name, description },
-        translations: checkedCopy(countryText, code),
+        translations: requireSeedText(countryText, code),
       }),
     );
     const cities: SeedDefinition[] = destinations.flatMap(({ code, cities }) =>
@@ -189,7 +181,7 @@ export async function localizeCatalogSeeds(
           : { _id: { $exists: false } },
         prefix: 'city' as const,
         canonical: { name, description },
-        translations: checkedCopy(cityText, slug),
+        translations: requireSeedText(cityText, slug),
       })),
     );
     const categoryDefinitions = categories.map(([name, slug, description]) =>
@@ -197,7 +189,7 @@ export async function localizeCatalogSeeds(
         'category',
         name,
         slug,
-        checkedCopy(categoryText, slug),
+        requireSeedText(categoryText, slug),
         description,
       ),
     );
@@ -212,7 +204,12 @@ export async function localizeCatalogSeeds(
       db,
       'amenities',
       amenities.map(([name, slug]) =>
-        namedDefinition('amenity', name, slug, checkedCopy(amenityText, slug)),
+        namedDefinition(
+          'amenity',
+          name,
+          slug,
+          requireSeedText(amenityText, slug),
+        ),
       ),
       apply,
     );
