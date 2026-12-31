@@ -672,6 +672,122 @@ describe('catalog internationalization with an isolated MongoDB replica set', ()
     });
   });
 
+  it.each([
+    [
+      'en',
+      ['United States', 'New York', 'Los Angeles', 'Miami'],
+      ['Germany', 'Berlin', 'Munich', 'Hamburg'],
+    ],
+    [
+      'uz',
+      ['Amerika Qo‘shma Shtatlari', 'Nyu-York', 'Los-Anjeles', 'Mayami'],
+      ['Germaniya', 'Berlin', 'Myunxen', 'Gamburg'],
+    ],
+    [
+      'ko',
+      ['미국', '뉴욕', '로스앤젤레스', '마이애미'],
+      ['독일', '베를린', '뮌헨', '함부르크'],
+    ],
+    [
+      'ru',
+      ['Соединённые Штаты', 'Нью-Йорк', 'Лос-Анджелес', 'Майами'],
+      ['Германия', 'Берлин', 'Мюнхен', 'Гамбург'],
+    ],
+    [
+      'ja',
+      ['アメリカ合衆国', 'ニューヨーク', 'ロサンゼルス', 'マイアミ'],
+      ['ドイツ', 'ベルリン', 'ミュンヘン', 'ハンブルク'],
+    ],
+  ] as const)('finds each new destination in %s', async (language, us, de) => {
+    for (const [countrySlug, code, currency, names, citySpecs] of [
+      [
+        'united-states',
+        'US',
+        'USD',
+        us,
+        [
+          ['new-york', 40.71427, -74.00597, 'America/New_York'],
+          ['los-angeles', 34.05223, -118.24368, 'America/Los_Angeles'],
+          ['miami', 25.77427, -80.19366, 'America/New_York'],
+        ],
+      ],
+      [
+        'germany',
+        'DE',
+        'EUR',
+        de,
+        [
+          ['berlin', 52.52437, 13.41053, 'Europe/Berlin'],
+          ['munich', 48.13743, 11.57549, 'Europe/Berlin'],
+          ['hamburg', 53.55073, 9.99302, 'Europe/Berlin'],
+        ],
+      ],
+    ] as const) {
+      const [name, ...cityNames] = names;
+      const { data, errors } = await gql(
+        `query($slug: String!, $name: String!) {
+          getCountry(slug: $slug) { _id countryName countryCode countryCurrency countryDescription }
+          getCountries(input: { search: $name }) { items { countrySlug countryName } }
+        }`,
+        { language, variables: { slug: countrySlug, name } },
+      );
+      expect(errors).toBeUndefined();
+      expect(data.getCountry).toMatchObject({
+        countryName: name,
+        countryCode: code,
+        countryCurrency: currency,
+        countryDescription: expect.stringMatching(/\S/),
+      });
+      expect(data.getCountries.items).toContainEqual({
+        countrySlug,
+        countryName: name,
+      });
+
+      for (const [
+        index,
+        [slug, latitude, longitude, timezone],
+      ] of citySpecs.entries()) {
+        const cityName = cityNames[index];
+        const found = await gql(
+          `query($country: String!, $slug: String!, $name: String!, $id: ID!) {
+            getCity(countrySlug: $country, citySlug: $slug) {
+              cityName cityDescription cityLatitude cityLongitude cityTimezone countryId
+            }
+            getCities(input: { countryId: $id, search: $name }) { items { citySlug cityName } }
+            getSearchSuggestions(input: { search: $name }) { cities { name slug countrySlug } }
+          }`,
+          {
+            language,
+            variables: {
+              country: countrySlug,
+              slug,
+              name: cityName,
+              id: data.getCountry._id,
+            },
+          },
+        );
+        expect(found.errors).toBeUndefined();
+        expect(found.data.getCity).toEqual({
+          cityName,
+          cityDescription: expect.stringMatching(/\S/),
+          cityLatitude: latitude,
+          cityLongitude: longitude,
+          cityTimezone: timezone,
+          countryId: data.getCountry._id,
+        });
+        expect(found.data.getCities.items).toContainEqual({
+          citySlug: slug,
+          cityName,
+        });
+        expect(found.data.getSearchSuggestions.cities).toContainEqual({
+          name: cityName,
+          slug,
+          countrySlug,
+        });
+      }
+    }
+  });
+
   it('seeds localized records without duplicating rows or overwriting editorial translations', async () => {
     const seedQuery =
       '{ getCountry(slug: "japan") { _id countryName countryDescription updatedAt } getCity(countrySlug: "japan", citySlug: "tokyo") { _id cityName } }';

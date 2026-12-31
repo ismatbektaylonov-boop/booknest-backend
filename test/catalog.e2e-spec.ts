@@ -6,10 +6,13 @@ import { Types } from 'mongoose';
 import request from 'supertest';
 import type { App } from 'supertest/types.js';
 import { PasswordService } from '../src/auth/password.service.js';
+import { CountrySchema } from '../src/country/country.schema.js';
 import { DatabaseService } from '../src/database/database.service.js';
 import { seedAdmin } from '../src/member/admin-seed.js';
 import { MemberRole } from '../src/member/member.schema.js';
 import { MemberService } from '../src/member/member.service.js';
+import { localizeCatalogSeeds } from '../src/scripts/catalog-localization.js';
+import { previewDestinationSeed } from '../src/scripts/destination-plan.js';
 import { seedDestinations } from '../src/scripts/destination-seed.js';
 
 const password = 'test-only-catalog-password';
@@ -126,13 +129,13 @@ describe('Destination and category GraphQL API', () => {
     }
   });
 
-  it('seeds 8 countries, 23 cities, and 6 categories, preserving edits on reruns', async () => {
+  it('seeds 10 countries, 29 cities, and 6 categories, preserving edits on reruns', async () => {
     const database = app!.get(DatabaseService);
     const totals =
       '{ getCountries { total } getCities { total } getCategories { total } }';
     const counts = {
-      getCountries: { total: 8 },
-      getCities: { total: 23 },
+      getCountries: { total: 10 },
+      getCities: { total: 29 },
       getCategories: { total: 6 },
     };
     expect((await gql(totals)).data).toEqual(counts);
@@ -155,7 +158,22 @@ describe('Destination and category GraphQL API', () => {
     const modified = await gql(edit, { id: country._id }, admin);
     expect(modified.errors).toBeUndefined();
 
+    const countryModel = await database.getModel('Country', CountrySchema);
+    const db = countryModel.db.db!;
+    const snapshot = () =>
+      Promise.all(
+        ['countries', 'cities', 'categories'].map((name) =>
+          db.collection(name).find().sort({ _id: 1 }).toArray(),
+        ),
+      );
+    const before = await snapshot();
+    await seedDestinations(database);
+    await seedDestinations(database);
     await Promise.all([seedDestinations(database), seedDestinations(database)]);
+    expect(await snapshot()).toEqual(before);
+    const plan = await previewDestinationSeed(db);
+    expect(plan.inserts).toEqual({ countries: [], cities: [], categories: [] });
+    expect(plan.conflicts).toEqual({ countries: [], categories: [] });
     expect((await gql(totals)).data).toEqual(counts);
     expect(
       (
@@ -166,6 +184,80 @@ describe('Destination and category GraphQL API', () => {
     ).toEqual({
       countryDescription: 'Editorial update',
       updatedAt: modified.data.updateCountry.updatedAt,
+    });
+  });
+
+  it('previews missing rows and slug conflicts without creating collections or changing data', async () => {
+    const database = app!.get(DatabaseService);
+    const model = await database.getModel('Country', CountrySchema);
+    const empty = model.db.getClient().db('destination_preview');
+    const plan = await previewDestinationSeed(empty);
+    expect(plan.projected).toEqual({
+      countries: 10,
+      cities: 29,
+      categories: 6,
+      amenities: 0,
+    });
+    expect(plan.inserts.countries).toEqual(
+      expect.arrayContaining(['US', 'DE']),
+    );
+    expect(plan.inserts.cities).toEqual(
+      expect.arrayContaining(['US/los-angeles', 'DE/munich']),
+    );
+    expect(await empty.listCollections().toArray()).toEqual([]);
+
+    const row = { countryCode: 'CA', countrySlug: 'united-states' };
+    await empty.collection('countries').insertOne(row);
+    const conflict = await previewDestinationSeed(empty);
+    expect(conflict.conflicts.countries).toEqual(['US']);
+    expect(conflict.inserts.cities).not.toContain('US/new-york');
+    expect(await empty.collection('countries').find().toArray()).toMatchObject([
+      row,
+    ]);
+    expect(
+      (await empty.listCollections().toArray()).map(({ name }) => name),
+    ).toEqual(['countries']);
+  });
+
+  it('keeps backfills separate and preserves cleared translations and timestamps', async () => {
+    const database = app!.get(DatabaseService);
+    const model = await database.getModel('Country', CountrySchema);
+    const cities = model.db.db!.collection('cities');
+    const row = await cities.findOne({ citySlug: 'munich' });
+    expect(row).not.toBeNull();
+    await cities.updateOne(
+      { _id: row!._id },
+      {
+        $unset: { 'translations.uz.name': '' },
+        $set: { 'translations.ko.description': null },
+      },
+    );
+    const edited = await cities.findOne({ _id: row!._id });
+
+    await seedDestinations(database);
+    expect(await cities.findOne({ _id: row!._id })).toEqual(edited);
+    const preview = await localizeCatalogSeeds(model.db.db!, {
+      group: 'destinations',
+    });
+    expect(preview.cities).toMatchObject({
+      pendingFields: 1,
+      writtenFields: 0,
+    });
+    expect(await cities.findOne({ _id: row!._id })).toEqual(edited);
+
+    const applied = await localizeCatalogSeeds(model.db.db!, {
+      apply: true,
+      group: 'destinations',
+    });
+    expect(applied.cities).toMatchObject({
+      pendingFields: 1,
+      writtenFields: 1,
+    });
+    expect(await cities.findOne({ _id: row!._id })).toMatchObject({
+      _id: row!._id,
+      updatedAt: row!.updatedAt,
+      createdAt: row!.createdAt,
+      translations: { uz: { name: 'Myunxen' }, ko: { description: null } },
     });
   });
 
@@ -181,7 +273,7 @@ describe('Destination and category GraphQL API', () => {
 
     for (const input of [
       { ...countryInput, countryName: 'Duplicate code' },
-      { ...countryInput, countryName: 'Cánada', countryCode: 'US' },
+      { ...countryInput, countryName: 'Cánada', countryCode: 'AU' },
     ])
       expectCode(await gql(createCountry, { input }, admin), 'CONFLICT');
 
