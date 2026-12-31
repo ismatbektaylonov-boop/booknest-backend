@@ -75,6 +75,9 @@
     "@nestjs/mau": {
       "inquirer": "8.2.7",
       "undici": "6.29.2"
+    },
+    "@nestjs/graphql": {
+      "ws": "8.23.4"
     }
   }
 }
