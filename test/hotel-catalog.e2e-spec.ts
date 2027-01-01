@@ -1,0 +1,233 @@
+import type { INestApplication } from '@nestjs/common';
+import { Test } from '@nestjs/testing';
+import { MongoMemoryServer } from 'mongodb-memory-server';
+import { mongo } from 'mongoose';
+import { randomBytes } from 'node:crypto';
+import request from 'supertest';
+import type { App } from 'supertest/types.js';
+import { DatabaseService } from '../src/database/database.service.js';
+import { HotelStatus } from '../src/hotel/hotel.enums.js';
+import type { HotelRecord } from '../src/hotel/hotel.schema.js';
+import { HotelService } from '../src/hotel/hotel.service.js';
+import { seedAdmin } from '../src/member/admin-seed.js';
+import { MemberService } from '../src/member/member.service.js';
+import { PasswordService } from '../src/auth/password.service.js';
+import { seedAmenities } from '../src/scripts/amenity-seed.js';
+import { seedDestinations } from '../src/scripts/destination-seed.js';
+import { loadHotelManifest } from '../src/scripts/hotel-catalog/manifest.js';
+import { runHotelCatalogSeed } from '../src/scripts/hotel-catalog/seed.js';
+
+describe('verified hotel catalog against isolated MongoDB', () => {
+  let server: MongoMemoryServer | undefined;
+  let client: mongo.MongoClient | undefined;
+  let app: INestApplication<App> | undefined;
+  let db: mongo.Db;
+  let token: string;
+  const properties = loadHotelManifest();
+
+  beforeAll(async () => {
+    server = await MongoMemoryServer.create({ binary: { version: '8.0.18' } });
+    const uri = server.getUri();
+    vi.stubEnv('NODE_ENV', 'test');
+    vi.stubEnv('MONGODB_URI', uri);
+    vi.stubEnv('JWT_ACCESS_SECRET', randomBytes(32).toString('base64'));
+    vi.stubEnv('JWT_REFRESH_SECRET', randomBytes(32).toString('base64'));
+    client = new mongo.MongoClient(uri);
+    db = client.db('BookNest');
+    const { AppModule } = await import('../src/app.module.js');
+    const module = await Test.createTestingModule({
+      imports: [AppModule],
+    }).compile();
+    app = module.createNestApplication();
+    await app.init();
+    const database = app.get(DatabaseService);
+    await database.waitForConnection();
+    await Promise.all([seedAmenities(database), seedDestinations(database)]);
+    const password = 'fictional-hotel-catalog-passphrase';
+    const email = 'hotel-catalog-admin@example.test';
+    await seedAdmin(
+      app.get(MemberService),
+      app.get(PasswordService),
+      email,
+      password,
+      'Catalog Admin',
+    );
+    const result = await request(app.getHttpServer())
+      .post('/graphql')
+      .send({
+        query:
+          'mutation($input: LoginInput!) { login(input: $input) { accessToken } }',
+        variables: { input: { memberEmail: email, memberPassword: password } },
+      });
+    expect(result.body.errors).toBeUndefined();
+    token = result.body.data.login.accessToken;
+  }, 30_000);
+
+  afterAll(async () => {
+    await app?.close();
+    await client?.close();
+    await server?.stop();
+    vi.unstubAllEnvs();
+  });
+
+  it('previews, inserts and recovers all 50 drafts without altering existing records', async () => {
+    const hotelCollection = db.collection<HotelRecord>('hotels');
+    const clean = await runHotelCatalogSeed(db);
+    expect(clean.pendingInserts).toBe(50);
+    expect(clean.inserted).toBe(0);
+    expect(clean.conflicts).toBe(0);
+    expect(clean.referenceCounts).toEqual({
+      countries: 10,
+      cities: 29,
+      categories: 6,
+      amenities: 12,
+    });
+    expect(await db.listCollections({ name: 'hotels' }).hasNext()).toBe(false);
+    expect(Object.values(clean.byCountry).map(({ insert }) => insert)).toEqual(
+      Array(10).fill(5),
+    );
+
+    expect((await runHotelCatalogSeed(db, true)).inserted).toBe(50);
+    const rows = await hotelCollection.find().sort({ hotelSlug: 1 }).toArray();
+    const countries = await db.collection('countries').find().toArray();
+    const cities = await db.collection('cities').find().toArray();
+    const categories = await db.collection('categories').find().toArray();
+    const amenities = await db.collection('amenities').find().toArray();
+    expect(new Set(rows.map(({ hotelSlug }) => hotelSlug)).size).toBe(50);
+    for (const row of rows) {
+      const property = properties.find(({ slug }) => slug === row.hotelSlug)!;
+      expect(row.hotelStatus).toBe(HotelStatus.DRAFT);
+      expect(row.hotelName).toBe(property.name);
+      expect(row.hotelDescription).toBe(property.text.en.description);
+      expect(row.hotelStars ?? undefined).toBe(property.stars);
+      expect(
+        Object.keys(row.translations ?? {}).sort((a, b) => a.localeCompare(b)),
+      ).toEqual(['ja', 'ko', 'ru', 'uz']);
+      expect(
+        countries.find(({ _id }) => _id.equals(row.countryId))?.countryCode,
+      ).toBe(property.country);
+      expect(
+        cities.find(
+          ({ _id, countryId }) =>
+            _id.equals(row.cityId) && row.countryId.equals(countryId),
+        )?.citySlug,
+      ).toBe(property.city);
+      expect(
+        categories.find(({ _id }) => _id.equals(row.categoryId))?.categorySlug,
+      ).toBe(property.category);
+      expect(
+        amenities
+          .filter(({ _id }) => row.hotelAmenities.some((id) => _id.equals(id)))
+          .map(({ amenitySlug }) => amenitySlug)
+          .sort((a, b) => a.localeCompare(b)),
+      ).toEqual([...property.amenities].sort((a, b) => a.localeCompare(b)));
+    }
+
+    const edited = rows[0];
+    await hotelCollection.updateOne(
+      { _id: edited._id },
+      {
+        $set: {
+          hotelName: 'Administrator fixture',
+          hotelWebsite: 'https://example.test/administrator-fixture',
+          hotelDescription: 'Editor-provided description',
+          'translations.ko.description': null,
+          updatedAt: new Date('2026-01-01T12:00:00.000Z'),
+        },
+      },
+    );
+    const snapshot = () =>
+      hotelCollection.find().sort({ hotelSlug: 1 }).toArray();
+    const before = await snapshot();
+    expect(await runHotelCatalogSeed(db, true)).toMatchObject({
+      inserted: 0,
+      pendingInserts: 0,
+      conflicts: 0,
+    });
+    expect(await snapshot()).toEqual(before);
+
+    const missing = rows[1];
+    await hotelCollection.deleteOne({ _id: missing._id });
+    const resumed = await runHotelCatalogSeed(db, true);
+    expect(resumed).toMatchObject({
+      inserted: 1,
+      pendingInserts: 1,
+      conflicts: 0,
+    });
+    expect(await hotelCollection.countDocuments()).toBe(50);
+    expect(await hotelCollection.findOne({ _id: edited._id })).toEqual(
+      before[0],
+    );
+
+    const oldCity = rows[2].cityId;
+    await hotelCollection.updateOne(
+      { _id: rows[2]._id },
+      { $set: { cityId: new mongo.ObjectId() } },
+    );
+    const conflict = await runHotelCatalogSeed(db, true);
+    expect(conflict).toMatchObject({ conflicts: 1, inserted: 0 });
+    await hotelCollection.updateOne(
+      { _id: rows[2]._id },
+      { $set: { cityId: oldCity } },
+    );
+  }, 30_000);
+
+  it('validates image evidence and keeps unclassified and uncovered drafts out of publication', async () => {
+    const tampered = structuredClone(properties);
+    const licensed = tampered.find(({ images }) => images.length > 0)!;
+    expect(licensed).toBeDefined();
+    licensed.images[0].url = 'http://example.test/insecure.jpg';
+    expect(() => loadHotelManifest(tampered)).toThrow();
+
+    const service = app!.get(HotelService);
+    const rows = await db.collection<HotelRecord>('hotels').find().toArray();
+    const noStars = rows.find(({ hotelStars }) => hotelStars == null)!;
+    const noCover = rows.find(
+      ({ hotelStars, hotelImages }) =>
+        hotelStars && !hotelImages.some(({ isCover }) => isCover),
+    )!;
+    await expect(
+      service.changeStatus(noStars._id.toHexString(), HotelStatus.ACTIVE),
+    ).rejects.toThrow(/star classification/);
+    await expect(
+      service.changeStatus(noCover._id.toHexString(), HotelStatus.ACTIVE),
+    ).rejects.toThrow(/HTTPS cover image/);
+    expect(
+      await db
+        .collection('hotels')
+        .countDocuments({ hotelStatus: HotelStatus.ACTIVE }),
+    ).toBe(0);
+  });
+
+  it('finds localized draft descriptions through authenticated search and hides them from public search', async () => {
+    const hotel = properties.find(
+      ({ country, city }) => country === 'KR' && city === 'busan',
+    )!;
+    const query = `query($search: String!) {
+      getAllHotelsByAdmin(input: { search: $search }) { items { hotelSlug hotelName hotelStars hotelStatus } }
+      getHotels(input: { search: $search }) { items { hotelSlug } }
+      getSearchSuggestions(input: { search: $search }) { hotels { slug } }
+    }`;
+    for (const [locale, text] of Object.entries(hotel.text)) {
+      const res = await request(app!.getHttpServer())
+        .post('/graphql')
+        .set('Authorization', `Bearer ${token}`)
+        .set('Accept-Language', locale)
+        .send({
+          query,
+          variables: {
+            search: Array.from(text.description).slice(0, 32).join(''),
+          },
+        });
+      expect(res.body.errors).toBeUndefined();
+      expect(res.body.data.getAllHotelsByAdmin.items).toContainEqual({
+        hotelSlug: hotel.slug,
+        hotelName: hotel.name,
+        hotelStars: hotel.stars ?? null,
+        hotelStatus: HotelStatus.DRAFT,
+      });
+      expect(res.body.data.getHotels.items).toEqual([]);
+      expect(res.body.data.getSearchSuggestions.hotels).toEqual([]);
+    }
+  });
+});

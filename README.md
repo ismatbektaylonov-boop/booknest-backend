@@ -273,6 +273,20 @@ npm run seed:amenities
 
 The seed inserts missing amenities by slug or name and preserves existing fields, statuses, and timestamps. Hotel fixtures exist only in the isolated hotel test suite.
 
+### Verified hotel catalog seed
+
+Phase 08.4.5-B prepares 50 real hotel candidates, five per country, using the existing destination, category and amenity catalogs. The [catalog research and translation report](docs/hotel-catalog/README.md), [photography attribution](docs/hotel-catalog/photography.md), and [publication-readiness report](docs/hotel-catalog/publication-readiness.md) link to the versioned source manifest.
+
+Run the read-only preview against the intended database.
+
+```sh
+npm run seed:hotels -- --dry-run
+```
+
+The default mode is a dry run. It reports per-country counts, pending inserts, conflicting identities or relationships, and publication blockers. After approval, run `npm run seed:hotels -- --apply` to insert missing records. Apply mode requires a unique hotel slug index and creates it if needed. Inserts are independent so an interrupted run can be retried. Existing records and timestamps are preserved.
+
+All candidates start as drafts. An unverified classification is left blank on the draft, and publication still requires a valid star classification. Where photography is unavailable or uncleared, the draft keeps its gallery empty. BookNest does not claim a booking partnership with these properties.
+
 ## Room types and physical inventory
 
 A room type belongs to one hotel. Its generated slug is unique within that hotel and survives renaming. It stores capacity, beds, base pricing, images, and amenity references. A physical room belongs to a hotel and a room type at that same hotel. Physical room numbers are normalized for case, Unicode width, and whitespace before the per-hotel uniqueness check. The floor is optional text, such as `B1`. A physical room can move to another room type at the same hotel.

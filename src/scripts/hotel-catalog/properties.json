@@ -1,0 +1,4013 @@
+[
+  {
+    "country": "KR",
+    "city": "seoul",
+    "category": "luxury-hotels",
+    "name": "Sofitel Ambassador Seoul Hotel & Serviced Residences",
+    "slug": "sofitel-ambassador-seoul-hotel-serviced-residences",
+    "website": "https://all.accor.com/hotel/B220/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/B220/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/B220/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/B220/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/B220/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "209 Jamsilro, Songpagu, Seoul 05552, South Korea",
+    "coordinates": [127.106743, 37.514062],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "11:00",
+    "amenities": [
+      "swimming-pool",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service",
+      "spa-wellness"
+    ],
+    "unmappedAmenities": [
+      "Shuttle (airport service unconfirmed)",
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "In Jamsil, an indoor pool and French dining offer two ways to wind down after a day in eastern Seoul.",
+        "policies": {
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Chamsildagi bu mehmonxonada Seul sharqini kezib bo‘lgach, yopiq hovuzda yoki fransuz taomlari ustida dam olish mumkin.",
+        "policies": {
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "잠실에 자리한 이 호텔에서는 서울 동부를 둘러본 뒤 실내 수영장이나 프렌치 레스토랑에서 여유를 즐길 수 있다.",
+        "policies": {
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "В отеле в Чамсиле после прогулок по восточному Сеулу можно поплавать в крытом бассейне или поужинать во французском ресторане.",
+        "policies": {
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "蚕室にあるホテル。ソウル東部を巡った後は、屋内プールやフランス料理のレストランでひと息つける。",
+        "policies": {
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/B220/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Sofitel+Ambassador+Seoul+Hotel+%26+Serviced+Residences&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "KR",
+    "city": "seoul",
+    "category": "boutique-hotels",
+    "name": "Mondrian Seoul Itaewon",
+    "slug": "mondrian-seoul-itaewon",
+    "website": "https://all.accor.com/hotel/B771/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/B771/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/B771/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/B771/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/B771/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "23 Jangmun Ro, Yongsan Gu, Seoul 04392, South Korea",
+    "coordinates": [126.99309, 37.52845],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "11:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "pet-friendly",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Shuttle (airport service unconfirmed)",
+      "Wi-Fi (free access unconfirmed)",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "Contemporary interiors complement Itaewon’s independent dining scene, with a pool and restaurant back at the hotel.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Zamonaviy interyerlar Ithevonning o‘ziga xos restoranlari muhitiga mos tushadi. Mehmonxonaning o‘zida hovuz va restoran bor.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "현대적인 인테리어가 이태원의 개성 있는 식당가와 어우러진다. 호텔 안에도 수영장과 레스토랑이 있다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Современные интерьеры перекликаются с атмосферой ресторанного Итхэвона. В самом отеле есть бассейн и ресторан.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "個性的な飲食店が集まる梨泰院にあり、館内には現代的な内装のほか、プールとレストランも備わる。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/B771/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Mondrian+Seoul+Itaewon&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "KR",
+    "city": "seoul",
+    "category": "business-hotels",
+    "name": "Novotel Ambassador Seoul Dongdaemun Hotels & Residences",
+    "slug": "novotel-ambassador-seoul-dongdaemun-hotels-residences",
+    "website": "https://all.accor.com/hotel/A5U6/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/A5U6/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/A5U6/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/A5U6/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/A5U6/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "238 Euljiro, Jung Gu, Seoul 04561, South Korea",
+    "coordinates": [127.004313, 37.566388],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "Set on Euljiro, this hotel puts Dongdaemun’s markets and subway connections within walking distance of its meeting rooms.",
+        "policies": {
+          "petPolicy": "The hotel lists pets as not permitted.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Ilchjiro ko‘chasidagi mehmonxona majlis zallaridan Tondemun bozorlari va metro bekatlariga piyoda borish mumkin.",
+        "policies": {
+          "petPolicy": "Mehmonxona uy hayvonlarini qabul qilmasligini bildirgan.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "을지로의 이 호텔은 회의실을 갖추고 있으며, 동대문 시장과 지하철역까지 걸어서 갈 수 있다.",
+        "policies": {
+          "petPolicy": "호텔 안내에 따르면 반려동물은 동반할 수 없다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Отель на Ыльчжиро располагает переговорными, а рынки Тондэмуна и станции метро находятся в пешей доступности.",
+        "policies": {
+          "petPolicy": "По правилам отеля размещение с питомцами не допускается.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "乙支路にある会議室付きのホテル。東大門の市場や地下鉄の駅まで歩いて行ける。",
+        "policies": {
+          "petPolicy": "ホテルの案内ではペットの同伴は不可。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/A5U6/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Novotel+Ambassador+Seoul+Dongdaemun+Hotels+%26+Residences&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "KR",
+    "city": "seoul",
+    "category": "business-hotels",
+    "name": "Pullman Ambassador Seoul Eastpole",
+    "slug": "pullman-ambassador-seoul-eastpole",
+    "website": "https://all.accor.com/hotel/C173/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/C173/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/C173/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/C173/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/C173/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "410 ACHASAN-RO, GWANGJIN-GU, Seoul 05050, South Korea",
+    "coordinates": [127.088189, 37.537438],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "11:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "This Gwangjin hotel pairs meeting facilities with an indoor pool on the eastern side of Seoul.",
+        "policies": {
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Seul sharqidagi Kvangjin tumanida joylashgan mehmonxonada majlis zallari va yopiq hovuz bor.",
+        "policies": {
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "서울 동부 광진구에 자리한 이 호텔에는 회의 시설과 실내 수영장이 마련돼 있다.",
+        "policies": {
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "В районе Кванджин на востоке Сеула отель предлагает залы для встреч и крытый бассейн.",
+        "policies": {
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "ソウル東部の広津区に位置し、会議施設と屋内プールを備える。",
+        "policies": {
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/C173/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Pullman+Ambassador+Seoul+Eastpole&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "KR",
+    "city": "busan",
+    "category": "luxury-hotels",
+    "name": "Park Hyatt Busan",
+    "slug": "park-hyatt-busan",
+    "website": "https://www.hyatt.com/park-hyatt/en-US/busph-park-hyatt-busan",
+    "sources": {
+      "property": "https://www.hyatt.com/park-hyatt/en-US/busph-park-hyatt-busan/hotel-info",
+      "coordinates": "https://mapcarta.com/32575676",
+      "classification": "https://www.visitbusan.net/index.do?lang_cd=en&menuCd=DOM_000000301004001000&uc_seq=590",
+      "policies": "https://www.hyatt.com/park-hyatt/en-US/busph-park-hyatt-busan/faqs"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "51 Marine City 1-ro, Haeundae-gu, Busan 48120, South Korea",
+    "coordinates": [129.14292, 35.15745],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "11:00",
+    "amenities": [
+      "free-wi-fi",
+      "restaurant",
+      "accessibility",
+      "parking",
+      "spa-wellness",
+      "swimming-pool",
+      "fitness-center",
+      "room-service",
+      "airport-transfer"
+    ],
+    "unmappedAmenities": ["Bar", "Meeting rooms", "EV charging", "Laundry"],
+    "text": {
+      "en": {
+        "description": "The hotel looks out from Marine City near Haeundae, with a spa and dining rooms overlooking the waterfront.",
+        "policies": {
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free.",
+          "childPolicy": "Guests under 19 require a legal guardian. Consult the hotel for its full youth policy."
+        }
+      },
+      "uz": {
+        "description": "Haeunde yaqinidagi Marin Sitida joylashgan mehmonxonada spa va sohilga qaragan restoranlar bor.",
+        "policies": {
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan.",
+          "childPolicy": "19 yoshga to‘lmagan mehmonlarga qonuniy vasiy hamroh bo‘lishi kerak. Yoshga doir to‘liq qoidalarni mehmonxonadan so‘rang."
+        }
+      },
+      "ko": {
+        "description": "해운대 인근 마린시티의 호텔로, 스파와 바다가 내려다보이는 레스토랑을 갖추고 있다.",
+        "policies": {
+          "smokingPolicy": "호텔 전 구역은 금연이다.",
+          "childPolicy": "만 19세 미만은 법정 보호자와 동행해야 한다. 미성년자 투숙 세부 규정은 호텔에 확인해야 한다."
+        }
+      },
+      "ru": {
+        "description": "Отель расположен в Марин-Сити рядом с Хэундэ. К услугам гостей спа и рестораны с видом на побережье.",
+        "policies": {
+          "smokingPolicy": "На всей территории отеля действует запрет на курение.",
+          "childPolicy": "Гости младше 19 лет могут проживать только с законным представителем. Полные правила для несовершеннолетних уточняйте в отеле."
+        }
+      },
+      "ja": {
+        "description": "海雲台近くのマリンシティにあり、スパや海辺を望むレストランを備える。",
+        "policies": {
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。",
+          "childPolicy": "19歳未満は法定保護者の同伴が必要。未成年者の宿泊条件の詳細はホテルへ確認のこと。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://www.hyatt.com/park-hyatt/en-US/busph-park-hyatt-busan",
+        "https://commons.wikimedia.org/w/index.php?search=Park+Hyatt+Busan&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "JP",
+    "city": "tokyo",
+    "category": "luxury-hotels",
+    "name": "Fairmont Tokyo",
+    "slug": "fairmont-tokyo",
+    "website": "https://all.accor.com/hotel/B6R8/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/B6R8/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/B6R8/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/B6R8/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/B6R8/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "1-1-1 Shibaura, Minato ku, Tokyo 1050023, Japan",
+    "coordinates": [139.757598, 35.650898],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "pet-friendly",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service",
+      "spa-wellness"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "On the Shibaura waterfront, swimming and spa facilities make room for a quieter break in Tokyo.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Sibaura sohilidagi hovuz va spa Tokio shovqinidan bir muddat uzoqlashish imkonini beradi.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "시바우라 수변에 자리한 이 호텔에서는 수영장과 스파에서 도쿄의 분주함을 잠시 잊을 수 있다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "На набережной Сибауры можно передохнуть от ритма Токио в бассейне или спа.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "芝浦のウォーターフロントにあり、プールやスパで東京の喧騒から少し離れられる。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Fairmont_Tokyo_01.jpg",
+        "alt": "The Fairmont Tokyo tower at Blue Front Shibaura",
+        "sortOrder": 0,
+        "isCover": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Fairmont_Tokyo_01.jpg",
+        "author": "ジェーアール東海一口株主",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": "Fairmont Tokyo 01.jpg — ジェーアール東海一口株主, CC0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 4608,
+        "height": 3456
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Fairmont_Tokyo_03.jpg",
+        "alt": "Another exterior view of the Fairmont Tokyo tower",
+        "sortOrder": 1,
+        "isCover": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Fairmont_Tokyo_03.jpg",
+        "author": "ジェーアール東海一口株主",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": "Fairmont Tokyo 03.jpg — ジェーアール東海一口株主, CC0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 4608,
+        "height": 3456
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Fairmont_Tokyo_entrance_01.jpg",
+        "alt": "Fairmont Tokyo hotel entrance",
+        "sortOrder": 2,
+        "isCover": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Fairmont_Tokyo_entrance_01.jpg",
+        "author": "ドクター・イエロー",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": "Fairmont Tokyo entrance 01.jpg — ドクター・イエロー, CC0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 4608,
+        "height": 3456
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Fairmont_Tokyo_lobby.jpg",
+        "alt": "The 35th-floor lobby of Fairmont Tokyo",
+        "sortOrder": 3,
+        "isCover": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Fairmont_Tokyo_lobby.jpg",
+        "author": "ドクター・イエロー",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": "Fairmont Tokyo lobby.jpg — ドクター・イエロー, CC0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 4608,
+        "height": 3456
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Fairmont_Tokyo_dining_cafe.jpg",
+        "alt": "The hotel’s dining café",
+        "sortOrder": 4,
+        "isCover": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Fairmont_Tokyo_dining_cafe.jpg",
+        "author": "ドクター・イエロー",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": "Fairmont Tokyo dining cafe.jpg — ドクター・イエロー, CC0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 4608,
+        "height": 3456
+      }
+    ],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/B6R8/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Fairmont+Tokyo&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "Target image count reached. Dedicated room and pool photos remain unverified."
+    }
+  },
+  {
+    "country": "JP",
+    "city": "tokyo",
+    "category": "business-hotels",
+    "name": "Pullman Tokyo Tamachi",
+    "slug": "pullman-tokyo-tamachi",
+    "website": "https://all.accor.com/hotel/B137/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/B137/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/B137/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/B137/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/B137/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "3 1 21 Shibaura, Minato, Tokyo 1080023, Japan",
+    "coordinates": [139.74912, 35.64569],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "parking",
+      "restaurant",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "With a direct route to Tamachi Station and a rooftop bar, the hotel is easy to use for a rail-based Tokyo stay.",
+        "policies": {
+          "petPolicy": "The hotel lists pets as not permitted.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Tamati bekatiga bevosita o‘tish yo‘li va tomdagi bari bor bu mehmonxona Tokioni poyezdda kezish uchun qulay.",
+        "policies": {
+          "petPolicy": "Mehmonxona uy hayvonlarini qabul qilmasligini bildirgan.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "다마치역과 바로 이어지고 루프톱 바를 갖춰, 철도로 도쿄를 오가는 일정에 편리하다.",
+        "policies": {
+          "petPolicy": "호텔 안내에 따르면 반려동물은 동반할 수 없다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Прямой переход к станции Тамати удобен для поездок по Токио, а вечером можно зайти в бар на крыше.",
+        "policies": {
+          "petPolicy": "По правилам отеля размещение с питомцами не допускается.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "田町駅に直結し、屋上にはバーがある。鉄道で東京を巡る滞在に便利。",
+        "policies": {
+          "petPolicy": "ホテルの案内ではペットの同伴は不可。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Pullman_Tokyo_Tamachi_1.jpg",
+        "alt": "Exterior of Pullman Tokyo Tamachi",
+        "sortOrder": 0,
+        "isCover": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Pullman_Tokyo_Tamachi_1.jpg",
+        "author": "Beryllium Transistor",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "Pullman Tokyo Tamachi 1.jpg — Beryllium Transistor, CC BY-SA 4.0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 3615,
+        "height": 2732
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Pullman_Tokyo_Tamachi_2.jpg",
+        "alt": "Second exterior view of Pullman Tokyo Tamachi",
+        "sortOrder": 1,
+        "isCover": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Pullman_Tokyo_Tamachi_2.jpg",
+        "author": "Beryllium Transistor",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "Pullman Tokyo Tamachi 2.jpg — Beryllium Transistor, CC BY-SA 4.0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 3024,
+        "height": 4032
+      }
+    ],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/B137/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Pullman+Tokyo+Tamachi&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "The approved files document property views. Additional rights-cleared gallery coverage is needed."
+    }
+  },
+  {
+    "country": "JP",
+    "city": "osaka",
+    "category": "luxury-hotels",
+    "name": "Swissôtel Nankai Osaka",
+    "slug": "swissotel-nankai-osaka",
+    "website": "https://all.accor.com/hotel/A5C3/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/A5C3/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/A5C3/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/A5C3/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/A5C3/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "5 1 60 Namba Chuo ku, Osaka 542 0076, Japan",
+    "coordinates": [135.501397, 34.664095],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "11:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service",
+      "spa-wellness"
+    ],
+    "unmappedAmenities": [
+      "Shuttle (airport service unconfirmed)",
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "Above Namba Station, this Osaka hotel combines transport access with a pool and wellness facilities.",
+        "policies": {
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Osakadagi bu mehmonxona Namba bekati ustida joylashgan. Unda hovuz va sog‘lomlashtirish maskani ham bor.",
+        "policies": {
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "오사카 난바역 위에 자리해 교통이 편리하며, 수영장과 웰니스 시설을 갖추고 있다.",
+        "policies": {
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Отель над станцией Намба в Осаке сочетает удобный транспорт с бассейном и оздоровительными услугами.",
+        "policies": {
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "大阪の難波駅の上にあり、交通の便に加えてプールやウェルネス施設も備える。",
+        "policies": {
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Swiss%C3%B4tel_NANKAI_OSAKA.jpg",
+        "alt": "Swissôtel Nankai Osaka at the Nankai South Tower",
+        "sortOrder": 0,
+        "isCover": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Swiss%C3%B4tel_NANKAI_OSAKA.jpg",
+        "author": "Rebirth10",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "Swissôtel NANKAI OSAKA.jpg — Rebirth10, CC BY-SA 4.0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 4624,
+        "height": 3468
+      }
+    ],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/A5C3/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Swiss%C3%B4tel+Nankai+Osaka&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "The approved files document property views. Additional rights-cleared gallery coverage is needed."
+    }
+  },
+  {
+    "country": "JP",
+    "city": "kyoto",
+    "category": "boutique-hotels",
+    "name": "Mercure Kyoto Station",
+    "slug": "mercure-kyoto-station",
+    "website": "https://all.accor.com/hotel/B4F4/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/B4F4/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/B4F4/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/B4F4/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/B4F4/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "288 Aburanokojicho Shimogyo ku, Kyoto 600-8231, Japan",
+    "coordinates": [135.7535, 34.988349],
+    "stars": 4,
+    "checkIn": "14:00",
+    "checkOut": "11:00",
+    "amenities": [
+      "restaurant",
+      "accessibility",
+      "air-conditioning",
+      "breakfast"
+    ],
+    "unmappedAmenities": ["Wi-Fi (free access unconfirmed)", "Bar"],
+    "text": {
+      "en": {
+        "description": "The hotel brings a restrained Kyoto-inspired design to a location within walking distance of the main station.",
+        "policies": {
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Kyoto uslubidagi bosiq bezakka ega bu mehmonxonadan asosiy temiryo‘l bekatigacha piyoda borish mumkin.",
+        "policies": {
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "교토에서 영감을 받은 차분한 디자인의 호텔로, 교토역까지 걸어서 갈 수 있다.",
+        "policies": {
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Сдержанное оформление отсылает к Киото, а до главного вокзала можно дойти пешком.",
+        "policies": {
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "京都らしさを取り入れた落ち着いた内装が特徴。京都駅から徒歩圏内にある。",
+        "policies": {
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Mercure_Kyoto_Station_1F_lobby_20220122-001.jpg",
+        "alt": "The ground-floor lobby of Mercure Kyoto Station",
+        "sortOrder": 0,
+        "isCover": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Mercure_Kyoto_Station_1F_lobby_20220122-001.jpg",
+        "author": "J o",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "Mercure Kyoto Station 1F lobby 20220122-001.jpg — J o, CC BY-SA 4.0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 5835,
+        "height": 3890
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Mercure_Kyoto_Station_20220122-001.jpg",
+        "alt": "The northwest exterior of Mercure Kyoto Station",
+        "sortOrder": 1,
+        "isCover": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Mercure_Kyoto_Station_20220122-001.jpg",
+        "author": "J o",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "Mercure Kyoto Station 20220122-001.jpg — J o, CC BY-SA 4.0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 3541,
+        "height": 5312
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Mercure_Kyoto_Station_1F_Trattoria_M_Kyoto_20220124-001.jpg",
+        "alt": "Inside the hotel restaurant Trattoria M Kyoto",
+        "sortOrder": 2,
+        "isCover": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Mercure_Kyoto_Station_1F_Trattoria_M_Kyoto_20220124-001.jpg",
+        "author": "J o",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "Mercure Kyoto Station 1F Trattoria M Kyoto 20220124-001.jpg — J o, CC BY-SA 4.0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 5472,
+        "height": 3648
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Mercure_Kyoto_Station_B1F_guest_lounge_20220122-001.jpg",
+        "alt": "The underground guest lounge at Mercure Kyoto Station",
+        "sortOrder": 3,
+        "isCover": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Mercure_Kyoto_Station_B1F_guest_lounge_20220122-001.jpg",
+        "author": "J o",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "Mercure Kyoto Station B1F guest lounge 20220122-001.jpg — J o, CC BY-SA 4.0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 6000,
+        "height": 4000
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Mercure_Kyoto_Station_B1F_guest_lounge_20220124-001.jpg",
+        "alt": "An alternate angle of the guest lounge at Mercure Kyoto Station",
+        "sortOrder": 4,
+        "isCover": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Mercure_Kyoto_Station_B1F_guest_lounge_20220124-001.jpg",
+        "author": "J o",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "Mercure Kyoto Station B1F guest lounge 20220124-001.jpg — J o, CC BY-SA 4.0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 5064,
+        "height": 3376
+      }
+    ],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/B4F4/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Mercure+Kyoto+Station&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "Target image count reached. Dedicated room and pool photos remain unverified."
+    }
+  },
+  {
+    "country": "JP",
+    "city": "kyoto",
+    "category": "business-hotels",
+    "name": "ibis Styles Kyoto Station",
+    "slug": "ibis-styles-kyoto-station",
+    "website": "https://all.accor.com/hotel/9418/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/9418/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/9418/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/9418/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/9418/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "47 Kamitonodacho, Higashikujo, Minami Ku, Kyoto 601-8002, Japan",
+    "coordinates": [135.758403, 34.983792],
+    "stars": 3,
+    "checkIn": "14:00",
+    "checkOut": "11:00",
+    "amenities": [
+      "accessibility",
+      "air-conditioning",
+      "breakfast",
+      "free-wi-fi"
+    ],
+    "unmappedAmenities": [],
+    "text": {
+      "en": {
+        "description": "Opposite Kyoto’s main rail hub, the hotel offers a straightforward station stay with breakfast and step-free options.",
+        "policies": {
+          "petPolicy": "The hotel lists pets as not permitted.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Kyotoning asosiy bekati ro‘parasidagi bu qulay mehmonxonada nonushta va aravachada kirish imkoniyati bor.",
+        "policies": {
+          "petPolicy": "Mehmonxona uy hayvonlarini qabul qilmasligini bildirgan.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "교토역 맞은편에 있어 이동이 편리하다. 조식을 제공하며 휠체어로 이용할 수 있는 시설도 마련돼 있다.",
+        "policies": {
+          "petPolicy": "호텔 안내에 따르면 반려동물은 동반할 수 없다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Отель напротив вокзала Киото предлагает завтрак и удобства для гостей на инвалидных колясках.",
+        "policies": {
+          "petPolicy": "По правилам отеля размещение с питомцами не допускается.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "京都駅の向かいにあり、移動に便利。朝食を提供し、車いすで利用できる設備もある。",
+        "policies": {
+          "petPolicy": "ホテルの案内ではペットの同伴は不可。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Ibis_Styles_Kyoto_Station_%2836345664651%29.jpg",
+        "alt": "Street-side exterior of ibis Styles Kyoto Station",
+        "sortOrder": 0,
+        "isCover": false,
+        "source": "https://commons.wikimedia.org/wiki/File:Ibis_Styles_Kyoto_Station_(36345664651).jpg",
+        "author": "ltsc1980",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "attribution": "Ibis Styles Kyoto Station (36345664651).jpg — ltsc1980, CC BY-SA 2.0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 2448,
+        "height": 3264
+      }
+    ],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/9418/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=ibis+Styles+Kyoto+Station&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "The approved files document property views. Additional rights-cleared gallery coverage is needed."
+    }
+  },
+  {
+    "country": "AE",
+    "city": "dubai",
+    "category": "luxury-hotels",
+    "name": "Raffles Dubai",
+    "slug": "raffles-dubai",
+    "website": "https://all.accor.com/hotel/A5D8/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/A5D8/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/A5D8/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/A5D8/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/A5D8/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Sheikh Rashid Road, Wafi, Dubai 121800, United Arab Emirates",
+    "coordinates": [55.321164, 25.228368],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "The pyramid-shaped hotel in Wafi offers space to retreat to the pool after a day across Dubai."
+      },
+      "uz": {
+        "description": "Vafidagi ehrom shaklidagi mehmonxonaning hovuzi Dubayni kezib bo‘lgach dam olish uchun qulay."
+      },
+      "ko": {
+        "description": "와피의 피라미드형 호텔로, 두바이를 돌아본 뒤 호텔 수영장에서 쉴 수 있다."
+      },
+      "ru": {
+        "description": "В пирамидальном отеле в районе Вафи можно отдохнуть у бассейна после поездок по Дубаю."
+      },
+      "ja": {
+        "description": "ワフィにあるピラミッド形のホテル。ドバイを巡った後は、館内のプールで休める。"
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/A5D8/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Raffles+Dubai&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "AE",
+    "city": "dubai",
+    "category": "beach-resorts",
+    "name": "Fairmont The Palm",
+    "slug": "fairmont-the-palm",
+    "website": "https://all.accor.com/hotel/A5F1/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/A5F1/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/A5F1/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/A5F1/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/A5F1/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Palm Jumeirah, Dubai 72413, United Arab Emirates",
+    "coordinates": [55.1388451, 25.1101522],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "A private stretch of sand and a pool shape the resort experience on Palm Jumeirah."
+      },
+      "uz": {
+        "description": "Palm-Jumayradagi kurortda xususiy qumli sohil va hovuz bor."
+      },
+      "ko": {
+        "description": "팜 주메이라의 리조트로, 전용 모래 해변과 수영장을 갖추고 있다."
+      },
+      "ru": {
+        "description": "У курорта на Пальме Джумейра есть частный песчаный пляж и бассейн."
+      },
+      "ja": {
+        "description": "パーム・ジュメイラにあるリゾートで、専用の砂浜とプールを備える。"
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/A5F1/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Fairmont+The+Palm&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "AE",
+    "city": "dubai",
+    "category": "beach-resorts",
+    "name": "Sofitel Dubai The Palm",
+    "slug": "sofitel-dubai-the-palm",
+    "website": "https://all.accor.com/hotel/6541/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/6541/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/6541/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/6541/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/6541/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "The Palm Jumeirah, East Crescent road, Dubai 55558, United Arab Emirates",
+    "coordinates": [55.13242, 25.14025],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service",
+      "spa-wellness"
+    ],
+    "unmappedAmenities": [
+      "Shuttle (airport service unconfirmed)",
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "On the eastern crescent of Palm Jumeirah, beach time can be followed by dinner without leaving the resort.",
+        "policies": {
+          "petPolicy": "The hotel lists pets as not permitted."
+        }
+      },
+      "uz": {
+        "description": "Palm-Jumayraning sharqiy hilolida plyajda dam olib, kechqurun kurortning o‘zida ovqatlanish mumkin.",
+        "policies": {
+          "petPolicy": "Mehmonxona uy hayvonlarini qabul qilmasligini bildirgan."
+        }
+      },
+      "ko": {
+        "description": "팜 주메이라의 동쪽 초승달 구역에 있어 해변에서 시간을 보낸 뒤 리조트 안에서 저녁을 먹을 수 있다.",
+        "policies": {
+          "petPolicy": "호텔 안내에 따르면 반려동물은 동반할 수 없다."
+        }
+      },
+      "ru": {
+        "description": "На восточной оконечности полумесяца Пальмы Джумейра можно провести день на пляже и поужинать, не покидая курорт.",
+        "policies": {
+          "petPolicy": "По правилам отеля размещение с питомцами не допускается."
+        }
+      },
+      "ja": {
+        "description": "パーム・ジュメイラの東側クレセントに位置し、ビーチで過ごした後はリゾート内で夕食を取れる。",
+        "policies": {
+          "petPolicy": "ホテルの案内ではペットの同伴は不可。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/6541/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Sofitel+Dubai+The+Palm&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "AE",
+    "city": "abu-dhabi",
+    "category": "beach-resorts",
+    "name": "Fairmont Bab Al Bahr, Abu Dhabi",
+    "slug": "fairmont-bab-al-bahr-abu-dhabi",
+    "website": "https://all.accor.com/hotel/A5E6/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/A5E6/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/A5E6/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/A5E6/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/A5E6/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Khor Al Maqta, Rabdan, PO Box 114304, 14304, Abu Dhabi 0, United Arab Emirates",
+    "coordinates": [54.490128, 24.414524],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "A private beach and pool sit beside Khor Al Maqta, with views across the water towards the Grand Mosque."
+      },
+      "uz": {
+        "description": "Xor al-Maqta bo‘yidagi xususiy sohil va hovuzdan suv ortidagi katta masjid tomonga qarash mumkin."
+      },
+      "ko": {
+        "description": "코르 알 마크타에 전용 해변과 수영장이 있으며, 물 건너 그랜드 모스크 쪽으로 시야가 열린다."
+      },
+      "ru": {
+        "description": "На берегу Хор-аль-Макты расположены частный пляж и бассейн, а за проливом видна Большая мечеть."
+      },
+      "ja": {
+        "description": "ホール・アル・マクタの水辺に専用ビーチとプールがあり、対岸のグランドモスク方面を望む。"
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/A5E6/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Fairmont+Bab+Al+Bahr%2C+Abu+Dhabi&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "AE",
+    "city": "abu-dhabi",
+    "category": "business-hotels",
+    "name": "Novotel Abu Dhabi Al Bustan",
+    "slug": "novotel-abu-dhabi-al-bustan",
+    "website": "https://all.accor.com/hotel/6533/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/6533/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/6533/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/6533/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/6533/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Sheikh Rashid Bin Saeed Street, corner Rabdan Street, P.O. Box 95208, Abu Dhabi 95208, United Arab Emirates",
+    "coordinates": [54.42929, 24.42938],
+    "stars": 4,
+    "checkIn": "14:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service",
+      "free-wi-fi"
+    ],
+    "unmappedAmenities": ["Bar", "Meeting rooms"],
+    "text": {
+      "en": {
+        "description": "Close to Abu Dhabi’s exhibition district, the hotel combines meeting space with an outdoor pool."
+      },
+      "uz": {
+        "description": "Abu-Dabining ko‘rgazmalar hududiga yaqin mehmonxonada uchrashuv zallari va ochiq hovuz bor."
+      },
+      "ko": {
+        "description": "아부다비 전시장 지구 가까이에 있으며, 회의 공간과 야외 수영장을 함께 갖추고 있다."
+      },
+      "ru": {
+        "description": "Отель рядом с выставочным районом Абу-Даби располагает залами для встреч и открытым бассейном."
+      },
+      "ja": {
+        "description": "アブダビの展示会地区に近く、会議スペースと屋外プールを備える。"
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/6533/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Novotel+Abu+Dhabi+Al+Bustan&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "FR",
+    "city": "paris",
+    "category": "luxury-hotels",
+    "name": "Sofitel Paris le Faubourg",
+    "slug": "sofitel-paris-le-faubourg",
+    "website": "https://all.accor.com/hotel/1295/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/1295/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/1295/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/1295/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/1295/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "15, rue Boissy d'Anglas, Paris 75008, France",
+    "coordinates": [2.321506, 48.868528],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "parking",
+      "pet-friendly",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "Near Place de la Concorde, this hotel puts the streets of the Faubourg Saint-Honoré within an easy stroll.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Konkord maydoni yaqinidagi bu mehmonxonadan Fobur-Sent-Onore ko‘chalariga piyoda chiqish qulay.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "콩코르드 광장 가까이에 있어 포부르 생토노레 일대를 산책하기 좋다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Отель у площади Согласия удобно расположен для прогулок по кварталу Фобур-Сент-Оноре.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "コンコルド広場の近くにあり、フォーブル・サントノレ界隈を散策しやすい。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/1295/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Sofitel+Paris+le+Faubourg&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "FR",
+    "city": "paris",
+    "category": "boutique-hotels",
+    "name": "Molitor Hotel & Spa Paris - MGallery Collection",
+    "slug": "molitor-hotel-spa-paris-mgallery-collection",
+    "website": "https://all.accor.com/hotel/7326/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/7326/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/7326/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/7326/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/7326/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "16 Avenue de la Porte Molitor, Paris 75016, France",
+    "coordinates": [2.252219, 48.844653],
+    "stars": 5,
+    "checkIn": "16:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service",
+      "spa-wellness"
+    ],
+    "unmappedAmenities": [
+      "Shuttle (airport service unconfirmed)",
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "Art Deco lines and two historic pools set this former bathing complex apart in the 16th arrondissement."
+      },
+      "uz": {
+        "description": "Parijning 16-okrugidagi sobiq cho‘milish majmuasini ar-deko uslubi va ikkita tarixiy hovuz ajratib turadi."
+      },
+      "ko": {
+        "description": "파리 16구의 옛 수영 시설을 개조한 호텔로, 아르데코 건축과 역사적인 수영장 두 곳이 특징이다."
+      },
+      "ru": {
+        "description": "Бывший купальный комплекс в XVI округе выделяется архитектурой ар-деко и двумя историческими бассейнами."
+      },
+      "ja": {
+        "description": "パリ16区の旧水泳施設を改装したホテルで、アールデコの建築と歴史ある二つのプールが特徴。"
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/7326/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Molitor+Hotel+%26+Spa+Paris+-+MGallery+Collection&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "FR",
+    "city": "nice",
+    "category": "boutique-hotels",
+    "name": "Mercure Nice Marché aux Fleurs Hotel",
+    "slug": "mercure-nice-marche-aux-fleurs-hotel",
+    "website": "https://all.accor.com/hotel/0962/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/0962/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/0962/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/0962/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/0962/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "91 quai des états unis, Promenade des anglais, Nice 06300, France",
+    "coordinates": [7.272317, 43.695152],
+    "stars": 4,
+    "checkIn": "14:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "parking",
+      "pet-friendly",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": ["Wi-Fi (free access unconfirmed)", "Bar"],
+    "text": {
+      "en": {
+        "description": "The hotel sits between Nice’s old-town market lanes and the Mediterranean waterfront, close to the flower market.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Mehmonxona Nitssaning eski shahar bozor ko‘chalari bilan O‘rta yer dengizi sohili orasida, gul bozoriga yaqin joylashgan.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "니스 구시가의 시장 골목과 지중해 해안 사이에 있으며, 꽃시장이 가깝다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Отель расположен между рыночными улочками старой Ниццы и Средиземным морем, рядом с цветочным рынком.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "ニース旧市街の市場通りと地中海の間にあり、花市場が近い。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/0962/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Mercure+Nice+March%C3%A9+aux+Fleurs+Hotel&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "FR",
+    "city": "nice",
+    "category": "business-hotels",
+    "name": "Novotel Nice Centre Vieux Nice",
+    "slug": "novotel-nice-centre-vieux-nice",
+    "website": "https://all.accor.com/hotel/1103/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/1103/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/1103/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/1103/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/1103/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "8-10 Esplanade du Parvis de, l'Europe, Nice 06300, France",
+    "coordinates": [7.28171, 43.707912],
+    "stars": 4,
+    "checkIn": "14:00",
+    "checkOut": "11:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "pet-friendly",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "The hotel pairs meeting rooms with a pool, in a part of Nice that gives access to the old town.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly."
+        }
+      },
+      "uz": {
+        "description": "Majlis xonalari va hovuzi bor bu mehmonxonadan Nitssaning eski shahriga borish qulay.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring."
+        }
+      },
+      "ko": {
+        "description": "니스 구시가로 이동하기 편한 곳에 있으며, 회의실과 수영장을 갖추고 있다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다."
+        }
+      },
+      "ru": {
+        "description": "Отель с переговорными и бассейном удобно расположен для поездок в старую часть Ниццы.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля."
+        }
+      },
+      "ja": {
+        "description": "ニース旧市街へ出かけやすい立地にあり、会議室とプールを備える。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/1103/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Novotel+Nice+Centre+Vieux+Nice&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "FR",
+    "city": "cannes",
+    "category": "beach-resorts",
+    "name": "Croisette Beach Hotel Cannes - MGallery Collection",
+    "slug": "croisette-beach-hotel-cannes-mgallery-collection",
+    "website": "https://all.accor.com/hotel/1284/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/1284/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/1284/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/1284/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/1284/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "13 rue du Canada, Cannes 06400, France",
+    "coordinates": [7.028031, 43.550103],
+    "stars": 4,
+    "checkIn": "16:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "pet-friendly",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": ["Wi-Fi (free access unconfirmed)", "Bar"],
+    "text": {
+      "en": {
+        "description": "Just off La Croisette, this Cannes hotel offers a courtyard pool and access to its beach venue.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Kannning La Kruazet bulvari yonidagi bu mehmonxonada hovli hovuzi va plyaj hududi bor.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "칸의 라 크루아제트 바로 뒤편에 있으며, 안뜰 수영장과 호텔 전용 해변 시설을 이용할 수 있다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "В отеле рядом с набережной Круазет есть бассейн во внутреннем дворе и собственная пляжная зона.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "カンヌのクロワゼット通りのすぐそばにあり、中庭のプールとホテルのビーチ施設を利用できる。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/1284/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Croisette+Beach+Hotel+Cannes+-+MGallery+Collection&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "GB",
+    "city": "london",
+    "category": "luxury-hotels",
+    "name": "The Savoy - A Fairmont Hotel",
+    "slug": "the-savoy-a-fairmont-hotel",
+    "website": "https://all.accor.com/hotel/A597/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/A597/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/A597/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/A597/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/A597/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Strand, London WC2R 0EZ, United Kingdom",
+    "coordinates": [-0.120182, 51.510401],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "Wander from the Strand to the Thames before returning to this historic hotel for dinner or a swim.",
+        "policies": {
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Strand ko‘chasidan Temzagacha sayr qilib, kechki ovqat yoki suzish uchun tarixiy mehmonxonaga qaytish mumkin.",
+        "policies": {
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "스트랜드에서 템스강까지 걸어 본 뒤, 유서 깊은 호텔로 돌아와 저녁 식사나 수영을 즐길 수 있다.",
+        "policies": {
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "От Стрэнда можно прогуляться к Темзе, а затем вернуться в исторический отель на ужин или в бассейн.",
+        "policies": {
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "ストランドからテムズ川まで散歩した後は、歴史あるホテルに戻って夕食やプールを楽しめる。",
+        "policies": {
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/H%C3%B4tel_Savoy_The_Strand_Londres_-_edited.jpg",
+        "alt": "The hotel’s Strand entrance",
+        "sortOrder": 0,
+        "isCover": false,
+        "source": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_Savoy_The_Strand_Londres_-_edited.jpg",
+        "author": "Photo by CVB , edited and cropped by Cart",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "Hôtel Savoy The Strand Londres - edited.jpg — Photo by CVB , edited and cropped by Cart, CC BY-SA 4.0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 2437,
+        "height": 3795
+      }
+    ],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/A597/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=The+Savoy+-+A+Fairmont+Hotel&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "The approved files document property views. Additional rights-cleared gallery coverage is needed."
+    }
+  },
+  {
+    "country": "GB",
+    "city": "london",
+    "category": "luxury-hotels",
+    "name": "Sofitel London St James",
+    "slug": "sofitel-london-st-james",
+    "website": "https://all.accor.com/hotel/3144/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/3144/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/3144/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/3144/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/3144/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "6 Waterloo Place, London SW1Y 4AN, United Kingdom",
+    "coordinates": [-0.132397, 51.50732],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "parking",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service",
+      "spa-wellness"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "At Waterloo Place, the hotel brings dining and spa facilities to a quiet address near St James’s.",
+        "policies": {
+          "petPolicy": "The hotel lists pets as not permitted.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Vaterloo-Pleysdagi osoyishta manzilda, Sent-Jeyms yaqinidagi mehmonxonada restoran va spa bor.",
+        "policies": {
+          "petPolicy": "Mehmonxona uy hayvonlarini qabul qilmasligini bildirgan.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "세인트제임스 인근 워털루 플레이스의 조용한 곳에 자리하며, 레스토랑과 스파를 갖추고 있다.",
+        "policies": {
+          "petPolicy": "호텔 안내에 따르면 반려동물은 동반할 수 없다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "На тихой площади Ватерлоо-плейс рядом с Сент-Джеймсом в отеле работают ресторан и спа.",
+        "policies": {
+          "petPolicy": "По правилам отеля размещение с питомцами не допускается.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "セント・ジェームズに近いウォータールー・プレイスの落ち着いた立地にあり、レストランとスパを備える。",
+        "policies": {
+          "petPolicy": "ホテルの案内ではペットの同伴は不可。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/The_Sofitel_London_St_James_Hotel.jpg",
+        "alt": "Street-facing hotel exterior illuminated at night",
+        "sortOrder": 0,
+        "isCover": true,
+        "source": "https://commons.wikimedia.org/wiki/File:The_Sofitel_London_St_James_Hotel.jpg",
+        "author": "Donnchadh H",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attribution": "The Sofitel London St James Hotel.jpg — Donnchadh H, CC BY 2.0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 3009,
+        "height": 2002
+      }
+    ],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/3144/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Sofitel+London+St+James&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "The approved files document property views. Additional rights-cleared gallery coverage is needed."
+    }
+  },
+  {
+    "country": "GB",
+    "city": "manchester",
+    "category": "business-hotels",
+    "name": "ibis Manchester Centre Princess Street",
+    "slug": "ibis-manchester-centre-princess-street",
+    "website": "https://all.accor.com/hotel/3143/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/3143/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/3143/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/3143/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/3143/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Charles Street, Princess street, Lancashire, Manchester M1 7DG, United Kingdom",
+    "coordinates": [-2.237048, 53.474121],
+    "stars": 3,
+    "checkIn": "14:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "parking",
+      "pet-friendly",
+      "restaurant",
+      "accessibility",
+      "breakfast"
+    ],
+    "unmappedAmenities": ["Wi-Fi (free access unconfirmed)", "Bar"],
+    "text": {
+      "en": {
+        "description": "Set between Manchester’s Oxford Road and Piccadilly stations, this hotel makes a practical base for rail trips and evenings around Canal Street.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Manchesterning Oksford-Roud va Pikkadilli bekatlari orasidagi mehmonxona poyezd qatnovlari va Kanal-strit atrofida kechki sayrlar uchun qulay.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "맨체스터 옥스퍼드 로드역과 피카딜리역 사이에 있어 기차로 움직이거나 저녁에 커낼 스트리트 일대를 둘러보기 좋다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Отель между вокзалами Оксфорд-роуд и Пикадилли удобен для поездок на поезде и вечерних прогулок по району Канал-стрит.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "オックスフォード・ロード駅とピカデリー駅の間にあり、鉄道での移動やカナル・ストリート周辺で過ごす夜に便利。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/3143/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=ibis+Manchester+Centre+Princess+Street&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "GB",
+    "city": "edinburgh",
+    "category": "boutique-hotels",
+    "name": "ibis Styles Edinburgh St Andrew Square",
+    "slug": "ibis-styles-edinburgh-st-andrew-square",
+    "website": "https://all.accor.com/hotel/9058/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/9058/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/9058/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/9058/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/9058/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "19 St Andrew Square, Edinburgh EH2 1AU, United Kingdom",
+    "coordinates": [-3.194415, 55.954396],
+    "stars": 3,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "parking",
+      "pet-friendly",
+      "restaurant",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": ["Wi-Fi (free access unconfirmed)", "Bar"],
+    "text": {
+      "en": {
+        "description": "On St Andrew Square, this design-led city hotel offers breakfast near Edinburgh’s station and New Town streets.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Sent-Endryu maydonidagi o‘ziga xos bezakli mehmonxona Edinburg vokzali va Yangi shahar ko‘chalariga yaqin. Unda nonushta beriladi.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "세인트앤드루 광장의 디자인 호텔로, 에든버러역과 뉴타운 거리가 가깝고 조식을 제공한다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Дизайн-отель на площади Сент-Эндрю предлагает завтрак рядом с вокзалом и улицами Нового города Эдинбурга.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "セント・アンドリュー広場にあるデザインホテル。朝食を提供し、駅やエディンバラ新市街の通りが近い。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/9058/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=ibis+Styles+Edinburgh+St+Andrew+Square&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "GB",
+    "city": "edinburgh",
+    "category": "business-hotels",
+    "name": "Novotel Edinburgh Centre",
+    "slug": "novotel-edinburgh-centre",
+    "website": "https://all.accor.com/hotel/3271/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/3271/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/3271/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/3271/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/3271/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "80 Lauriston Place, SCOTLAND, Edinburgh EH3 9DE, United Kingdom",
+    "coordinates": [-3.199603, 55.944912],
+    "stars": 4,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "pet-friendly",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "From Lauriston Place, explore Edinburgh’s Old Town on foot and return to a hotel with an indoor pool.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Loriston-Pleysdagi mehmonxonadan Edinburgning eski shahrini piyoda kezib, qaytgach yopiq hovuzda suzish mumkin.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "로리스턴 플레이스에서 에든버러 구시가를 걸어 둘러보고 호텔로 돌아와 실내 수영장을 이용할 수 있다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "С Лористон-плейс удобно отправиться пешком в Старый город Эдинбурга, а после прогулки вернуться в отель с крытым бассейном.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "ローリストン・プレイスからエディンバラ旧市街へ徒歩で向かえる。散策後はホテルの屋内プールで過ごせる。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/3271/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Novotel+Edinburgh+Centre&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "TR",
+    "city": "istanbul",
+    "category": "luxury-hotels",
+    "name": "Raffles Istanbul",
+    "slug": "raffles-istanbul",
+    "website": "https://all.accor.com/hotel/A5E2/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/A5E2/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/A5E2/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/A5E2/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/A5E2/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Zorlu Center, Vadi Caddesi, Zorlu Center, Levazım Mah. Raffles Istanbul, Istanbul 34340, Türkiye",
+    "coordinates": [29.017355, 41.066495],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "pet-friendly",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service",
+      "spa-wellness"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "Within Zorlu Center, the hotel offers a pool and spa between visits to the complex’s dining and cultural venues.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Zorlu markazidagi mehmonxonada restoran va madaniyat maskanlariga tashriflar orasida hovuz hamda spada dam olish mumkin.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "조를루 센터 안에 자리해 식당이나 문화 시설을 둘러보는 사이 호텔 수영장과 스파에서 쉴 수 있다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Отель в комплексе Zorlu Center предлагает бассейн и спа между посещениями ресторанов и культурных площадок комплекса.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "ゾルル・センター内にあり、飲食店や文化施設を訪ねる合間にプールやスパで休める。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/A5E2/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Raffles+Istanbul&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "TR",
+    "city": "istanbul",
+    "category": "luxury-hotels",
+    "name": "Sofitel Istanbul Taksim",
+    "slug": "sofitel-istanbul-taksim",
+    "website": "https://all.accor.com/hotel/B656/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/B656/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/B656/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/B656/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/B656/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Gumussuyu Mah, Siraselviler Cad No 13, Taksim, Istanbul 34437, Türkiye",
+    "coordinates": [28.985102, 41.036028],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "pet-friendly",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "The Taksim location is convenient for exploring Beyoğlu, with a pool and restaurants on site.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Taksimdagi mehmonxonadan Beyo‘g‘lini kezish qulay. Mehmonxonaning o‘zida hovuz va restoranlar bor.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "탁심에 있어 베이올루를 둘러보기 좋으며, 호텔 안에 수영장과 레스토랑이 있다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Из отеля у площади Таксим удобно гулять по Бейоглу. В самом отеле есть бассейн и рестораны.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "タクシムにあり、ベイオール散策に便利。館内にはプールとレストランがある。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/B656/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Sofitel+Istanbul+Taksim&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "TR",
+    "city": "istanbul",
+    "category": "luxury-hotels",
+    "name": "Swissôtel The Bosphorus - Istanbul",
+    "slug": "swissotel-the-bosphorus-istanbul",
+    "website": "https://all.accor.com/hotel/A5D2/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/A5D2/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/A5D2/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/A5D2/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/A5D2/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Visnezade Mah Acisu Sok, NO 19 Macka, Besiktas, Istanbul 34357, Türkiye",
+    "coordinates": [28.997568, 41.041614],
+    "stars": 5,
+    "checkIn": "14:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "In Maçka near Beşiktaş, the hotel pairs grounds overlooking the Bosphorus with pool and dining facilities."
+      },
+      "uz": {
+        "description": "Beshiktosh yaqinidagi Machkada joylashgan mehmonxonada Bosforga qaragan hudud, hovuz va restoranlar bor."
+      },
+      "ko": {
+        "description": "베식타시 인근 마치카에 자리하며, 보스포루스 해협을 바라보는 부지에 수영장과 식당을 갖추고 있다."
+      },
+      "ru": {
+        "description": "В Мачке рядом с Бешикташем отель располагает территорией с видом на Босфор, бассейном и ресторанами."
+      },
+      "ja": {
+        "description": "ベシクタシュに近いマチカにあり、ボスポラス海峡を望む敷地にプールとダイニングを備える。"
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/A5D2/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Swiss%C3%B4tel+The+Bosphorus+-+Istanbul&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "TR",
+    "city": "antalya",
+    "category": "beach-resorts",
+    "name": "Rixos Downtown Antalya",
+    "slug": "rixos-downtown-antalya",
+    "website": "https://all.accor.com/hotel/B1K0/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/B1K0/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/B1K0/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/B1K0/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/B1K0/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Sakip Sabancibulvari, Sakip Sabanci Bulvari Falez Mevk, Muratpasa Antalya, Antalya 07050, Türkiye",
+    "coordinates": [30.66988, 36.88463],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "11:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "restaurant",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "This city resort near the Konyaaltı coast gives Antalya visitors both a pool and easy access to seaside walks."
+      },
+      "uz": {
+        "description": "Konyaalti sohili yaqinidagi shahar kurortida hovuz bor, dengiz bo‘yida sayr qilish ham qulay."
+      },
+      "ko": {
+        "description": "코니아알트 해안 근처의 도심 리조트로, 수영장을 이용하거나 바닷가를 걸을 수 있다."
+      },
+      "ru": {
+        "description": "Городской курорт возле побережья Коньяалты располагает бассейном и удобен для прогулок вдоль моря."
+      },
+      "ja": {
+        "description": "コンヤアルトゥ海岸に近い街中のリゾートで、プールと海沿いの散策を楽しめる。"
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/B1K0/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Rixos+Downtown+Antalya&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "TR",
+    "city": "goreme",
+    "category": "boutique-hotels",
+    "name": "Sultan Cave Suites",
+    "slug": "sultan-cave-suites",
+    "website": "https://www.sultancavesuites.com/en",
+    "sources": {
+      "property": "https://www.sultancavesuites.com/en",
+      "coordinates": "https://mapcarta.com/N3764833635",
+      "policies": "https://www.sultancavesuites.com/en"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Aydınlı Mahallesi, Aydınlı Sokak No: 40, Göreme Nevşehir 50180, Türkiye",
+    "coordinates": [34.82559, 38.64144],
+    "checkIn": "14:00",
+    "checkOut": "11:00",
+    "amenities": [
+      "free-wi-fi",
+      "restaurant",
+      "breakfast",
+      "parking",
+      "airport-transfer",
+      "pet-friendly"
+    ],
+    "unmappedAmenities": [
+      "Bar",
+      "Laundry",
+      "Concierge",
+      "Cultural centre",
+      "Off-site access to sister hotel pool and Turkish bath"
+    ],
+    "text": {
+      "en": {
+        "description": "Cave rooms and terraces on Aydınlı Hill give this Göreme hotel a setting shaped by Cappadocia’s stone landscape.",
+        "policies": {
+          "petPolicy": "The hotel accepts pets weighing up to 8 kg.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Aydinli tepaligidagi g‘or xonalari va ayvonlar Go‘remedagi bu mehmonxonani Kapadokiyaning qoyali manzarasiga uyg‘unlashtiradi.",
+        "policies": {
+          "petPolicy": "Mehmonxona vazni 8 kg gacha bo‘lgan uy hayvonlarini qabul qiladi.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "아이든르 언덕의 동굴 객실과 테라스가 괴레메 호텔을 카파도키아의 바위 풍경 속에 자연스럽게 녹여 준다.",
+        "policies": {
+          "petPolicy": "호텔에서는 체중 8kg 이하의 반려동물을 동반할 수 있다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Пещерные номера и террасы на холме Айдынлы связывают этот отель в Гёреме со скальным ландшафтом Каппадокии.",
+        "policies": {
+          "petPolicy": "В отеле допускается размещение с питомцами весом до 8 кг.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "アイドゥンルの丘にある洞窟客室とテラスが、ギョレメのホテルにカッパドキアの岩の風景を取り込んでいる。",
+        "policies": {
+          "petPolicy": "体重8kg以下のペットを同伴できる。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://www.sultancavesuites.com/en",
+        "https://commons.wikimedia.org/w/index.php?search=Sultan+Cave+Suites&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "IT",
+    "city": "rome",
+    "category": "luxury-hotels",
+    "name": "Sofitel Roma Villa Borghese",
+    "slug": "sofitel-roma-villa-borghese",
+    "website": "https://all.accor.com/hotel/1312/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/1312/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/1312/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/1312/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/1312/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Via Lombardia 47, Rome 00187, Italy",
+    "coordinates": [12.486524, 41.907516],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "parking",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "Near Villa Borghese, the hotel offers a terrace restaurant overlooking Rome after a day in the city."
+      },
+      "uz": {
+        "description": "Villa Borgeze yaqinidagi mehmonxonadan Rimni kezib bo‘lgach, shaharga qaragan ayvonli restoranda ovqatlanish mumkin."
+      },
+      "ko": {
+        "description": "빌라 보르게세 근처에 있으며, 로마를 둘러본 뒤 도시를 내려다보는 테라스 레스토랑에서 식사할 수 있다."
+      },
+      "ru": {
+        "description": "Рядом с Виллой Боргезе после прогулок по Риму можно поужинать в ресторане на террасе с видом на город."
+      },
+      "ja": {
+        "description": "ボルゲーゼ公園の近くにあり、ローマ散策の後は街を望むテラスレストランで食事ができる。"
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/1312/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Sofitel+Roma+Villa+Borghese&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "IT",
+    "city": "rome",
+    "category": "boutique-hotels",
+    "name": "Mercure Rome Colosseum Centre",
+    "slug": "mercure-rome-colosseum-centre",
+    "website": "https://all.accor.com/hotel/2909/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/2909/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/2909/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/2909/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/2909/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Via Labicana 144, Rome 00184, Italy",
+    "coordinates": [12.49812, 41.890007],
+    "stars": 4,
+    "checkIn": "14:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "pet-friendly",
+      "accessibility",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "On Via Labicana, the hotel is within walking distance of the Colosseum and offers a pool for downtime.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Via Labikanadagi mehmonxonadan Kolizeyga piyoda borish, bo‘sh vaqtda esa hovuzda dam olish mumkin.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "비아 라비카나에 자리해 콜로세움까지 걸어갈 수 있고, 여유 시간에는 호텔 수영장에서 쉴 수 있다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Отель на Виа Лабикана находится в пешей доступности от Колизея и располагает бассейном.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "ラビカーナ通りにあり、コロッセオまで徒歩圏内。館内のプールでひと休みできる。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/2909/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Mercure+Rome+Colosseum+Centre&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "IT",
+    "city": "venice",
+    "category": "boutique-hotels",
+    "name": "Papadopoli Hotel Venezia - MGallery Collection",
+    "slug": "papadopoli-hotel-venezia-mgallery-collection",
+    "website": "https://all.accor.com/hotel/1313/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/1313/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/1313/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/1313/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/1313/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Santa Croce 245, Giardini Papadopoli, Venice 30135, Italy",
+    "coordinates": [12.321094, 45.437907],
+    "stars": 4,
+    "checkIn": "14:00",
+    "checkOut": "11:00",
+    "amenities": [
+      "parking",
+      "restaurant",
+      "accessibility",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "Beside the Papadopoli gardens, the hotel puts the western end of the Grand Canal within an easy walk.",
+        "policies": {
+          "petPolicy": "The hotel lists pets as not permitted.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Papadopoli bog‘lari yonidagi mehmonxonadan Katta kanalning g‘arbiy uchigacha piyoda borish qulay.",
+        "policies": {
+          "petPolicy": "Mehmonxona uy hayvonlarini qabul qilmasligini bildirgan.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "파파도폴리 정원 옆에 있어 대운하 서쪽 끝까지 걸어서 가기 쉽다.",
+        "policies": {
+          "petPolicy": "호텔 안내에 따르면 반려동물은 동반할 수 없다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Отель у садов Пападополи находится в нескольких минутах ходьбы от западной оконечности Гранд-канала.",
+        "policies": {
+          "petPolicy": "По правилам отеля размещение с питомцами не допускается.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "パパドーポリ庭園のそばにあり、カナル・グランデの西端まで歩きやすい。",
+        "policies": {
+          "petPolicy": "ホテルの案内ではペットの同伴は不可。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/1313/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Papadopoli+Hotel+Venezia+-+MGallery+Collection&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "IT",
+    "city": "milan",
+    "category": "business-hotels",
+    "name": "Novotel Milano Linate Aeroporto",
+    "slug": "novotel-milano-linate-aeroporto",
+    "website": "https://all.accor.com/hotel/1137/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/1137/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/1137/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/1137/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/1137/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Via Mecenate 121, Milan 20138, Italy",
+    "coordinates": [9.256846, 45.447655],
+    "stars": 4,
+    "checkIn": "14:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "pet-friendly",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service",
+      "airport-transfer"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "In Milan’s east, this hotel near Linate offers meeting rooms and a pool for travellers crossing the city.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly."
+        }
+      },
+      "uz": {
+        "description": "Milanning sharqida, Linate yaqinidagi mehmonxonada xizmat safari uchun majlis xonalari va dam olish uchun hovuz bor.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring."
+        }
+      },
+      "ko": {
+        "description": "밀라노 동쪽 리나테 인근에 자리한 호텔로, 출장객을 위한 회의실과 수영장을 갖추고 있다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다."
+        }
+      },
+      "ru": {
+        "description": "На востоке Милана рядом с Линате отель предлагает переговорные и бассейн для путешественников.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля."
+        }
+      },
+      "ja": {
+        "description": "ミラノ東部のリナーテ近くに位置し、会議室とプールを備える。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/1137/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Novotel+Milano+Linate+Aeroporto&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "IT",
+    "city": "milan",
+    "category": "business-hotels",
+    "name": "ibis Milano Centro",
+    "slug": "ibis-milano-centro",
+    "website": "https://all.accor.com/hotel/0933/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/0933/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/0933/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/0933/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/0933/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Via Finocchiaro Aprile 2, Milan 20124, Italy",
+    "coordinates": [9.201672, 45.477978],
+    "stars": 3,
+    "checkIn": "14:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "parking",
+      "pet-friendly",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "The hotel’s central Milan address offers access to the metro and a restaurant for meals between errands.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Milan markazidagi mehmonxonadan metroga borish qulay; ishlar orasida mehmonxona restoranida ovqatlanish mumkin.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "밀라노 중심에 있어 지하철을 이용하기 쉽고, 일정 사이 호텔 레스토랑에서 식사할 수 있다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Отель в центре Милана удобно расположен возле метро. Между делами можно поесть в ресторане отеля.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "ミラノ中心部に位置し、地下鉄で移動しやすい。用事の合間にはホテルのレストランで食事を取れる。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/0933/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=ibis+Milano+Centro&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "UZ",
+    "city": "bukhara",
+    "category": "boutique-hotels",
+    "name": "Mercure Bukhara Old Town",
+    "slug": "mercure-bukhara-old-town",
+    "website": "https://all.accor.com/hotel/C0E8/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/C0E8/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/C0E8/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/C0E8/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/C0E8/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "206 Samarkand street, Bukhara 200118, Uzbekistan",
+    "coordinates": [64.421162, 39.781718],
+    "stars": 4,
+    "checkIn": "14:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "accessibility",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "This hotel near Bukhara’s old town offers a pool and a convenient starting point for a visit to the Lyabi-Hauz ensemble.",
+        "policies": {
+          "petPolicy": "The hotel lists pets as not permitted.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Buxoroning eski shahri yaqinidagi mehmonxonada hovuz bor, Labi Hovuz majmuasiga borish ham qulay.",
+        "policies": {
+          "petPolicy": "Mehmonxona uy hayvonlarini qabul qilmasligini bildirgan.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "부하라 구시가 가까이에 있으며, 수영장을 갖추고 있어 라비 하우즈 일대를 둘러보기 좋은 출발점이다.",
+        "policies": {
+          "petPolicy": "호텔 안내에 따르면 반려동물은 동반할 수 없다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Отель рядом со старой Бухарой располагает бассейном и удобен для прогулки к ансамблю Ляби-Хауз.",
+        "policies": {
+          "petPolicy": "По правилам отеля размещение с питомцами не допускается.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "ブハラ旧市街に近く、プールを備える。ラビ・ハウズの建築群を訪ねる拠点にもなる。",
+        "policies": {
+          "petPolicy": "ホテルの案内ではペットの同伴は不可。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/C0E8/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Mercure+Bukhara+Old+Town&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "UZ",
+    "city": "tashkent",
+    "category": "luxury-hotels",
+    "name": "Swissôtel Tashkent",
+    "slug": "swissotel-tashkent",
+    "website": "https://all.accor.com/hotel/C093/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/C093/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/C093/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/C093/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/C093/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Shakhrisabz Passage 4, Tashkent 100060, Uzbekistan",
+    "coordinates": [69.283932, 41.303791],
+    "stars": 5,
+    "checkIn": "14:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "breakfast",
+      "room-service",
+      "spa-wellness"
+    ],
+    "unmappedAmenities": [
+      "Shuttle (airport service unconfirmed)",
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "Near Amir Timur Square, the hotel offers a pool and spa when a day exploring Tashkent calls for a slower pace.",
+        "policies": {
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Amir Temur xiyoboni yaqinidagi mehmonxonada Toshkentni kezgan kundan keyin hovuz va spada dam olish mumkin.",
+        "policies": {
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "아미르 티무르 광장 가까이에 있어 타슈켄트를 둘러본 뒤 수영장과 스파에서 느긋하게 쉴 수 있다.",
+        "policies": {
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Отель рядом со сквером Амира Темура предлагает бассейн и спа после прогулок по Ташкенту.",
+        "policies": {
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "アミール・ティムール広場の近くにあり、タシケント観光の後はプールやスパでゆっくり過ごせる。",
+        "policies": {
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/C093/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Swiss%C3%B4tel+Tashkent&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "UZ",
+    "city": "samarkand",
+    "category": "luxury-hotels",
+    "name": "Mövenpick Samarkand",
+    "slug": "movenpick-samarkand",
+    "website": "https://all.accor.com/hotel/C076/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/C076/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/C076/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/C076/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/C076/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Shohruh Mirzo, 53, Samarkand 140100, Uzbekistan",
+    "coordinates": [66.963491, 39.6506],
+    "stars": 5,
+    "checkIn": "14:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "restaurant",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": ["Wi-Fi (free access unconfirmed)", "Bar"],
+    "text": {
+      "en": {
+        "description": "The hotel on Shohruh Mirzo Street offers a pool and restaurant within reach of Samarkand’s historic centre.",
+        "policies": {
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Shohrux Mirzo ko‘chasidagi hovuzli va restoranli mehmonxonadan Samarqandning tarixiy markaziga borish qulay.",
+        "policies": {
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "쇼흐루흐 미르조 거리에 자리한 이 호텔은 수영장과 레스토랑을 갖추고 있으며 사마르칸트 역사 지구와 가깝다.",
+        "policies": {
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Отель на улице Шохруха Мирзо располагает бассейном и рестораном и удобно расположен относительно исторического центра Самарканда.",
+        "policies": {
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "ショフルフ・ミルゾ通りに位置し、プールとレストランを備える。サマルカンドの歴史地区にもアクセスしやすい。",
+        "policies": {
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/C076/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=M%C3%B6venpick+Samarkand&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "UZ",
+    "city": "tashkent",
+    "category": "business-hotels",
+    "name": "Ibis Tashkent Index",
+    "slug": "ibis-tashkent-index",
+    "website": "https://all.accor.com/hotel/C485/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/C485/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/C485/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/C485/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/C485/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "107 Raykhon str Yangihayot d-t, Tashkent 100060, Uzbekistan",
+    "coordinates": [69.235959, 41.204279],
+    "stars": 3,
+    "checkIn": "14:00",
+    "checkOut": "12:00",
+    "amenities": ["restaurant", "breakfast"],
+    "unmappedAmenities": [
+      "Shuttle (airport service unconfirmed)",
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "In the Tashkent Index business park, this hotel provides meeting rooms for work trips in the city’s south.",
+        "policies": {
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Toshkent janubidagi Tashkent Index biznes bog‘ida joylashgan mehmonxonada xizmat safarlari uchun majlis xonalari bor.",
+        "policies": {
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "타슈켄트 남부의 Tashkent Index 비즈니스 파크에 자리하며, 출장객을 위한 회의실을 갖추고 있다.",
+        "policies": {
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Отель в деловом парке Tashkent Index на юге Ташкента предлагает переговорные для командировок.",
+        "policies": {
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "タシケント南部のTashkent Indexビジネスパークにあり、出張時に使える会議室を備える。",
+        "policies": {
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/C485/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Ibis+Tashkent+Index&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "UZ",
+    "city": "tashkent",
+    "category": "business-hotels",
+    "name": "Mercure Tashkent North",
+    "slug": "mercure-tashkent-north",
+    "website": "https://all.accor.com/hotel/C4C7/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/C4C7/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/C4C7/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/C4C7/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/C4C7/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Mirabad District, Temiryulchilar 89a Street, Tashkent 100167, Uzbekistan",
+    "coordinates": [69.27938, 41.281817],
+    "stars": 4,
+    "checkIn": "14:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "parking",
+      "restaurant",
+      "accessibility",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Shuttle (airport service unconfirmed)",
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "Set in Mirabad, the hotel has on-site dining and meeting rooms for a work-focused stay in Tashkent.",
+        "policies": {
+          "petPolicy": "The hotel lists pets as not permitted.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Mirobod tumanidagi mehmonxonada Toshkentga xizmat safari bilan kelganlar uchun restoran va majlis xonalari bor.",
+        "policies": {
+          "petPolicy": "Mehmonxona uy hayvonlarini qabul qilmasligini bildirgan.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "미라바드 지구에 자리한 이 호텔에는 타슈켄트 출장에 편리한 레스토랑과 회의실이 있다.",
+        "policies": {
+          "petPolicy": "호텔 안내에 따르면 반려동물은 동반할 수 없다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Отель в Мирабадском районе располагает рестораном и переговорными для деловых поездок в Ташкент.",
+        "policies": {
+          "petPolicy": "По правилам отеля размещение с питомцами не допускается.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "ミラバード地区にあり、タシケント出張に使いやすいレストランと会議室を備える。",
+        "policies": {
+          "petPolicy": "ホテルの案内ではペットの同伴は不可。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/C4C7/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Mercure+Tashkent+North&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "US",
+    "city": "new-york",
+    "category": "luxury-hotels",
+    "name": "The Plaza, A Fairmont Hotel",
+    "slug": "the-plaza-a-fairmont-hotel",
+    "website": "https://all.accor.com/hotel/A568/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/A568/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/A568/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/A568/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/A568/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "768 Fifth Avenue, New York 10019, United States",
+    "coordinates": [-73.974155, 40.764268],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "parking",
+      "pet-friendly",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "At Fifth Avenue and Central Park, this historic hotel puts park walks and Midtown streets on the same doorstep.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Beshinchi avenyu bilan Markaziy bog‘ tutashgan joydagi tarixiy mehmonxonadan bog‘ va Midtown ko‘chalariga chiqish oson.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "5번가와 센트럴파크가 만나는 곳에 있는 유서 깊은 호텔로, 공원이나 미드타운 거리를 걷기 좋다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Этот исторический отель на углу Пятой авеню и Центрального парка удобно расположен и для прогулок по парку, и для поездок по Мидтауну.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "五番街とセントラルパークが接する場所に建つ歴史あるホテルで、公園にもミッドタウンの通りにも出やすい。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/The_Plaza_Hotel.JPG",
+        "alt": "The Plaza Hotel from Central Park South",
+        "sortOrder": 0,
+        "isCover": true,
+        "source": "https://commons.wikimedia.org/wiki/File:The_Plaza_Hotel.JPG",
+        "author": "David Shankbone",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "attribution": "The Plaza Hotel.JPG — David Shankbone, CC BY-SA 3.0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 3264,
+        "height": 2448
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/5_Av_Apr_2024_114.jpg",
+        "alt": "View of The Plaza’s Fifth Avenue facade",
+        "sortOrder": 1,
+        "isCover": false,
+        "source": "https://commons.wikimedia.org/wiki/File:5_Av_Apr_2024_114.jpg",
+        "author": "Epicgenius",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "5 Av Apr 2024 114.jpg — Epicgenius, CC BY-SA 4.0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 5184,
+        "height": 3456
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/59th_St_5th_Av_td_%282018-08-27%29_27_-_Plaza_Hotel.jpg",
+        "alt": "The Plaza Hotel at Fifth Avenue and 59th Street",
+        "sortOrder": 2,
+        "isCover": false,
+        "source": "https://commons.wikimedia.org/wiki/File:59th_St_5th_Av_td_(2018-08-27)_27_-_Plaza_Hotel.jpg",
+        "author": "Tdorante10",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "59th St 5th Av td (2018-08-27) 27 - Plaza Hotel.jpg — Tdorante10, CC BY-SA 4.0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 3648,
+        "height": 5472
+      }
+    ],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/A568/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=The+Plaza%2C+A+Fairmont+Hotel&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "The approved files document property views. Additional rights-cleared gallery coverage is needed."
+    }
+  },
+  {
+    "country": "US",
+    "city": "new-york",
+    "category": "business-hotels",
+    "name": "Sofitel New York",
+    "slug": "sofitel-new-york",
+    "website": "https://all.accor.com/hotel/2185/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/2185/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/2185/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/2185/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/2185/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "45 West 44th Street, New York 10036, United States",
+    "coordinates": [-73.98144, 40.755394],
+    "stars": 4,
+    "checkIn": "15:00",
+    "checkOut": "11:00",
+    "amenities": [
+      "parking",
+      "pet-friendly",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": ["Wi-Fi (free access unconfirmed)", "Meeting rooms"],
+    "text": {
+      "en": {
+        "description": "West 44th Street puts Midtown meetings, theatres and Fifth Avenue within easy reach of the hotel.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "G‘arbiy 44-ko‘chadagi mehmonxona Midtown uchrashuv joylari, teatrlar va Beshinchi avenyuga yaqin.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "웨스트 44번가에 있어 미드타운의 회의 장소와 극장, 5번가로 이동하기 편리하다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Из отеля на Западной 44-й улице удобно добираться до деловых встреч в Мидтауне, театров и Пятой авеню.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "西44丁目にあり、ミッドタウンの商談先や劇場、五番街に出かけやすい。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/2185/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Sofitel+New+York&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "US",
+    "city": "los-angeles",
+    "category": "luxury-hotels",
+    "name": "Fairmont Century Plaza Los Angeles at Beverly Hills",
+    "slug": "fairmont-century-plaza-los-angeles-at-beverly-hills",
+    "website": "https://all.accor.com/hotel/A8J5/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/A8J5/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/A8J5/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/A8J5/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/A8J5/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "2025 Avenue Of The Stars, Los Angeles 90067, United States",
+    "coordinates": [-118.41595, 34.05746],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "pet-friendly",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "room-service",
+      "spa-wellness"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "On Avenue of the Stars, this Century City hotel has a spa and pool between outings across Los Angeles.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Avenue of the Stars ko‘chasidagi Century City mehmonxonasida Los-Anjeles bo‘ylab sayrlar orasida spa va hovuzdan foydalanish mumkin.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "애비뉴 오브 더 스타스에 있는 센추리시티 호텔로, 로스앤젤레스를 돌아보는 틈에 스파와 수영장에서 쉴 수 있다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Отель на Авеню звёзд в Сенчури-Сити предлагает спа и бассейн между поездками по Лос-Анджелесу.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "アベニュー・オブ・ザ・スターズ沿いのセンチュリーシティにあり、ロサンゼルス観光の合間にスパやプールで過ごせる。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/A8J5/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Fairmont+Century+Plaza+Los+Angeles+at+Beverly+Hills&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "US",
+    "city": "los-angeles",
+    "category": "luxury-hotels",
+    "name": "Sofitel Los Angeles at Beverly Hills",
+    "slug": "sofitel-los-angeles-at-beverly-hills",
+    "website": "https://all.accor.com/hotel/0937/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/0937/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/0937/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/0937/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/0937/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "8555 Beverly Blvd., 90048 Los Angeles, California, Los Angeles 90048, United States",
+    "coordinates": [-118.377845, 34.076123],
+    "stars": 4,
+    "checkIn": "16:00",
+    "checkOut": "11:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "pet-friendly",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service",
+      "spa-wellness"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "The Beverly Boulevard hotel offers a pool and dining close to the border between Los Angeles and Beverly Hills.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Beverli bulvaridagi mehmonxonada Los-Anjeles va Beverli-Hillz chegarasi yaqinida hovuz va restoran bor.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "베벌리 불러바드에 있는 호텔로, 로스앤젤레스와 베벌리힐스 경계 가까이에서 수영장과 레스토랑을 이용할 수 있다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "В отеле на бульваре Беверли рядом с границей Лос-Анджелеса и Беверли-Хиллз есть бассейн и ресторан.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "ビバリー・ブルバード沿いにあり、ロサンゼルスとビバリーヒルズの境界近くでプールや食事を楽しめる。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/0937/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Sofitel+Los+Angeles+at+Beverly+Hills&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "US",
+    "city": "miami",
+    "category": "business-hotels",
+    "name": "Novotel Miami Brickell",
+    "slug": "novotel-miami-brickell",
+    "website": "https://all.accor.com/hotel/B4Z0/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/B4Z0/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/B4Z0/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/B4Z0/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/B4Z0/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "1500 Southwest 1st Ave, Miami 33129, United States",
+    "coordinates": [-80.19911, 25.75996],
+    "stars": 4,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "pet-friendly",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "In Brickell, a rooftop pool offers a change of scene after work in Miami’s financial district.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Brikell tumanida joylashgan mehmonxonaning tomidagi hovuz Mayamining moliyaviy markazidagi ish kunidan keyin dam olishga qulay.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "브리켈에 자리한 이 호텔에서는 마이애미 금융 지구에서 일을 마친 뒤 루프톱 수영장에서 기분을 전환할 수 있다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "В Брикелле бассейн на крыше отеля помогает отдохнуть после работы в финансовом районе Майами.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "ブリッケルに位置し、マイアミ金融地区で仕事を終えた後は屋上プールで気分を変えられる。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/B4Z0/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Novotel+Miami+Brickell&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "DE",
+    "city": "berlin",
+    "category": "business-hotels",
+    "name": "Pullman Berlin Schweizerhof",
+    "slug": "pullman-berlin-schweizerhof",
+    "website": "https://all.accor.com/hotel/5347/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/5347/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/5347/index.en.shtml#section-location",
+      "policies": "https://all.accor.com/hotel/5347/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Budapester Strasse 25, Berlin 10787, Germany",
+    "coordinates": [13.343712, 52.506158],
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "Near Kurfürstendamm, the hotel matches meeting facilities with a pool for a break in western Berlin.",
+        "policies": {
+          "petPolicy": "The hotel lists pets as not permitted.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Kurfyurstendamm yaqinidagi mehmonxonada Berlin g‘arbidagi uchrashuvlar uchun zallar va dam olish uchun hovuz bor.",
+        "policies": {
+          "petPolicy": "Mehmonxona uy hayvonlarini qabul qilmasligini bildirgan.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "쿠르퓌르스텐담 인근에 자리해 베를린 서부에서 회의실을 이용하고 수영장에서 쉴 수 있다.",
+        "policies": {
+          "petPolicy": "호텔 안내에 따르면 반려동물은 동반할 수 없다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Отель рядом с Курфюрстендамм предлагает переговорные и бассейн для отдыха на западе Берлина.",
+        "policies": {
+          "petPolicy": "По правилам отеля размещение с питомцами не допускается.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "クアフュルステンダムの近くにあり、ベルリン西部での会議に使える施設とプールを備える。",
+        "policies": {
+          "petPolicy": "ホテルの案内ではペットの同伴は不可。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/5347/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Pullman+Berlin+Schweizerhof&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "DE",
+    "city": "berlin",
+    "category": "boutique-hotels",
+    "name": "ibis Styles Hotel Berlin Mitte",
+    "slug": "ibis-styles-hotel-berlin-mitte",
+    "website": "https://all.accor.com/hotel/7091/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/7091/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/7091/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/7091/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/7091/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Brunnenstrasse 1-2, Berlin 10119, Germany",
+    "coordinates": [13.401002, 52.530071],
+    "stars": 3,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "parking",
+      "pet-friendly",
+      "accessibility",
+      "air-conditioning",
+      "breakfast",
+      "free-wi-fi"
+    ],
+    "unmappedAmenities": [],
+    "text": {
+      "en": {
+        "description": "On Brunnenstraße, this design-focused hotel offers breakfast between Berlin’s Mitte streets and Rosenthaler Platz.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Brunnenstrassedagi dizaynga e’tibor berilgan mehmonxona Berlinning Mitte tumani va Rozentaler-Plats yaqinida nonushta beradi.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "브루넨슈트라세의 디자인 호텔로, 베를린 미테 거리와 로젠탈러 플라츠가 가깝고 조식을 제공한다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Дизайн-отель на Брунненштрассе предлагает завтрак рядом с улицами района Митте и Розенталер-плац.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "ブルンネン通りにあるデザインホテル。朝食を提供し、ミッテ地区の通りやローゼンターラー広場が近い。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/7091/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=ibis+Styles+Hotel+Berlin+Mitte&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "DE",
+    "city": "munich",
+    "category": "luxury-hotels",
+    "name": "Sofitel Munich Bayerpost",
+    "slug": "sofitel-munich-bayerpost",
+    "website": "https://all.accor.com/hotel/5413/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/5413/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/5413/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/5413/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/5413/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Bayerstrasse 12, Munich 80335, Germany",
+    "coordinates": [11.55678, 48.139495],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "pet-friendly",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service",
+      "spa-wellness"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "The former Royal Bavarian Post Office beside Munich’s main station now houses a hotel with a spa.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Myunxen bosh vokzali yonidagi sobiq Bavariya qirollik pochtasi binosida hozir spali mehmonxona joylashgan.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "뮌헨 중앙역 옆 옛 바이에른 왕립 우체국 건물에 스파를 갖춘 호텔이 들어서 있다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "В бывшем здании Королевской баварской почты у центрального вокзала Мюнхена теперь находится отель со спа.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "ミュンヘン中央駅のそばにある旧バイエルン王立郵便局を活用した、スパ付きのホテル。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/5413/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Sofitel+Munich+Bayerpost&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "DE",
+    "city": "munich",
+    "category": "business-hotels",
+    "name": "Novotel Munich City",
+    "slug": "novotel-munich-city",
+    "website": "https://all.accor.com/hotel/3280/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/3280/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/3280/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/3280/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/3280/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Hochstrasse 11, Bayern, Munich 81669, Germany",
+    "coordinates": [11.58865, 48.129516],
+    "stars": 4,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "swimming-pool",
+      "parking",
+      "pet-friendly",
+      "restaurant",
+      "accessibility",
+      "fitness-center",
+      "air-conditioning",
+      "breakfast",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "This Hochstraße hotel combines meeting space with a pool across the Isar from Munich’s old town.",
+        "policies": {
+          "petPolicy": "Pets are accepted subject to the hotel’s terms. Confirm any restrictions or fees directly.",
+          "smokingPolicy": "The hotel lists the property as entirely smoke-free."
+        }
+      },
+      "uz": {
+        "description": "Hoxshtrassedagi mehmonxona Izar daryosining Myunxen eski shahri ro‘parasidagi sohilida joylashgan va majlis zallari hamda hovuzga ega.",
+        "policies": {
+          "petPolicy": "Uy hayvonlari mehmonxona qoidalariga muvofiq qabul qilinadi. Cheklovlar va to‘lovlarni mehmonxonadan aniqlashtiring.",
+          "smokingPolicy": "Mehmonxona hududida chekish to‘liq taqiqlangan."
+        }
+      },
+      "ko": {
+        "description": "호흐슈트라세에 자리한 이 호텔은 이자르강을 사이에 두고 뮌헨 구시가와 마주하며, 회의 시설과 수영장을 갖추고 있다.",
+        "policies": {
+          "petPolicy": "호텔 규정에 따라 반려동물을 동반할 수 있다. 제한 사항과 요금은 호텔에 직접 확인해야 한다.",
+          "smokingPolicy": "호텔 전 구역은 금연이다."
+        }
+      },
+      "ru": {
+        "description": "Отель на Хохштрассе расположен через Изар от старого Мюнхена. В нём есть залы для встреч и бассейн.",
+        "policies": {
+          "petPolicy": "Размещение с питомцами допускается по правилам отеля. Ограничения и доплаты уточняйте у отеля.",
+          "smokingPolicy": "На всей территории отеля действует запрет на курение."
+        }
+      },
+      "ja": {
+        "description": "イザール川を挟んでミュンヘン旧市街の対岸にあるホッホ通りのホテル。会議スペースとプールを備える。",
+        "policies": {
+          "petPolicy": "ホテルの規定に従いペットを同伴できる。条件や料金はホテルへ直接確認のこと。",
+          "smokingPolicy": "ホテルの敷地・館内は全面禁煙。"
+        }
+      }
+    },
+    "images": [],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/3280/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Novotel+Munich+City&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "No photograph cleared for BookNest use. Obtain permission or a suitable licensed file."
+    }
+  },
+  {
+    "country": "DE",
+    "city": "hamburg",
+    "category": "luxury-hotels",
+    "name": "Fairmont Hotel Vier Jahreszeiten",
+    "slug": "fairmont-hotel-vier-jahreszeiten",
+    "website": "https://all.accor.com/hotel/A595/index.en.shtml",
+    "sources": {
+      "property": "https://all.accor.com/hotel/A595/index.en.shtml",
+      "coordinates": "https://all.accor.com/hotel/A595/index.en.shtml#section-location",
+      "classification": "https://all.accor.com/hotel/A595/index.en.shtml",
+      "policies": "https://all.accor.com/hotel/A595/index.en.shtml#section-facilities"
+    },
+    "verifiedOn": "2027-01-01",
+    "address": "Neuer Jungfernstieg 9 14, Hamburg 20354, Germany",
+    "coordinates": [9.991689, 53.555603],
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "12:00",
+    "amenities": [
+      "parking",
+      "restaurant",
+      "fitness-center",
+      "air-conditioning",
+      "room-service"
+    ],
+    "unmappedAmenities": [
+      "Wi-Fi (free access unconfirmed)",
+      "Bar",
+      "Meeting rooms"
+    ],
+    "text": {
+      "en": {
+        "description": "Facing the Binnenalster, this historic Hamburg hotel makes waterfront walks and dinner easy to pair."
+      },
+      "uz": {
+        "description": "Binnenalster ko‘liga qaragan tarixiy Gamburg mehmonxonasida sohil sayrini kechki ovqat bilan birga rejalash qulay."
+      },
+      "ko": {
+        "description": "비넨알스터 호수를 마주한 함부르크의 유서 깊은 호텔로, 호숫가 산책과 저녁 식사를 한 일정으로 즐기기 좋다."
+      },
+      "ru": {
+        "description": "Из исторического отеля с видом на Бинненальстер удобно отправиться на прогулку вдоль воды, а затем вернуться на ужин."
+      },
+      "ja": {
+        "description": "ビンネンアルスター湖に面したハンブルクの歴史あるホテル。湖畔の散歩と夕食を組み合わせやすい。"
+      }
+    },
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Fairmont_Hotel_Vier_Jahreszeiten_in_Hamburg.jpg",
+        "alt": "The hotel frontage from the Binnenalster waterfront",
+        "sortOrder": 0,
+        "isCover": true,
+        "source": "https://commons.wikimedia.org/wiki/File:Fairmont_Hotel_Vier_Jahreszeiten_in_Hamburg.jpg",
+        "author": "Oxfordian Kissuth",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "attribution": "Fairmont Hotel Vier Jahreszeiten in Hamburg.jpg — Oxfordian Kissuth, CC BY-SA 3.0. Original file, unmodified.",
+        "verifiedOn": "2027-01-01",
+        "contentType": "image/jpeg",
+        "width": 2677,
+        "height": 2000
+      }
+    ],
+    "photos": {
+      "reviewed": [
+        "https://all.accor.com/hotel/A595/index.en.shtml",
+        "https://commons.wikimedia.org/w/index.php?search=Fairmont+Hotel+Vier+Jahreszeiten&title=Special%3AMediaSearch&type=image"
+      ],
+      "limitation": "The approved files document property views. Additional rights-cleared gallery coverage is needed."
+    }
+  }
+]
