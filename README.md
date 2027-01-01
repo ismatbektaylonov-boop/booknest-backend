@@ -337,7 +337,7 @@ Capacity is independent of the bed count. Each bed type appears at most once wit
 
 `roomBasePrice` is a positive safe integer in the minor units of `roomCurrency`. In GraphQL, `MinorUnitAmount` accepts numeric integers up to `9007199254740991`. The API returns the integer, the ISO 4217 currency, and its `roomCurrencyMinorUnits` exponent. For example, a value of `1500` means ¥1,500 in JPY, $15.00 in USD, or 1.500 KWD. A new room type defaults to the hotel's current country currency. Changing a stored currency requires an explicit replacement amount. Price sorting requires a currency filter. Currency precision follows the [SIX ISO 4217 register](https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html).
 
-Room types begin as `DRAFT`. Only an administrator can publish a draft or inactive type, deactivate an active type, archive it, or restore it to draft. Publication requires completed details, validated capacity and pricing, one HTTPS cover image, active referenced amenities, a public parent hotel, and at least one `ACTIVE` physical room. Public results hide room types when their hotel, country, city, or category is hidden, or when no active physical room remains. Public results also filter out inactive amenities.
+Room types begin as `DRAFT`. Only an administrator can publish a draft or inactive type, deactivate an active type, archive it, or restore it to draft. Publication requires completed details, validated capacity and pricing, one valid external HTTPS or local cover image, active referenced amenities, a public parent hotel, and at least one `ACTIVE` physical room of the same inventory mode. Public results hide room types when their hotel, country, city, or category is hidden, or when no matching active physical room remains. Public results also filter out inactive amenities.
 
 Physical rooms begin as `ACTIVE` and can move between `ACTIVE`, `MAINTENANCE`, and `OUT_OF_SERVICE`. Archiving is terminal, and archived records continue to reserve their room numbers. The private inventory summary is calculated from physical room records and includes the total plus a count for each status. Managers can edit room details, images, amenities, capacity, pricing, and physical rooms only for their assigned hotels. Room and room type writes verify ownership in the same MongoDB transaction as the inventory change. MongoDB Atlas or a local replica set is required for these writes.
 
@@ -397,7 +397,21 @@ query AssignedInventory($hotelId: ID!) {
 }
 ```
 
-Inventory counts describe operational stock. See [Search and availability](#search-and-availability) for date-based room eligibility and the room-night model used by future bookings.
+See [Search and availability](#search-and-availability) for date-based room eligibility and room-night occupancy.
+
+### Demo room catalog
+
+The researched catalog prepares draft room types, illustrative nightly prices in country currency, and three synthetic physical rooms per type. Seeded rooms begin `OUT_OF_SERVICE`. The GraphQL `isDemo` field on room types, managed physical rooms and room availability identifies demo inventory and prices. Search offers expose it through `roomType.isDemo`. Booking responses expose `isDemo: true` because all current BookNest reservations stay within the application and carry no payment or hotel fulfillment.
+
+Use `/uploads/rooms/{hotel-slug}/{room-type-slug}/{filename}` for authorized room photos. Keep reuse evidence and checksums with the manifest and include the files in the filesystem backup.
+
+```sh
+npm run seed:room-catalog -- --dry-run
+# Execute only after explicit Atlas approval of the current dry-run hash.
+npm run seed:room-catalog -- --apply --expect-plan <reviewed-hash>
+```
+
+The seed preserves existing room and inventory records and refuses conflicting identifiers. Index creation is separate from the data transaction. If an interruption leaves indexes in place, review the new dry-run hash before retrying. The report includes official sources, demo prices, synthetic identifiers, proposed Atlas changes and the publication blockers. [Room catalog and Atlas plan](docs/hotel-catalog/room-catalog.md)
 
 ## Catalog localization
 
