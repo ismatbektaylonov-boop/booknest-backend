@@ -287,18 +287,47 @@ The default mode is a dry run. It reports per-country counts, pending inserts, c
 
 All candidates start as drafts. An unverified classification is left blank on the draft, and publication still requires a valid star classification. Where photography is unavailable or uncleared, the draft keeps its gallery empty. BookNest does not claim a booking partnership with these properties.
 
-### Hotel photography updates
+### Local catalog media
 
-The [Phase 08.4.5-B.1 coverage and attribution report](docs/hotel-catalog/photography-phase-08.4.5-b.1.md) tracks the 50 properties, including sources, asset licenses, coverage, and hosting gaps. The catalog seed still uses its baseline photo manifest. New photos become eligible for migration once their approved first-party HTTPS delivery URLs are recorded in the new media manifest.
+The backend serves JPEG, PNG, WebP, and AVIF below `/uploads/<area>/<owner>/<filename>`. The public areas are `hotels`, `rooms`, `destinations`, and `categories`. Each path uses normalized names, and files are limited to 8 MiB. Reserve `members` for private files. It has no public route. Local publication checks verify the file belongs to the hotel or room type and can be read as the declared image format. Existing catalog HTTPS URLs continue to work.
+
+| Environment variable    | Purpose                                                                                                                                                                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `MEDIA_STORAGE_ROOT`    | Filesystem directory, resolved from the working directory when relative. Defaults to `./uploads`.                                                                                                                              |
+| `MEDIA_PUBLIC_BASE_URL` | The origin the browser can reach. Development defaults to `http://localhost:<PORT>`. Development HTTP origins are limited to `localhost`, `127.0.0.1`, and `[::1]`. Production requires an explicit HTTPS origin with no path. |
+
+MongoDB stores paths such as `/uploads/hotels/the-savoy-a-fairmont-hotel/cover-129726333-44cbc656fd62.webp`. GraphQL resolves those paths against the configured origin. Configure the production reverse proxy to terminate TLS on that origin and forward `/uploads/` to the backend. The route serves only the approved public directory layout. Directory listings, symlinks, and private member media are excluded.
+
+The [photo provenance manifest](src/scripts/hotel-catalog/photography.json) tracks the verified files, original source links, licenses, credits, byte lengths, and checksums. Unpack the verified archive into a local directory, then import it. The importer creates the directory structure as needed and checks each file. Repeating the import skips byte-identical files and stops on a path conflict.
 
 ```sh
+npm run media:import -- /path/to/unpacked-booknest-media
 npm run media:hotels -- --dry-run
-npm run media:hotels -- --dry-run --media-origin https://media.example.test
 ```
 
-The default command is read-only. It reports the matched drafts, media and publication blockers, pending updates, and a plan hash. Delivery checks compare the HTTP response, image signature, byte length, and SHA-256 against the approved manifest. Keep hosted objects immutable and preserve the supplied credits and license links.
+After explicit Atlas approval, run `npm run media:hotels -- --apply --expect-plan <reviewed-hash>`. The update checks the imported file bytes and exact draft state again before writing. The [Phase 08.4.5-B.2 plan](docs/hotel-catalog/local-media.md) lists the exact proposed paths, sort positions, and cover flags.
 
-After explicit Atlas approval of a reviewed plan, use the same approved media origin with `npm run media:hotels -- --apply --media-origin https://media.example.test --expect-plan <hash>`. Apply appends assets to their matching catalog drafts. It preserves existing galleries and administrator cover decisions, rejects stale snapshots, and keeps listing statuses and non-media content intact. Updates commit in a transaction. A successful rerun has no pending writes.
+#### Filesystem deployment and recovery
+
+The ignored `uploads/` files are **not restored by Git clone or build**. Set `MEDIA_STORAGE_ROOT` to a persistent mounted volume in production. For multiple backend instances, each instance must load the same files at the same relative paths, either from a shared volume or a consistent restored copy. The backend process requires read access, and writes should be limited to the operator performing a verified import. Treat the public directories as addressable by URL, including draft media.
+
+Back up the upload tree separately from MongoDB to a restricted local backup location. Quiesce imports during the backup. Include the private directory only in a backup approved to hold its contents.
+
+```sh
+umask 077
+tar -czf /path/to/private-backups/booknest-media.tar.gz -C /path/to/persistent/uploads \
+  hotels rooms destinations categories members
+shasum -a 256 /path/to/private-backups/booknest-media.tar.gz
+```
+
+Restore a trusted backup into an empty directory, verify its recorded checksum first, and inspect the restored image checksums before switching the configured root. Avoid overlaying a populated tree.
+
+```sh
+mkdir -p /path/to/new-empty-uploads
+tar -xzf /path/to/private-backups/booknest-media.tar.gz -C /path/to/new-empty-uploads
+```
+
+Set the restored root and restart the backend. Run the media dry run, GET several known image URLs, and verify that a request beneath `/uploads/members/` returns 404. The archive and production filesystem must remain separate from Git.
 
 ## Room types and physical inventory
 

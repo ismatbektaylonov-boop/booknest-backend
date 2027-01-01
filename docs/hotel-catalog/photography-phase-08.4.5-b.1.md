@@ -1,5 +1,7 @@
 # Hotel photography review and delivery readiness
 
+Phase 08.4.5-B.2 uses [local filesystem delivery](local-media.md). This report records the photography research and coverage before local installation.
+
 Reviewed 2027-01-01. This report covers the 50 seeded properties. The [baseline photo manifest](../../src/scripts/hotel-catalog/properties.json) retains its 20 originals and credits. The [new provenance manifest](../../src/scripts/hotel-catalog/photography.json) adds 15 independently verified files across eight properties. It records the catalog key and slug, original file and source URLs, photographer, license, attribution, dimensions, format, subject evidence, proposed role, date, and original SHA-256.
 
 The read-only Atlas preview matched all 50 BookNest records. All were DRAFT, with zero conflicts and zero planned writes. Seven passed the current backend publication checks. Three further hotels have newly verified cover candidates. The derivatives are still local, so these covers do not yet affect Atlas readiness.
