@@ -48,9 +48,12 @@ export const HotelSchema = new Schema(
       default: HotelStatus.DRAFT,
       required: true,
     },
+    hotelCatalogKey: { type: String, immutable: true },
     hotelStars: {
       type: Number,
-      required: true,
+      required(this: { hotelStatus?: HotelStatus }) {
+        return this.hotelStatus === HotelStatus.ACTIVE;
+      },
       min: 1,
       max: 5,
       validate: Number.isInteger,

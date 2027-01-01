@@ -139,6 +139,7 @@ export function localizedSearch(
   locale: Locale | undefined,
   canonical: readonly string[],
   documentPaths: readonly string[] = [''],
+  translatedFields: readonly TextField[] = ['name'],
 ) {
   if (!search) return {};
   const forms = [
@@ -147,9 +148,11 @@ export function localizedSearch(
   const escaped = forms.map((form) => literalSearch(form)!.source);
   const pattern = new RegExp(escaped.join('|'), 'i');
   const translatedPaths = locale
-    ? documentPaths.map((document) => {
+    ? documentPaths.flatMap((document) => {
         const prefix = document ? `${document}.` : '';
-        return `${prefix}translations.${locale}.name`;
+        return translatedFields.map(
+          (field) => `${prefix}translations.${locale}.${field}`,
+        );
       })
     : [];
   const paths = [...canonical, ...translatedPaths];

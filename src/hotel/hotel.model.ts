@@ -27,13 +27,12 @@ class HotelPolicies {
     string | null;
 }
 
-@ObjectType()
-export class Hotel extends CatalogRecord {
+@ObjectType({ isAbstract: true })
+abstract class HotelFields extends CatalogRecord {
   @Field() hotelName!: string;
   @Field() hotelSlug!: string;
   @Field(() => String, { nullable: true }) hotelDescription?: string | null;
   @Field(() => HotelStatus) hotelStatus!: HotelStatus;
-  @Field(() => Int) hotelStars!: number;
   @Field(() => ID) countryId!: string;
   @Field(() => ID) cityId!: string;
   @Field(() => ID) categoryId!: string;
@@ -54,7 +53,13 @@ export class Hotel extends CatalogRecord {
 }
 
 @ObjectType()
-export class ManagedHotel extends Hotel {
+export class Hotel extends HotelFields {
+  @Field(() => Int) hotelStars!: number;
+}
+
+@ObjectType()
+export class ManagedHotel extends HotelFields {
+  @Field(() => Int, { nullable: true }) hotelStars?: number | null;
   @Field(() => HotelTranslations, { nullable: true })
   translations?: HotelTranslations;
   @Field(() => ID, { nullable: true }) managerId?: string | null;

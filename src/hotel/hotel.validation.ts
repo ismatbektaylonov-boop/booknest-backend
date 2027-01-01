@@ -24,3 +24,43 @@ export function validGallery(
     new Set(images.map((image) => image.url)).size === images.length
   );
 }
+
+export function hotelPublicationIssues(hotel: {
+  hotelStars?: number | null;
+  hotelDescription?: string | null;
+  hotelAddress?: string | null;
+  hotelLocation?: unknown;
+  hotelCheckIn?: string | null;
+  hotelCheckOut?: string | null;
+  hotelImages: readonly { url: string; isCover: boolean }[];
+}): string[] {
+  const issues: string[] = [];
+  if (
+    hotel.hotelStars == null ||
+    !Number.isInteger(hotel.hotelStars) ||
+    hotel.hotelStars < 1 ||
+    hotel.hotelStars > 5
+  ) {
+    issues.push('Publication requires a star classification from 1 to 5');
+  }
+  if (
+    !hotel.hotelDescription ||
+    !hotel.hotelAddress ||
+    !hotel.hotelLocation ||
+    !hotel.hotelCheckIn ||
+    !hotel.hotelCheckOut
+  ) {
+    issues.push(
+      'Publication requires a description, address, location, and check-in and check-out times',
+    );
+  }
+  const cover = hotel.hotelImages.find((image) => image.isCover);
+  if (
+    !cover ||
+    !cover.url.startsWith('https://') ||
+    !validGallery(hotel.hotelImages)
+  ) {
+    issues.push('Publication requires one HTTPS cover image');
+  }
+  return issues;
+}

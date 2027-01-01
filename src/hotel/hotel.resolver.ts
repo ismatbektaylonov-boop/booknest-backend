@@ -89,8 +89,9 @@ export class HotelResolver {
   @Query(() => ManagedHotelPage)
   getAllHotelsByAdmin(
     @Args('input', { defaultValue: {} }) input: ManagedHotelListInput,
+    @CatalogLocale() locale: Locale,
   ) {
-    return this.hotels.adminList(input);
+    return this.hotels.adminList(input, locale);
   }
 
   @Roles(MemberRole.ADMIN)

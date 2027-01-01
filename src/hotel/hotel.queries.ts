@@ -1,3 +1,4 @@
+import { InternalServerErrorException } from '@nestjs/common';
 import type { Locale } from '../i18n/locale.js';
 import {
   HOTEL_POLICY_TEXT,
@@ -27,11 +28,13 @@ export function hotelFilters(
     ...(input.amenityIds?.length && {
       hotelAmenities: { $all: input.amenityIds.map(objectId) },
     }),
-    ...localizedSearch(input.search, locale, [
-      'hotelName',
-      'hotelSlug',
-      'hotelDescription',
-    ]),
+    ...localizedSearch(
+      input.search,
+      locale,
+      ['hotelName', 'hotelSlug', 'hotelDescription'],
+      [''],
+      ['name', 'description'],
+    ),
   };
 }
 
@@ -197,6 +200,11 @@ export function toHotel(record: HotelViewRecord) {
 }
 
 export function localizedHotel(record: HotelViewRecord, locale: Locale) {
+  const { hotelStars } = record;
+  if (hotelStars == null)
+    throw new InternalServerErrorException(
+      'Published hotel has no star classification',
+    );
   const hotel = localizedFields(toHotel(record), locale, {
     name: 'hotelName',
     description: 'hotelDescription',
@@ -209,6 +217,7 @@ export function localizedHotel(record: HotelViewRecord, locale: Locale) {
   }
   return {
     ...hotel,
+    hotelStars,
     hotelPolicies: Object.keys(policies).length
       ? policies
       : hotel.hotelPolicies,

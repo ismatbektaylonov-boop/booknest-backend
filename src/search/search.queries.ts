@@ -218,11 +218,18 @@ export function suggestionsPipeline(
       $match: {
         [`${kind}Status`]:
           kind === 'hotel' ? HotelStatus.ACTIVE : CatalogStatus.ACTIVE,
-        ...localizedSearch(search, locale, [
-          name,
-          slug,
-          ...(kind === 'country' ? ['countryCode'] : []),
-        ]),
+        ...localizedSearch(
+          search,
+          locale,
+          [
+            name,
+            slug,
+            ...(kind === 'country' ? ['countryCode'] : []),
+            ...(kind === 'hotel' ? ['hotelDescription'] : []),
+          ],
+          [''],
+          kind === 'hotel' ? ['name', 'description'] : ['name'],
+        ),
       },
     },
     ...(kind === 'hotel' ? publicDestinations(true) : []),

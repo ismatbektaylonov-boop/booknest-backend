@@ -52,7 +52,7 @@ import {
   type HotelViewRecord,
 } from './hotel.queries.js';
 import { HotelSchema, type HotelRecord } from './hotel.schema.js';
-import { validGallery } from './hotel.validation.js';
+import { hotelPublicationIssues, validGallery } from './hotel.validation.js';
 
 const managerFields = [
   'hotelDescription',
@@ -159,37 +159,10 @@ export class HotelService {
   }
 
   private assertPublishable(
-    hotel: Pick<
-      HotelRecord,
-      | 'hotelDescription'
-      | 'hotelAddress'
-      | 'hotelLocation'
-      | 'hotelImages'
-      | 'hotelCheckIn'
-      | 'hotelCheckOut'
-    >,
+    hotel: Parameters<typeof hotelPublicationIssues>[0],
   ) {
-    if (
-      !hotel.hotelDescription ||
-      !hotel.hotelAddress ||
-      !hotel.hotelLocation ||
-      !hotel.hotelCheckIn ||
-      !hotel.hotelCheckOut
-    ) {
-      throw new BadRequestException(
-        'Publication requires a description, address, location, and check-in and check-out times',
-      );
-    }
-    const cover = hotel.hotelImages.find((image) => image.isCover);
-    if (
-      !cover ||
-      !cover.url.startsWith('https://') ||
-      !validGallery(hotel.hotelImages)
-    ) {
-      throw new BadRequestException(
-        'Publication requires one HTTPS cover image',
-      );
-    }
+    const [issue] = hotelPublicationIssues(hotel);
+    if (issue) throw new BadRequestException(issue);
   }
 
   private validateImages(images?: UpdateMyHotelInput['hotelImages']) {
@@ -245,8 +218,12 @@ export class HotelService {
     );
   }
 
-  adminList(input: ManagedHotelListInput) {
-    return this.page(input, hotelFilters(input, input.status), false);
+  adminList(input: ManagedHotelListInput, locale?: Locale) {
+    return this.page(
+      input,
+      hotelFilters(input, input.status, input.featured, locale),
+      false,
+    );
   }
 
   managerList(owner: AuthenticatedSession, input: ManagedHotelListInput) {
