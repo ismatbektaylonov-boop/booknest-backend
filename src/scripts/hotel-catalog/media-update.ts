@@ -1,3 +1,5 @@
+import { parsePublicMediaPath } from '../../media/media-path.js';
+import type { LocalMediaStorage } from '../../media/local-media.storage.js';
 import { createHash } from 'node:crypto';
 import type { mongo } from 'mongoose';
 import { CatalogStatus } from '../../common/catalog/catalog.dto.js';
@@ -28,6 +30,7 @@ type Ref = { _id: HotelRecord['_id'] };
 type MediaOptions = {
   manifest?: unknown;
   origin?: string;
+  storage?: LocalMediaStorage;
   apply?: boolean;
   expectedPlan?: string;
   probe?: (asset: MediaDelivery) => Promise<boolean>;
@@ -104,6 +107,7 @@ export async function runHotelMediaUpdate(
     revision: number;
     before: HotelImage[];
     after: HotelImage[];
+    checksums: string[];
   }[] = [];
   const plans = [];
   for (const hotel of catalog) {
@@ -158,6 +162,19 @@ export async function runHotelMediaUpdate(
     const currentUrls = new Set(
       current.map(({ url }) => canonicalMediaUrl(url)),
     );
+    for (const image of current) {
+      if (!parsePublicMediaPath(image.url)) continue;
+      const recorded = candidates.find(
+        ({ delivery }) => delivery?.url === image.url,
+      )?.delivery;
+      const valid = recorded
+        ? await options.storage?.verify(image.url, recorded)
+        : await options.storage?.read(image.url);
+      if (!valid)
+        conflicts.push(
+          'Existing local media is missing, broken, or has a different checksum',
+        );
+    }
     const available = candidates.filter(
       (item) =>
         item.delivery &&
@@ -184,13 +201,19 @@ export async function runHotelMediaUpdate(
             conflicts.push('Image is already associated with another hotel');
             break;
           }
-          if (!origin || new URL(delivery.url).origin !== origin) {
+          const local = parsePublicMediaPath(delivery.url);
+          if (!local && (!origin || new URL(delivery.url).origin !== origin)) {
             conflicts.push('Delivery is outside the approved media origin');
             break;
           }
-          if (!(await probe(delivery))) {
+          const verified = local
+            ? await options.storage?.verify(delivery.url, delivery)
+            : await probe(delivery);
+          if (!verified) {
             conflicts.push(
-              'Delivery URL did not return the expected image format',
+              local
+                ? 'Local delivery file is missing, broken, or has a different checksum'
+                : 'Delivery URL did not return the expected image format',
             );
             break;
           }
@@ -261,6 +284,7 @@ export async function runHotelMediaUpdate(
         revision: row.revision,
         before: current,
         after: gallery,
+        checksums: available.map(({ delivery }) => delivery!.sha256),
       });
     }
     plans.push({
@@ -273,6 +297,7 @@ export async function runHotelMediaUpdate(
       newVerified: candidates.length,
       awaitingDelivery: candidates.filter(({ delivery }) => !delivery).length,
       imagesToAdd: gallery.length - current.length,
+      proposedImages: gallery.slice(current.length),
       verifiedCover,
       verifiedGalleryImages: galleryCount,
       backendReady: readiness.length === 0 && conflicts.length === 0,

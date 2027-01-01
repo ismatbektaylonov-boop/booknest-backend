@@ -1,3 +1,4 @@
+import { LocalMediaStorage } from '../media/local-media.storage.js';
 import { protectReservedInventory } from '../inventory/reservation-protection.js';
 import type { Locale } from '../i18n/locale.js';
 import {
@@ -79,7 +80,10 @@ const adminFields = [
 
 @Injectable()
 export class HotelService {
-  constructor(private readonly database: DatabaseService) {}
+  constructor(
+    private readonly database: DatabaseService,
+    private readonly media: LocalMediaStorage,
+  ) {}
 
   private model() {
     return this.database.getModel('Hotel', HotelSchema);
@@ -175,6 +179,8 @@ export class HotelService {
 
   async create(input: CreateHotelInput) {
     this.validateImages(input.hotelImages);
+    const hotelSlug = makeSlug(input.hotelName);
+    await this.media.requireLocalImages(input.hotelImages, 'hotels', hotelSlug);
     const ids = {
       countryId: objectId(input.countryId),
       cityId: objectId(input.cityId),
@@ -192,7 +198,7 @@ export class HotelService {
         translations: translationsForInsert(input.translations, HOTEL_TEXT),
         ...ids,
         hotelAmenities,
-        hotelSlug: makeSlug(input.hotelName),
+        hotelSlug,
       }),
       'Hotel slug already exists',
     );
@@ -407,6 +413,11 @@ export class HotelService {
       Object.assign(fields, destination);
     }
     if (active) this.assertPublishable({ ...current.hotel, ...fields });
+    await this.media.requireLocalImages(
+      input.hotelImages ?? (active ? current.hotel.hotelImages : undefined),
+      'hotels',
+      current.hotel.hotelSlug,
+    );
     return this.write(
       current,
       translationUpdate(
@@ -451,6 +462,11 @@ export class HotelService {
     let hotelTimezone: string | undefined;
     if (next === HotelStatus.ACTIVE) {
       this.assertPublishable(current.hotel);
+      await this.media.requireLocalImages(
+        current.hotel.hotelImages,
+        'hotels',
+        current.hotel.hotelSlug,
+      );
       [hotelTimezone] = await Promise.all([
         this.destination(current.hotel, true),
         this.verifyAmenities(current.hotel.hotelAmenities, true),

@@ -1,3 +1,4 @@
+import { isMediaReference } from '../media/media-path.js';
 import { validGallery } from '../hotel/hotel.validation.js';
 
 export const MAX_GUESTS = 20;
@@ -32,6 +33,8 @@ export function hasPublishableGallery(
 ) {
   return (
     validGallery(images) &&
-    images.some((image) => image.isCover && image.url.startsWith('https://'))
+    images.some(
+      (image) => image.isCover && isMediaReference(image.url, 'rooms'),
+    )
   );
 }

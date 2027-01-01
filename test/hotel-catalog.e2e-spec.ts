@@ -2,7 +2,11 @@ import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
 import { mongo } from 'mongoose';
-import { randomBytes } from 'node:crypto';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { LocalMediaStorage } from '../src/media/local-media.storage.js';
+import { createHash, randomBytes } from 'node:crypto';
 import request from 'supertest';
 import type { App } from 'supertest/types.js';
 import { DatabaseService } from '../src/database/database.service.js';
@@ -318,6 +322,121 @@ describe('verified hotel catalog against isolated MongoDB', () => {
     }
   }, 30_000);
 
+  it('previews and applies verified local paths without replacing existing HTTPS images', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'booknest-media-plan-'));
+    const storage = new LocalMediaStorage(root, 'http://localhost:7005');
+    const property = properties.find(
+      ({ slug }) => slug === 'the-savoy-a-fairmont-hotel',
+    )!;
+    const hotels = db.collection<HotelRecord>('hotels');
+    const before = await hotels.findOne({ hotelSlug: property.slug });
+    expect(before).toBeTruthy();
+    const file = Buffer.from(
+      'UklGRj4AAABXRUJQVlA4IDIAAADQAQCdASoDAAIAAUAmJaACdLoB+AADsAD+8JCj/4cp8OU+HKf8OU/9QZ8tD5aH63AAAA==',
+      'base64',
+    );
+    const path = '/uploads/hotels/' + property.slug + '/cover-fixture.webp';
+    const expected = {
+      bytes: file.length,
+      sha256: createHash('sha256').update(file).digest('hex'),
+      contentType: 'image/webp',
+    };
+    const options = {
+      storage,
+      manifest: [
+        {
+          hotelKey: property.slug,
+          hotelSlug: property.slug,
+          originalUrl: 'https://photos.example.test/local-fixture.webp',
+          originalSha256: '2'.repeat(64),
+          sourcePage: 'https://photos.example.test/source/local-fixture',
+          author: 'Fixture author',
+          license: 'CC0',
+          licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+          attribution: 'Fixture author, CC0',
+          subjectEvidence: 'Isolated fixture',
+          alt: 'Verified local cover fixture',
+          role: 'cover',
+          verifiedOn: '2027-01-02',
+          width: 3,
+          height: 2,
+          contentType: 'image/webp',
+          delivery: {
+            url: path,
+            width: 3,
+            height: 2,
+            bundleFile: property.slug + '/100.webp',
+            ...expected,
+          },
+        },
+      ],
+    };
+    try {
+      const missing = await runHotelMediaUpdate(db, options);
+      expect(missing).toMatchObject({ conflicts: 1, updated: 0 });
+      await storage.store(path, file, expected);
+      const dry = await runHotelMediaUpdate(db, options);
+      expect(dry).toMatchObject({
+        conflicts: 0,
+        pendingUpdates: 1,
+        updated: 0,
+      });
+      expect(
+        dry.plans.find(({ slug }) => slug === property.slug),
+      ).toMatchObject({
+        verifiedCover: true,
+        backendReady: true,
+        proposedImages: [{ url: path, isCover: true }],
+      });
+      expect(await hotels.findOne({ hotelSlug: property.slug })).toEqual(
+        before,
+      );
+      expect(
+        (
+          await runHotelMediaUpdate(db, {
+            ...options,
+            apply: true,
+            expectedPlan: dry.planHash,
+          })
+        ).updated,
+      ).toBe(1);
+      const result = await request(app!.getHttpServer())
+        .post('/graphql')
+        .set('Authorization', 'Bearer ' + token)
+        .send({
+          query:
+            'query($id:ID!) { getHotelByAdmin(id:$id) { hotelStatus hotelImages { url isCover } } }',
+          variables: { id: before!._id.toHexString() },
+        });
+      expect(result.body.errors).toBeUndefined();
+      expect(result.body.data.getHotelByAdmin).toMatchObject({
+        hotelStatus: 'DRAFT',
+        hotelImages: [
+          { url: before!.hotelImages[0].url, isCover: false },
+          { url: 'http://localhost:7005' + path, isCover: true },
+        ],
+      });
+      expect(
+        await runHotelMediaUpdate(db, {
+          ...options,
+          apply: true,
+          expectedPlan: dry.planHash,
+        }),
+      ).toMatchObject({ updated: 0, pendingUpdates: 0, conflicts: 0 });
+      await writeFile(
+        join(root, 'hotels', property.slug, 'cover-fixture.webp'),
+        file.subarray(0, -1),
+      );
+      expect(await runHotelMediaUpdate(db, options)).toMatchObject({
+        conflicts: 1,
+        updated: 0,
+      });
+    } finally {
+      if (before) await hotels.replaceOne({ _id: before._id }, before);
+      await rm(root, { recursive: true, force: true });
+    }
+  }, 30_000);
+
   it('validates image evidence and keeps unclassified and uncovered drafts out of publication', async () => {
     const tampered = structuredClone(properties);
     const licensed = tampered.find(({ images }) => images.length > 0)!;
@@ -337,7 +456,7 @@ describe('verified hotel catalog against isolated MongoDB', () => {
     ).rejects.toThrow(/star classification/);
     await expect(
       service.changeStatus(noCover._id.toHexString(), HotelStatus.ACTIVE),
-    ).rejects.toThrow(/HTTPS cover image/);
+    ).rejects.toThrow(/HTTPS or local cover image/);
     expect(
       await db
         .collection('hotels')

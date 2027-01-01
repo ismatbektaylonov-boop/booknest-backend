@@ -1,3 +1,4 @@
+import { isMediaReference } from '../media/media-path.js';
 import {
   HotelManagerTranslationsInput,
   HotelTranslationsInput,
@@ -70,7 +71,13 @@ export class HotelLocationInput {
 export class HotelImageInput {
   @Field()
   @MaxLength(2048)
-  @IsUrl({ protocols: ['https'], require_protocol: true, disallow_auth: true })
+  @ValidateBy({
+    name: 'catalogImageReference',
+    validator: {
+      validate: (value) => isMediaReference(value),
+      defaultMessage: () => 'Image needs an HTTPS URL or a local catalog path',
+    },
+  })
   url!: string;
 
   @Field()

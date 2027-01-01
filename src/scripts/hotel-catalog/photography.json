@@ -15,7 +15,16 @@
     "width": 3191,
     "height": 1642,
     "contentType": "image/jpeg",
-    "originalSha256": "d0bb97a92984a8c94b884ba16ce4d6784a1859c0b26124ca66a462c5be8ea6f9"
+    "originalSha256": "d0bb97a92984a8c94b884ba16ce4d6784a1859c0b26124ca66a462c5be8ea6f9",
+    "delivery": {
+      "sha256": "cd300161415e02b8c90cce1ca9dbb26b1e40bb3f2ada3b7f3da1e7e27d68569b",
+      "bytes": 468346,
+      "width": 1920,
+      "height": 988,
+      "contentType": "image/webp",
+      "url": "/uploads/hotels/fairmont-century-plaza-los-angeles-at-beverly-hills/cover-175645350-cd300161415e.webp",
+      "bundleFile": "fairmont-century-plaza-los-angeles-at-beverly-hills/175645350.webp"
+    }
   },
   {
     "hotelKey": "fairmont-hotel-vier-jahreszeiten",
@@ -33,7 +42,16 @@
     "width": 3383,
     "height": 3383,
     "contentType": "image/jpeg",
-    "originalSha256": "d5fe15f448f8020a662f2405cd2c180b18885f24b6a3cc79f8fcc45dc4c3b4d9"
+    "originalSha256": "d5fe15f448f8020a662f2405cd2c180b18885f24b6a3cc79f8fcc45dc4c3b4d9",
+    "delivery": {
+      "sha256": "bae1014288849e2a62572667937a4a5100de226e45ddb5feb0f5e117167e51d8",
+      "bytes": 502732,
+      "width": 1920,
+      "height": 1920,
+      "contentType": "image/webp",
+      "url": "/uploads/hotels/fairmont-hotel-vier-jahreszeiten/gallery-165767611-bae101428884.webp",
+      "bundleFile": "fairmont-hotel-vier-jahreszeiten/165767611.webp"
+    }
   },
   {
     "hotelKey": "fairmont-hotel-vier-jahreszeiten",
@@ -51,7 +69,16 @@
     "width": 3000,
     "height": 4000,
     "contentType": "image/jpeg",
-    "originalSha256": "8ca16816a781ac61e174f6ebf256b01be5aa96eb69522fd7902b856aaa8c0248"
+    "originalSha256": "8ca16816a781ac61e174f6ebf256b01be5aa96eb69522fd7902b856aaa8c0248",
+    "delivery": {
+      "sha256": "9a691ad692828306a0ab023ac0d8986663d45ae1c864f9d93f3f55b8d0c99058",
+      "bytes": 196012,
+      "width": 1440,
+      "height": 1920,
+      "contentType": "image/webp",
+      "url": "/uploads/hotels/fairmont-hotel-vier-jahreszeiten/gallery-138054118-9a691ad69282.webp",
+      "bundleFile": "fairmont-hotel-vier-jahreszeiten/138054118.webp"
+    }
   },
   {
     "hotelKey": "fairmont-hotel-vier-jahreszeiten",
@@ -69,7 +96,16 @@
     "width": 4000,
     "height": 3000,
     "contentType": "image/jpeg",
-    "originalSha256": "84f5d96f48078892bcd68c47c9ea1c0a0565ac7b5e59d7f8b521b438f9bc26cb"
+    "originalSha256": "84f5d96f48078892bcd68c47c9ea1c0a0565ac7b5e59d7f8b521b438f9bc26cb",
+    "delivery": {
+      "sha256": "6310df9c559039be1129764406bca544e6a23e818de0d6e8d74b58f6ee246e75",
+      "bytes": 354412,
+      "width": 1920,
+      "height": 1440,
+      "contentType": "image/webp",
+      "url": "/uploads/hotels/fairmont-hotel-vier-jahreszeiten/gallery-138054312-6310df9c5590.webp",
+      "bundleFile": "fairmont-hotel-vier-jahreszeiten/138054312.webp"
+    }
   },
   {
     "hotelKey": "fairmont-hotel-vier-jahreszeiten",
@@ -87,7 +123,16 @@
     "width": 5784,
     "height": 2447,
     "contentType": "image/jpeg",
-    "originalSha256": "f84e5583eac4ad9ec2eaaf28846f1e82e4b4938c6d7ed4004b5173e81fd26264"
+    "originalSha256": "f84e5583eac4ad9ec2eaaf28846f1e82e4b4938c6d7ed4004b5173e81fd26264",
+    "delivery": {
+      "sha256": "33288051038de5ef0890304b919e6fccf8f693ec5fdfa7591650c88cae0c3826",
+      "bytes": 344708,
+      "width": 1920,
+      "height": 812,
+      "contentType": "image/webp",
+      "url": "/uploads/hotels/fairmont-hotel-vier-jahreszeiten/gallery-199847876-33288051038d.webp",
+      "bundleFile": "fairmont-hotel-vier-jahreszeiten/199847876.webp"
+    }
   },
   {
     "hotelKey": "fairmont-hotel-vier-jahreszeiten",
@@ -105,7 +150,16 @@
     "width": 6000,
     "height": 4000,
     "contentType": "image/jpeg",
-    "originalSha256": "485ec17be51480109945f092e52d24863f9cd281be64c1eec8c8c61ec7186b56"
+    "originalSha256": "485ec17be51480109945f092e52d24863f9cd281be64c1eec8c8c61ec7186b56",
+    "delivery": {
+      "sha256": "e99cf57207517bc748e59b0d2136b7267c10dd293cde1596453215129c96dc02",
+      "bytes": 325666,
+      "width": 1920,
+      "height": 1280,
+      "contentType": "image/webp",
+      "url": "/uploads/hotels/fairmont-hotel-vier-jahreszeiten/gallery-27245608-e99cf5720751.webp",
+      "bundleFile": "fairmont-hotel-vier-jahreszeiten/27245608.webp"
+    }
   },
   {
     "hotelKey": "sofitel-london-st-james",
@@ -123,7 +177,16 @@
     "width": 5686,
     "height": 4264,
     "contentType": "image/jpeg",
-    "originalSha256": "3d9e7e5cdc5862f3c07c4f87c921d9d726c77271451202ee8f49e1e4bbae0014"
+    "originalSha256": "3d9e7e5cdc5862f3c07c4f87c921d9d726c77271451202ee8f49e1e4bbae0014",
+    "delivery": {
+      "sha256": "f8c95c93b6ca1b0d5dbdb219f645158c6f0f120b31c72f7dbd0510f274b977b6",
+      "bytes": 554406,
+      "width": 1920,
+      "height": 1440,
+      "contentType": "image/webp",
+      "url": "/uploads/hotels/sofitel-london-st-james/gallery-199281473-f8c95c93b6ca.webp",
+      "bundleFile": "sofitel-london-st-james/199281473.webp"
+    }
   },
   {
     "hotelKey": "sofitel-munich-bayerpost",
@@ -141,7 +204,16 @@
     "width": 5440,
     "height": 3095,
     "contentType": "image/jpeg",
-    "originalSha256": "33f5602ab47c015d9c94f2795b2c8f5d44fb8a4c182b61bdc310fbe99704046b"
+    "originalSha256": "33f5602ab47c015d9c94f2795b2c8f5d44fb8a4c182b61bdc310fbe99704046b",
+    "delivery": {
+      "sha256": "f01bff40db40bebe56de121d5edd90f699cf5051300ac0e777c40a40d7507a99",
+      "bytes": 395088,
+      "width": 1920,
+      "height": 1092,
+      "contentType": "image/webp",
+      "url": "/uploads/hotels/sofitel-munich-bayerpost/cover-60406147-f01bff40db40.webp",
+      "bundleFile": "sofitel-munich-bayerpost/60406147.webp"
+    }
   },
   {
     "hotelKey": "sofitel-munich-bayerpost",
@@ -159,7 +231,16 @@
     "width": 5152,
     "height": 7728,
     "contentType": "image/jpeg",
-    "originalSha256": "7cb6bba8f5127bd5dc458c1cd8d60758b0beb1955ab1e3c808d65005ae9365f8"
+    "originalSha256": "7cb6bba8f5127bd5dc458c1cd8d60758b0beb1955ab1e3c808d65005ae9365f8",
+    "delivery": {
+      "sha256": "052b558b962eb72318d1b4208f0d91c6c13145c338dafd0476919e958e14c27c",
+      "bytes": 380140,
+      "width": 1280,
+      "height": 1920,
+      "contentType": "image/webp",
+      "url": "/uploads/hotels/sofitel-munich-bayerpost/gallery-204216677-052b558b962e.webp",
+      "bundleFile": "sofitel-munich-bayerpost/204216677.webp"
+    }
   },
   {
     "hotelKey": "sofitel-new-york",
@@ -177,7 +258,16 @@
     "width": 3456,
     "height": 5184,
     "contentType": "image/jpeg",
-    "originalSha256": "50eecfd5316c38f43d49c0a4bf2fe358e86eac57af0efc7095b452188dbe4146"
+    "originalSha256": "50eecfd5316c38f43d49c0a4bf2fe358e86eac57af0efc7095b452188dbe4146",
+    "delivery": {
+      "sha256": "a70137c72adebe0331a29d1c3bccc8bd4c9f9a435584582fdc396634a5afb41c",
+      "bytes": 187722,
+      "width": 1280,
+      "height": 1920,
+      "contentType": "image/webp",
+      "url": "/uploads/hotels/sofitel-new-york/gallery-125102835-a70137c72ade.webp",
+      "bundleFile": "sofitel-new-york/125102835.webp"
+    }
   },
   {
     "hotelKey": "swissotel-nankai-osaka",
@@ -195,7 +285,16 @@
     "width": 1681,
     "height": 2528,
     "contentType": "image/jpeg",
-    "originalSha256": "3f3bced7365ab9ca995caf72fe0ee6f322b0cbf80e44fb648b5277086c90fbc7"
+    "originalSha256": "3f3bced7365ab9ca995caf72fe0ee6f322b0cbf80e44fb648b5277086c90fbc7",
+    "delivery": {
+      "sha256": "e6bad109a2ffdfd085ca4e4d68d3d360f9069947775bac091907b11945a640c4",
+      "bytes": 242846,
+      "width": 1277,
+      "height": 1920,
+      "contentType": "image/webp",
+      "url": "/uploads/hotels/swissotel-nankai-osaka/gallery-8682612-e6bad109a2ff.webp",
+      "bundleFile": "swissotel-nankai-osaka/8682612.webp"
+    }
   },
   {
     "hotelKey": "the-plaza-a-fairmont-hotel",
@@ -213,7 +312,16 @@
     "width": 3456,
     "height": 2304,
     "contentType": "image/jpeg",
-    "originalSha256": "44e1d9b98ca0751f428c85af7c8e1223e425f54dffa44377b1663cdc6eaa3bc9"
+    "originalSha256": "44e1d9b98ca0751f428c85af7c8e1223e425f54dffa44377b1663cdc6eaa3bc9",
+    "delivery": {
+      "sha256": "b50a01af4ced5ee35ea9c1ae5e8546557c63771ee5893e7d85903b1ebbed1f1e",
+      "bytes": 149192,
+      "width": 1920,
+      "height": 1280,
+      "contentType": "image/webp",
+      "url": "/uploads/hotels/the-plaza-a-fairmont-hotel/gallery-63069325-b50a01af4ced.webp",
+      "bundleFile": "the-plaza-a-fairmont-hotel/63069325.webp"
+    }
   },
   {
     "hotelKey": "the-plaza-a-fairmont-hotel",
@@ -231,7 +339,16 @@
     "width": 1723,
     "height": 1301,
     "contentType": "image/jpeg",
-    "originalSha256": "58b1a05d62f2d83814771463e7337d288b57d91490d908792d89a02960637e88"
+    "originalSha256": "58b1a05d62f2d83814771463e7337d288b57d91490d908792d89a02960637e88",
+    "delivery": {
+      "sha256": "d02d6ce8ffdf152051e8ec5d02ab4070564d9b1f74b411321f5fd4ec315db91d",
+      "bytes": 256342,
+      "width": 1723,
+      "height": 1301,
+      "contentType": "image/webp",
+      "url": "/uploads/hotels/the-plaza-a-fairmont-hotel/gallery-35598528-d02d6ce8ffdf.webp",
+      "bundleFile": "the-plaza-a-fairmont-hotel/35598528.webp"
+    }
   },
   {
     "hotelKey": "the-savoy-a-fairmont-hotel",
@@ -249,7 +366,16 @@
     "width": 6000,
     "height": 4000,
     "contentType": "image/jpeg",
-    "originalSha256": "63f676f36b05cd3c8d6a53923f1dff37f484f118962e75d2bfc8ee3ad4195a36"
+    "originalSha256": "63f676f36b05cd3c8d6a53923f1dff37f484f118962e75d2bfc8ee3ad4195a36",
+    "delivery": {
+      "sha256": "44cbc656fd6270114c317581d06530930ae22f831171c2c5828490f833d86b52",
+      "bytes": 265704,
+      "width": 1920,
+      "height": 1280,
+      "contentType": "image/webp",
+      "url": "/uploads/hotels/the-savoy-a-fairmont-hotel/cover-129726333-44cbc656fd62.webp",
+      "bundleFile": "the-savoy-a-fairmont-hotel/129726333.webp"
+    }
   },
   {
     "hotelKey": "the-savoy-a-fairmont-hotel",
@@ -267,6 +393,15 @@
     "width": 3729,
     "height": 2870,
     "contentType": "image/jpeg",
-    "originalSha256": "7dbc7c75060f886c838c1558a792ec29680c3bfb1fd16047270d849436e948ba"
+    "originalSha256": "7dbc7c75060f886c838c1558a792ec29680c3bfb1fd16047270d849436e948ba",
+    "delivery": {
+      "sha256": "35345c61e8ea6af08ae1607bf090381b75af49b8ceb78280877bfc17dae7a130",
+      "bytes": 297056,
+      "width": 1920,
+      "height": 1478,
+      "contentType": "image/webp",
+      "url": "/uploads/hotels/the-savoy-a-fairmont-hotel/gallery-107243693-35345c61e8ea.webp",
+      "bundleFile": "the-savoy-a-fairmont-hotel/107243693.webp"
+    }
   }
 ]

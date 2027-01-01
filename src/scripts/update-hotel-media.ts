@@ -1,3 +1,4 @@
+import { LocalMediaStorage } from '../media/local-media.storage.js';
 import { parseArgs } from 'node:util';
 import { withCatalogDatabase } from './catalog-script-database.js';
 import { runHotelMediaUpdate } from './hotel-catalog/media-update.js';
@@ -16,9 +17,13 @@ try {
     (!values.apply && values['expect-plan'])
   )
     throw new Error('Specify dry run or explicit apply');
-  const summary = await withCatalogDatabase((db) =>
+  const summary = await withCatalogDatabase((db, config) =>
     runHotelMediaUpdate(db, {
       origin: values['media-origin'],
+      storage: new LocalMediaStorage(
+        config.MEDIA_STORAGE_ROOT,
+        config.MEDIA_PUBLIC_BASE_URL,
+      ),
       apply: values.apply,
       expectedPlan: values['expect-plan'],
     }),

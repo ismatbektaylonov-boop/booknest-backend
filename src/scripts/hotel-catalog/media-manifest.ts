@@ -1,14 +1,15 @@
+import { parsePublicMediaPath } from '../../media/media-path.js';
 import { z } from 'zod';
 import type { VerifiedHotel } from './manifest.js';
 import verifiedPhotography from './photography.json' with { type: 'json' };
 
 export const secureMediaUrl = z.url({ protocol: /^https$/ }).refine((value) => {
-  const url = new URL(value);
-  return !url.username && !url.password && !url.port;
+  const url = URL.parse(value);
+  return !!url && !url.username && !url.password && !url.port;
 }, 'Expected an HTTPS URL without credentials or a custom port');
 const stableAssetUrl = secureMediaUrl.refine((value) => {
-  const url = new URL(value);
-  return !url.search && !url.hash;
+  const url = URL.parse(value);
+  return !!url && !url.search && !url.hash;
 }, 'Expected a permanent asset URL without a query or fragment');
 const contentType = z.enum([
   'image/jpeg',
@@ -41,7 +42,14 @@ const photoSchema = z
     ...dimensions,
     delivery: z
       .strictObject({
-        url: stableAssetUrl,
+        url: z.union([
+          stableAssetUrl,
+          z.string().refine((value) => !!parsePublicMediaPath(value)),
+        ]),
+        bundleFile: z
+          .string()
+          .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*\/[0-9]+\.webp$/)
+          .optional(),
         sha256: digest,
         bytes: z
           .int()
@@ -52,7 +60,8 @@ const photoSchema = z
       .optional(),
   })
   .superRefine((photo, ctx) => {
-    const license = new URL(photo.licenseUrl);
+    const license = URL.parse(photo.licenseUrl);
+    if (!license) return;
     const match = /^\/licenses\/(by|by-sa)\/(2\.0|2\.5|3\.0|4\.0)\/?$/.exec(
       license.pathname,
     );
@@ -88,7 +97,9 @@ export type VerifiedPhoto = z.infer<typeof photoSchema>;
 export type MediaDelivery = NonNullable<VerifiedPhoto['delivery']>;
 
 export function canonicalMediaUrl(value: string) {
-  const url = new URL(value);
+  if (parsePublicMediaPath(value)) return value;
+  const url = URL.parse(value);
+  if (!url) return value;
   url.hash = '';
   return url.href.replace(/%[a-f0-9]{2}/gi, (match) => {
     const char = String.fromCharCode(parseInt(match.slice(1), 16));
@@ -133,6 +144,18 @@ export function loadMediaManifest(
     originals.add(photo.originalSha256);
     sources.add(source);
     if (photo.delivery) {
+      const local = parsePublicMediaPath(photo.delivery.url);
+      if (
+        local &&
+        (local.area !== 'hotels' ||
+          local.owner !== photo.hotelSlug ||
+          local.contentType !== photo.delivery.contentType ||
+          !photo.delivery.bundleFile?.startsWith(photo.hotelSlug + '/'))
+      ) {
+        throw new Error(
+          'Local delivery does not match the hotel, file format, or bundle',
+        );
+      }
       const delivery = canonicalMediaUrl(photo.delivery.url);
       if (urls.has(delivery) || delivered.has(photo.delivery.sha256))
         throw new Error('Duplicate delivery URL or original hotlink');

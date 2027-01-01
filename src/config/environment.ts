@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { mediaBaseUrl } from '../media/media-path.js';
 
 const jwtSecret = z
   .string()
@@ -16,6 +17,13 @@ const environmentSchema = z
       .enum(['development', 'test', 'production'])
       .default('development'),
     PORT: z.coerce.number().int().min(1).max(65535).default(7005),
+    MEDIA_STORAGE_ROOT: z
+      .string()
+      .trim()
+      .min(1)
+      .refine((value) => !value.includes('\0'))
+      .default('./uploads'),
+    MEDIA_PUBLIC_BASE_URL: z.string().trim().optional(),
     CORS_ORIGIN: z.url().default('http://localhost:7006'),
     MAX_STAY_NIGHTS: z.coerce.number().int().min(1).max(365).default(30),
     BOOKING_HOLD_MINUTES: z.coerce.number().int().min(1).max(60).default(15),
@@ -31,6 +39,18 @@ const environmentSchema = z
     ADMIN_NICK: z.string().default(''),
   })
   .superRefine((env, context) => {
+    if (
+      (!env.MEDIA_PUBLIC_BASE_URL && env.NODE_ENV === 'production') ||
+      (env.MEDIA_PUBLIC_BASE_URL !== undefined &&
+        !mediaBaseUrl(env.MEDIA_PUBLIC_BASE_URL, env.NODE_ENV))
+    ) {
+      context.addIssue({
+        code: 'custom',
+        path: ['MEDIA_PUBLIC_BASE_URL'],
+        message:
+          'Expected an HTTPS origin or a trusted development loopback origin',
+      });
+    }
     const { JWT_ACCESS_SECRET: access, JWT_REFRESH_SECRET: refresh } = env;
     if (!(
       access ||
@@ -46,7 +66,13 @@ const environmentSchema = z
         message: 'Independent secrets are required',
       });
     }
-  });
+  })
+  .transform((env) => ({
+    ...env,
+    MEDIA_PUBLIC_BASE_URL: env.MEDIA_PUBLIC_BASE_URL
+      ? mediaBaseUrl(env.MEDIA_PUBLIC_BASE_URL, env.NODE_ENV)!
+      : `http://localhost:${env.PORT}`,
+  }));
 
 export type Environment = z.infer<typeof environmentSchema>;
 

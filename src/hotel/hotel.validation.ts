@@ -1,3 +1,5 @@
+import { isMediaReference } from '../media/media-path.js';
+
 export const MAX_HOTEL_IMAGES = 20;
 export const MAX_HOTEL_AMENITIES = 40;
 export const LOCAL_TIME = /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/;
@@ -57,10 +59,10 @@ export function hotelPublicationIssues(hotel: {
   const cover = hotel.hotelImages.find((image) => image.isCover);
   if (
     !cover ||
-    !cover.url.startsWith('https://') ||
+    !isMediaReference(cover.url, 'hotels') ||
     !validGallery(hotel.hotelImages)
   ) {
-    issues.push('Publication requires one HTTPS cover image');
+    issues.push('Publication requires one HTTPS or local cover image');
   }
   return issues;
 }

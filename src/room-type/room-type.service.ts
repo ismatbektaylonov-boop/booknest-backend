@@ -1,3 +1,4 @@
+import { LocalMediaStorage } from '../media/local-media.storage.js';
 import { protectReservedInventory } from '../inventory/reservation-protection.js';
 import type { Locale } from '../i18n/locale.js';
 import {
@@ -110,7 +111,7 @@ function assertPublishable(
 ) {
   if (!room.roomDescription || !hasPublishableGallery(room.roomImages)) {
     throw new BadRequestException(
-      'Publication requires a description and exactly one HTTPS cover image',
+      'Publication requires a description and exactly one HTTPS or local cover image',
     );
   }
 }
@@ -120,6 +121,7 @@ export class RoomTypeService {
   constructor(
     private readonly database: DatabaseService,
     private readonly access: InventoryAccessService,
+    private readonly media: LocalMediaStorage,
   ) {}
 
   private model() {
@@ -176,6 +178,11 @@ export class RoomTypeService {
       this.database.getModel('Country', CountrySchema),
     ]);
     return this.access.write(actor, hotelId, async (hotel, session) => {
+      await this.media.requireLocalImages(
+        input.roomImages,
+        'rooms',
+        hotel.hotelSlug + '-' + roomTypeSlug,
+      );
       const roomCurrency =
         input.roomCurrency ??
         (
@@ -225,7 +232,7 @@ export class RoomTypeService {
       this.hotelForRoomType(_id),
     ]);
     const requestedAmenities = input.roomAmenities?.map(objectId);
-    return this.access.write(actor, hotelId, async (_hotel, session) => {
+    return this.access.write(actor, hotelId, async (hotel, session) => {
       const scope = { _id, hotelId };
       const current = await model.findOne(scope).session(session).lean();
       if (!current) throw new NotFoundException('Room type not found');
@@ -258,6 +265,11 @@ export class RoomTypeService {
       validateDetails(next);
       const active = current.roomStatus === RoomTypeStatus.ACTIVE;
       if (active) assertPublishable(next);
+      await this.media.requireLocalImages(
+        input.roomImages ?? (active ? current.roomImages : undefined),
+        'rooms',
+        hotel.hotelSlug + '-' + current.roomTypeSlug,
+      );
       if (requestedAmenities)
         await this.validateAmenities(
           amenities,
@@ -291,7 +303,7 @@ export class RoomTypeService {
       this.hotels(),
       this.hotelForRoomType(_id),
     ]);
-    return this.access.write(actor, hotelId, async (_hotel, session) => {
+    return this.access.write(actor, hotelId, async (hotel, session) => {
       const scope = { _id, hotelId };
       const current = await model.findOne(scope).session(session).lean();
       if (!current) throw new NotFoundException('Room type not found');
@@ -320,6 +332,11 @@ export class RoomTypeService {
       if (next === RoomTypeStatus.ACTIVE) {
         validateDetails(current);
         assertPublishable(current);
+        await this.media.requireLocalImages(
+          current.roomImages,
+          'rooms',
+          hotel.hotelSlug + '-' + current.roomTypeSlug,
+        );
         const visible = await hotels
           .aggregate<{ _id: Types.ObjectId }>([
             { $match: { _id: hotelId, hotelStatus: HotelStatus.ACTIVE } },
