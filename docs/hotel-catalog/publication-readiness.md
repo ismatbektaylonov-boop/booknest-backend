@@ -1,5 +1,7 @@
 # Hotel publication readiness
 
+For the current Atlas draft state and additional licensed photography, see the [Phase 08.4.5-B.1 report](photography-phase-08.4.5-b.1.md). The figures below record the original baseline.
+
 The catalog seed creates every candidate as a draft. The current backend gate requires complete listing details, a star classification, one eligible HTTPS cover, active destination/category/amenity references, and an active manager if one is assigned. None of the seed drafts has an assigned manager.
 
 7 catalog candidates have verified covers. The table checks the manifest-side requirements. Live reference status and slug conflicts are checked in each dry run. For licensed photographs, the source and attribution in the [licensing report](photography.md) must accompany publication. No candidate has been published.

@@ -287,6 +287,19 @@ The default mode is a dry run. It reports per-country counts, pending inserts, c
 
 All candidates start as drafts. An unverified classification is left blank on the draft, and publication still requires a valid star classification. Where photography is unavailable or uncleared, the draft keeps its gallery empty. BookNest does not claim a booking partnership with these properties.
 
+### Hotel photography updates
+
+The [Phase 08.4.5-B.1 coverage and attribution report](docs/hotel-catalog/photography-phase-08.4.5-b.1.md) tracks the 50 properties, including sources, asset licenses, coverage, and hosting gaps. The catalog seed still uses its baseline photo manifest. New photos become eligible for migration once their approved first-party HTTPS delivery URLs are recorded in the new media manifest.
+
+```sh
+npm run media:hotels -- --dry-run
+npm run media:hotels -- --dry-run --media-origin https://media.example.test
+```
+
+The default command is read-only. It reports the matched drafts, media and publication blockers, pending updates, and a plan hash. Delivery checks compare the HTTP response, image signature, byte length, and SHA-256 against the approved manifest. Keep hosted objects immutable and preserve the supplied credits and license links.
+
+After explicit Atlas approval of a reviewed plan, use the same approved media origin with `npm run media:hotels -- --apply --media-origin https://media.example.test --expect-plan <hash>`. Apply appends assets to their matching catalog drafts. It preserves existing galleries and administrator cover decisions, rejects stale snapshots, and keeps listing statuses and non-media content intact. Updates commit in a transaction. A successful rerun has no pending writes.
+
 ## Room types and physical inventory
 
 A room type belongs to one hotel. Its generated slug is unique within that hotel and survives renaming. It stores capacity, beds, base pricing, images, and amenity references. A physical room belongs to a hotel and a room type at that same hotel. Physical room numbers are normalized for case, Unicode width, and whitespace before the per-hotel uniqueness check. The floor is optional text, such as `B1`. A physical room can move to another room type at the same hotel.

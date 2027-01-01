@@ -1,5 +1,7 @@
 # Hotel photography licensing and attribution
 
+For the current Atlas draft state and additional licensed photography, see the [Phase 08.4.5-B.1 report](photography-phase-08.4.5-b.1.md). The figures below record the original baseline.
+
 20 verified image files across 9 hotels. 7 hotels have a verified landscape cover. Every selected image has an HTTPS URL, a successful availability and media-type check, author, license, rights evidence, attribution text, dimensions, and a content description. Those fields are stored per image in the [Hotel metadata and source manifest](../../src/scripts/hotel-catalog/properties.json).
 
 The selected files come from Wikimedia Commons, with evidence for CC0, Creative Commons Attribution, or Creative Commons Attribution-ShareAlike terms recorded in the manifest. Linked property galleries were considered as evidence of subject matter, and the seed does not use their photos without a documented license. Display licensed files with the credit and license links in this report. Observe the applicable ShareAlike terms for adaptations. The building view reviews referenced [Japan Copyright Act Article 46](https://www.japaneselawtranslation.go.jp/ja/laws/download/1980/09/s45Aa000480206en2.0_h18A121.pdf#page=29), [UK Copyright, Designs and Patents Act section 62](https://www.legislation.gov.uk/ukpga/1988/48/section/62/england/2023-04-01?view=plain), [17 U.S.C. §120](https://www.law.cornell.edu/uscode/text/17/120), and [Germany UrhG §59](https://www.gesetze-im-internet.de/urhg/__59.html).
