@@ -1,0 +1,658 @@
+[
+  {
+    "hotel": "fairmont-tokyo",
+    "slug": "fairmont-king",
+    "name": "Fairmont King",
+    "size": 52,
+    "beds": [
+      {
+        "bedType": "KING",
+        "quantity": 1
+      }
+    ],
+    "occupancy": {
+      "total": 4,
+      "adults": 2,
+      "children": 2,
+      "note": "Demo uses one verified occupancy combination. The operator also lists three adults with one child, within its stated age policy."
+    },
+    "amenities": [],
+    "descriptions": {
+      "en": "One king bed. A window seat takes its cue from a Japanese engawa, and the bathroom is finished in marble.",
+      "uz": "Bitta king karavot. Deraza yonidagi o‘rindiq yaponcha engavadan ilhomlangan, hammom marmar bilan pardozlangan.",
+      "ko": "킹사이즈 침대 1개. 창가 좌석은 일본의 엔가와에서 영감을 받았으며 욕실은 대리석으로 마감했습니다.",
+      "ru": "Одна кровать king-size. Место у окна напоминает японскую энгаву, а ванная отделана мрамором.",
+      "ja": "キングベッド1台。 窓辺の腰掛けは日本の縁側をモチーフにしており、バスルームは大理石仕上げです。"
+    },
+    "sources": [
+      "https://www.fairmont.com/en/hotels/tokyo/fairmont-tokyo/rooms/kgd.room.html",
+      "https://www.fairmont.com/en/hotels/tokyo/fairmont-tokyo/rooms.html"
+    ],
+    "verifiedOn": "2026-12-29",
+    "currency": "JPY",
+    "demoPrice": 48000,
+    "photos": []
+  },
+  {
+    "hotel": "fairmont-tokyo",
+    "slug": "fairmont-twin",
+    "name": "Fairmont Twin",
+    "size": 52,
+    "beds": [
+      {
+        "bedType": "SINGLE",
+        "quantity": 2
+      }
+    ],
+    "occupancy": {
+      "total": 4,
+      "adults": 2,
+      "children": 2,
+      "note": "Official room list specifies up to two adults and two children aged 12 or under."
+    },
+    "amenities": [],
+    "descriptions": {
+      "en": "Two separate single beds. The room sits on the 36th floor and offers a partial view of Tokyo Tower.",
+      "uz": "Ikkita alohida bir kishilik karavot. Xona 36-qavatda joylashgan va Tokio minorasi qisman ko‘rinadi.",
+      "ko": "싱글 침대 2개. 36층 객실에서 도쿄 타워 일부를 볼 수 있습니다.",
+      "ru": "Две отдельные односпальные кровати. Номер находится на 36-м этаже, откуда частично видна Токийская башня.",
+      "ja": "シングルベッド2台。 36階にあり、東京タワーの一部を望めます。"
+    },
+    "sources": [
+      "https://www.fairmont.com/en/hotels/tokyo/fairmont-tokyo/rooms/twd.room.html",
+      "https://www.fairmont.com/en/hotels/tokyo/fairmont-tokyo/rooms.html"
+    ],
+    "verifiedOn": "2026-12-29",
+    "currency": "JPY",
+    "demoPrice": 48000,
+    "photos": []
+  },
+  {
+    "hotel": "pullman-tokyo-tamachi",
+    "slug": "superior-king",
+    "name": "Superior Room, King Bed",
+    "size": 29,
+    "beds": [
+      {
+        "bedType": "KING",
+        "quantity": 1
+      }
+    ],
+    "occupancy": {
+      "total": 3,
+      "adults": 2,
+      "children": 1,
+      "note": "The child shares existing bedding. The operator does not offer an extra bed in this category."
+    },
+    "amenities": [],
+    "descriptions": {
+      "en": "One king bed. A writing desk and a walk-in rain shower are provided.",
+      "uz": "Bitta king karavot. Xonada yozuv stoli va ochiq yomg‘ir dushi bor.",
+      "ko": "킹사이즈 침대 1개. 책상과 워크인 레인 샤워가 마련되어 있습니다.",
+      "ru": "Одна кровать king-size. В номере есть письменный стол и душевая с тропическим душем.",
+      "ja": "キングベッド1台。 ライティングデスクとウォークイン式レインシャワーを備えています。"
+    },
+    "sources": [
+      "https://pullman.accor.com/en/hotels/tokyo/B137/rooms.html",
+      "https://www.pullmantokyotamachi.com/hotel/faqs/"
+    ],
+    "verifiedOn": "2026-12-29",
+    "currency": "JPY",
+    "demoPrice": 25500,
+    "photos": []
+  },
+  {
+    "hotel": "pullman-tokyo-tamachi",
+    "slug": "superior-twin",
+    "name": "Superior Room, Two Single Beds",
+    "size": 29,
+    "beds": [
+      {
+        "bedType": "SINGLE",
+        "quantity": 2
+      }
+    ],
+    "occupancy": {
+      "total": 3,
+      "adults": 2,
+      "children": 1,
+      "note": "The child shares existing bedding. The operator does not offer an extra bed in this category."
+    },
+    "amenities": [],
+    "descriptions": {
+      "en": "Two separate single beds. A writing desk and a walk-in rain shower are provided.",
+      "uz": "Ikkita alohida bir kishilik karavot. Xonada yozuv stoli va ochiq yomg‘ir dushi bor.",
+      "ko": "싱글 침대 2개. 책상과 워크인 레인 샤워가 마련되어 있습니다.",
+      "ru": "Две отдельные односпальные кровати. В номере есть письменный стол и душевая с тропическим душем.",
+      "ja": "シングルベッド2台。 ライティングデスクとウォークイン式レインシャワーを備えています。"
+    },
+    "sources": [
+      "https://pullman.accor.com/en/hotels/tokyo/B137/rooms.html",
+      "https://www.pullmantokyotamachi.com/hotel/faqs/"
+    ],
+    "verifiedOn": "2026-12-29",
+    "currency": "JPY",
+    "demoPrice": 25500,
+    "photos": []
+  },
+  {
+    "hotel": "pullman-tokyo-tamachi",
+    "slug": "deluxe-king",
+    "name": "Deluxe Room, King Bed",
+    "size": 29,
+    "beds": [
+      {
+        "bedType": "KING",
+        "quantity": 1
+      }
+    ],
+    "occupancy": {
+      "total": 3,
+      "adults": 2,
+      "children": 1,
+      "note": "The child shares existing bedding. The operator does not offer an extra bed in this category."
+    },
+    "amenities": [],
+    "descriptions": {
+      "en": "One king bed. The city-facing room has a bathtub and a work area.",
+      "uz": "Bitta king karavot. Shaharga qaragan xonada vanna va ish joyi bor.",
+      "ko": "킹사이즈 침대 1개. 도시 전망 객실에 욕조와 업무 공간이 있습니다.",
+      "ru": "Одна кровать king-size. В номере с видом на город есть ванна и рабочая зона.",
+      "ja": "キングベッド1台。 街を望む客室にバスタブとワークスペースがあります。"
+    },
+    "sources": [
+      "https://pullman.accor.com/en/hotels/tokyo/B137/rooms.html",
+      "https://www.pullmantokyotamachi.com/hotel/faqs/"
+    ],
+    "verifiedOn": "2026-12-29",
+    "currency": "JPY",
+    "demoPrice": 28800,
+    "photos": []
+  },
+  {
+    "hotel": "swissotel-nankai-osaka",
+    "slug": "swiss-select-king",
+    "name": "Swiss Select King",
+    "size": 26,
+    "beds": [
+      {
+        "bedType": "KING",
+        "quantity": 1
+      }
+    ],
+    "occupancy": {
+      "total": 2,
+      "note": "Operator publishes a total only for this variant; an adult/child split is not confirmed."
+    },
+    "amenities": ["air-conditioning", "free-wi-fi"],
+    "descriptions": {
+      "en": "One king bed. A work area, complimentary Wi-Fi and a bathtub with a shower are included.",
+      "uz": "Bitta king karavot. Ish joyi, bepul Wi-Fi va dushli vanna mavjud.",
+      "ko": "킹사이즈 침대 1개. 업무 공간, 무료 Wi-Fi, 샤워가 있는 욕조가 마련되어 있습니다.",
+      "ru": "Одна кровать king-size. Есть рабочая зона, бесплатный Wi-Fi и ванна с душем.",
+      "ja": "キングベッド1台。 ワークスペース、無料Wi-Fi、シャワー付きバスタブを備えています。"
+    },
+    "sources": ["https://all.accor.com/hotel/A5C3/index.en.shtml"],
+    "verifiedOn": "2026-12-29",
+    "currency": "JPY",
+    "demoPrice": 27800,
+    "photos": [],
+    "sizeNote": "Official starting size."
+  },
+  {
+    "hotel": "swissotel-nankai-osaka",
+    "slug": "swiss-select-twin",
+    "name": "Swiss Select Twin",
+    "size": 32,
+    "beds": [
+      {
+        "bedType": "SINGLE",
+        "quantity": 2
+      }
+    ],
+    "occupancy": {
+      "total": 3,
+      "adults": 3,
+      "note": "The hotel FAQ says three adults in twin rooms requires an extra bed. The listed standard layout has two beds; a child split was not established."
+    },
+    "amenities": ["air-conditioning", "free-wi-fi"],
+    "descriptions": {
+      "en": "Two separate single beds. A work area, complimentary Wi-Fi and a bathtub with a shower are included.",
+      "uz": "Ikkita alohida bir kishilik karavot. Ish joyi, bepul Wi-Fi va dushli vanna mavjud.",
+      "ko": "싱글 침대 2개. 업무 공간, 무료 Wi-Fi, 샤워가 있는 욕조가 마련되어 있습니다.",
+      "ru": "Две отдельные односпальные кровати. Есть рабочая зона, бесплатный Wi-Fi и ванна с душем.",
+      "ja": "シングルベッド2台。 ワークスペース、無料Wi-Fi、シャワー付きバスタブを備えています。"
+    },
+    "sources": [
+      "https://all.accor.com/hotel/A5C3/index.en.shtml",
+      "https://swissotel.accor.com/en/hotels/osaka/A5C3/rooms/TWA.html",
+      "https://swissotelnankaiosaka.com/swissotel-nankai-osaka/faq/"
+    ],
+    "verifiedOn": "2026-12-29",
+    "currency": "JPY",
+    "demoPrice": 30200,
+    "photos": [],
+    "sizeNote": "Official starting size."
+  },
+  {
+    "hotel": "mercure-kyoto-station",
+    "slug": "superior-king",
+    "name": "Superior King",
+    "size": 23,
+    "beds": [
+      {
+        "bedType": "KING",
+        "quantity": 1
+      }
+    ],
+    "occupancy": {
+      "total": 2
+    },
+    "amenities": [],
+    "descriptions": {
+      "en": "One king bed. The room has Simmons bedding and furnishings inspired by traditional Kyoto design.",
+      "uz": "Bitta king karavot. Xonada Simmons yotoq jihozlari va Kiotoning an’anaviy uslubidan ilhomlangan mebel bor.",
+      "ko": "킹사이즈 침대 1개. 시몬스 침대와 교토 전통 디자인에서 영감을 받은 가구가 있습니다.",
+      "ru": "Одна кровать king-size. Номер оборудован кроватями Simmons и мебелью, вдохновлённой традиционным дизайном Киото.",
+      "ja": "キングベッド1台。 シモンズのベッドと、京都の伝統を取り入れた家具を備えています。"
+    },
+    "sources": [
+      "https://www.mercure-kyoto-station.com/guest-rooms/superior-king/"
+    ],
+    "verifiedOn": "2026-12-29",
+    "currency": "JPY",
+    "demoPrice": 17800,
+    "photos": []
+  },
+  {
+    "hotel": "mercure-kyoto-station",
+    "slug": "superior-twin",
+    "name": "Superior Twin",
+    "size": 23,
+    "beds": [
+      {
+        "bedType": "SINGLE",
+        "quantity": 2
+      }
+    ],
+    "occupancy": {
+      "total": 2
+    },
+    "amenities": [],
+    "descriptions": {
+      "en": "Two separate single beds. The room has Simmons bedding and furnishings inspired by traditional Kyoto design.",
+      "uz": "Ikkita alohida bir kishilik karavot. Xonada Simmons yotoq jihozlari va Kiotoning an’anaviy uslubidan ilhomlangan mebel bor.",
+      "ko": "싱글 침대 2개. 시몬스 침대와 교토 전통 디자인에서 영감을 받은 가구가 있습니다.",
+      "ru": "Две отдельные односпальные кровати. Номер оборудован кроватями Simmons и мебелью, вдохновлённой традиционным дизайном Киото.",
+      "ja": "シングルベッド2台。 シモンズのベッドと、京都の伝統を取り入れた家具を備えています。"
+    },
+    "sources": [
+      "https://www.mercure-kyoto-station.com/guest-rooms/superior-twin/"
+    ],
+    "verifiedOn": "2026-12-29",
+    "currency": "JPY",
+    "demoPrice": 17800,
+    "photos": []
+  },
+  {
+    "hotel": "the-savoy-a-fairmont-hotel",
+    "slug": "superior-queen",
+    "name": "Superior Queen Room",
+    "size": 27,
+    "beds": [
+      {
+        "bedType": "QUEEN",
+        "quantity": 1
+      }
+    ],
+    "occupancy": {
+      "note": "The operator source describes bedding and floor area without a verified adult and child split."
+    },
+    "amenities": [],
+    "descriptions": {
+      "en": "One queen bed. This room faces the courtyard and has either Edwardian or Art Deco interiors.",
+      "uz": "Bitta queen karavot. Xona hovliga qaragan, ichki bezagi eduardcha yoki art-deko uslubida.",
+      "ko": "퀸사이즈 침대 1개. 안뜰을 향한 객실로 에드워드 시대 양식 또는 아르데코 인테리어를 갖추고 있습니다.",
+      "ru": "Одна кровать queen-size. Номер выходит во внутренний двор и оформлен в эдвардианском стиле или ар-деко.",
+      "ja": "クイーンベッド1台。 中庭に面し、エドワード朝様式またはアールデコの内装です。"
+    },
+    "sources": [
+      "https://www.thesavoylondon.com/rooms-and-suites/superior-queen-room"
+    ],
+    "verifiedOn": "2026-12-29",
+    "currency": "GBP",
+    "demoPrice": 39000,
+    "photos": []
+  },
+  {
+    "hotel": "the-savoy-a-fairmont-hotel",
+    "slug": "deluxe-king",
+    "name": "Deluxe King Room",
+    "size": 31,
+    "beds": [
+      {
+        "bedType": "KING",
+        "quantity": 1
+      }
+    ],
+    "occupancy": {
+      "total": 2,
+      "note": "The room-specific Fairmont page lists two guests; the operator notes that a rollaway is possible in some rooms. The seed does not assume availability of a rollaway."
+    },
+    "amenities": [],
+    "descriptions": {
+      "en": "One king bed. Tall windows light the room, which has a marble bathroom with either a shower or a bathtub.",
+      "uz": "Bitta king karavot. Baland derazalar xonani yoritadi. Marmar hammomda dush yoki vanna bor.",
+      "ko": "킹사이즈 침대 1개. 높은 창으로 채광이 들어오며 대리석 욕실에는 샤워기 또는 욕조가 있습니다.",
+      "ru": "Одна кровать king-size. Высокие окна освещают номер, а в мраморной ванной есть душ или ванна.",
+      "ja": "キングベッド1台。 背の高い窓から光が入り、大理石のバスルームにはシャワーまたはバスタブがあります。"
+    },
+    "sources": [
+      "https://www.thesavoylondon.com/rooms-and-suites/deluxe-king-room",
+      "https://www.fairmont.com/en/hotels/london/the-savoy/rooms/kga.room.html"
+    ],
+    "verifiedOn": "2026-12-29",
+    "currency": "GBP",
+    "demoPrice": 45000,
+    "photos": []
+  },
+  {
+    "hotel": "sofitel-london-st-james",
+    "slug": "classic-queen",
+    "name": "Classic Room, Queen Bed",
+    "size": 23,
+    "beds": [
+      {
+        "bedType": "QUEEN",
+        "quantity": 1
+      }
+    ],
+    "occupancy": {
+      "total": 2
+    },
+    "amenities": [],
+    "descriptions": {
+      "en": "One queen bed. The bathroom has either a bathtub or a walk-in rain shower.",
+      "uz": "Bitta queen karavot. Hammomda vanna yoki ochiq yomg‘ir dushi bor.",
+      "ko": "퀸사이즈 침대 1개. 욕실에는 욕조 또는 워크인 레인 샤워가 있습니다.",
+      "ru": "Одна кровать queen-size. В ванной комнате предусмотрена ванна либо тропический душ без поддона.",
+      "ja": "クイーンベッド1台。 バスルームにはバスタブまたはウォークイン式レインシャワーがあります。"
+    },
+    "sources": ["https://all.accor.com/hotel/3144/index.en.shtml"],
+    "verifiedOn": "2026-12-29",
+    "currency": "GBP",
+    "demoPrice": 28500,
+    "photos": [],
+    "sizeNote": "Official starting size."
+  },
+  {
+    "hotel": "sofitel-london-st-james",
+    "slug": "superior-king",
+    "name": "Superior Room, King Bed",
+    "size": 26,
+    "beds": [
+      {
+        "bedType": "KING",
+        "quantity": 1
+      }
+    ],
+    "occupancy": {
+      "total": 2
+    },
+    "amenities": [],
+    "descriptions": {
+      "en": "One king bed. The room includes coffee and tea facilities and a work desk.",
+      "uz": "Bitta king karavot. Xonada qahva va choy tayyorlash jihozlari hamda ish stoli bor.",
+      "ko": "킹사이즈 침대 1개. 커피와 차를 준비할 수 있는 시설과 책상이 마련되어 있습니다.",
+      "ru": "Одна кровать king-size. Есть письменный стол и принадлежности для приготовления чая и кофе.",
+      "ja": "キングベッド1台。 コーヒー・紅茶の用意があり、デスクを備えています。"
+    },
+    "sources": ["https://all.accor.com/hotel/3144/index.en.shtml"],
+    "verifiedOn": "2026-12-29",
+    "currency": "GBP",
+    "demoPrice": 32000,
+    "photos": [],
+    "sizeNote": "Official starting size."
+  },
+  {
+    "hotel": "the-plaza-a-fairmont-hotel",
+    "slug": "plaza-king",
+    "name": "Plaza King",
+    "size": 44,
+    "beds": [
+      {
+        "bedType": "KING",
+        "quantity": 1
+      }
+    ],
+    "occupancy": {
+      "total": 2
+    },
+    "amenities": [],
+    "descriptions": {
+      "en": "One king bed. The sitting area is separate from the bathroom, which has a bathtub and a walk-in shower.",
+      "uz": "Bitta king karavot. O‘tirish joyidan alohida hammomda vanna va ochiq dush bor.",
+      "ko": "킹사이즈 침대 1개. 휴식 공간과 분리된 욕실에 욕조와 워크인 샤워가 있습니다.",
+      "ru": "Одна кровать king-size. Помимо зоны отдыха есть ванная комната с ванной и душевой кабиной.",
+      "ja": "キングベッド1台。 客室にくつろぎのスペースがあり、バスルームにはバスタブとウォークインシャワーがあります。"
+    },
+    "sources": [
+      "https://www.fairmont.com/en/hotels/new-york-city/the-plaza/rooms/kgc.room.html"
+    ],
+    "verifiedOn": "2026-12-29",
+    "currency": "USD",
+    "demoPrice": 54000,
+    "photos": []
+  },
+  {
+    "hotel": "the-plaza-a-fairmont-hotel",
+    "slug": "grand-luxe-king",
+    "name": "Grand Luxe King",
+    "size": 58,
+    "beds": [
+      {
+        "bedType": "KING",
+        "quantity": 1
+      }
+    ],
+    "occupancy": {
+      "total": 4
+    },
+    "amenities": [],
+    "descriptions": {
+      "en": "One king bed. The open-plan seating area adjoins a wet bar.",
+      "uz": "Bitta king karavot. Ochiq rejadagi dam olish joyi suvli bar yonida.",
+      "ko": "킹사이즈 침대 1개. 개방형 휴식 공간은 싱크대가 있는 바와 이어집니다.",
+      "ru": "Одна кровать king-size. Открытая зона отдыха примыкает к бару с раковиной.",
+      "ja": "キングベッド1台。 オープンプランのシーティングスペースに、流し台付きのバーがあります。"
+    },
+    "sources": [
+      "https://www.fairmont.com/en/hotels/new-york-city/the-plaza/rooms/sob.room.html"
+    ],
+    "verifiedOn": "2026-12-29",
+    "currency": "USD",
+    "demoPrice": 63000,
+    "photos": []
+  },
+  {
+    "hotel": "fairmont-century-plaza-los-angeles-at-beverly-hills",
+    "slug": "fairmont-guestroom",
+    "name": "Fairmont Guestroom",
+    "size": 29.73,
+    "beds": [
+      {
+        "bedType": "KING",
+        "quantity": 1
+      }
+    ],
+    "occupancy": {
+      "total": 2
+    },
+    "amenities": [],
+    "descriptions": {
+      "en": "One king bed. Floor-to-ceiling windows open the room toward a private balcony.",
+      "uz": "Bitta king karavot. Poldan shiftgacha cho‘zilgan derazalar yonida xususiy balkon bor.",
+      "ko": "킹사이즈 침대 1개. 바닥부터 천장까지 이어지는 창과 전용 발코니가 있습니다.",
+      "ru": "Одна кровать king-size. В номере панорамные окна и собственный балкон.",
+      "ja": "キングベッド1台。 床から天井までの窓と専用バルコニーがあります。"
+    },
+    "sources": [
+      "https://www.fairmontcenturyplaza.com/accommodations/fairmont-guestroom/"
+    ],
+    "verifiedOn": "2026-12-29",
+    "currency": "USD",
+    "demoPrice": 26000,
+    "photos": [],
+    "sizeNote": "Hotel publishes 320 square feet, converted to square metres and rounded."
+  },
+  {
+    "hotel": "fairmont-century-plaza-los-angeles-at-beverly-hills",
+    "slug": "deluxe-sunset-view-king",
+    "name": "Deluxe Sunset View Guestroom, King",
+    "size": 43.01,
+    "beds": [
+      {
+        "bedType": "KING",
+        "quantity": 1
+      }
+    ],
+    "occupancy": {
+      "note": "The hotel lists up to four guests for the category across king and two-double layouts. A king-specific guest limit was not verified."
+    },
+    "amenities": [],
+    "descriptions": {
+      "en": "One king bed. This guestroom has a private balcony and a west-facing view.",
+      "uz": "Bitta king karavot. Xonada xususiy balkon bor, manzara g‘arb tomonga qaragan.",
+      "ko": "킹사이즈 침대 1개. 전용 발코니가 있고 서쪽을 향한 전망을 제공합니다.",
+      "ru": "Одна кровать king-size. У номера есть собственный балкон, вид ориентирован на запад.",
+      "ja": "キングベッド1台。 専用バルコニーがあり、西向きの眺望を楽しめます。"
+    },
+    "sources": [
+      "https://www.fairmontcenturyplaza.com/accommodations/deluxe-sunset-view-guest-rooms/"
+    ],
+    "verifiedOn": "2026-12-29",
+    "currency": "USD",
+    "demoPrice": 31500,
+    "photos": [],
+    "sizeNote": "Hotel publishes 463 square feet, converted to square metres and rounded."
+  },
+  {
+    "hotel": "sofitel-munich-bayerpost",
+    "slug": "superior-king",
+    "name": "Superior Room, King configuration",
+    "size": 27,
+    "beds": [
+      {
+        "bedType": "KING",
+        "quantity": 1
+      }
+    ],
+    "occupancy": {
+      "note": "Hotel lists a king or twin configuration. Catalog entry is the king configuration; an adult/child limit was not verified."
+    },
+    "amenities": ["free-wi-fi"],
+    "descriptions": {
+      "en": "One king bed. The natural-stone bathroom is equipped with a rain shower.",
+      "uz": "Bitta king karavot. Tabiiy toshli hammomda yomg‘ir dushi bor.",
+      "ko": "킹사이즈 침대 1개. 천연석 욕실에 레인 샤워가 설치되어 있습니다.",
+      "ru": "Одна кровать king-size. Ванная из натурального камня оборудована тропическим душем.",
+      "ja": "キングベッド1台。 天然石のバスルームにレインシャワーを備えています。"
+    },
+    "sources": ["https://www.sofitel-munich.com/rooms-suites/superior-room/"],
+    "verifiedOn": "2026-12-29",
+    "currency": "EUR",
+    "demoPrice": 21000,
+    "photos": []
+  },
+  {
+    "hotel": "sofitel-munich-bayerpost",
+    "slug": "luxury-king",
+    "name": "Luxury Room, King configuration",
+    "size": 27,
+    "beds": [
+      {
+        "bedType": "KING",
+        "quantity": 1
+      }
+    ],
+    "occupancy": {
+      "note": "Hotel lists a king or twin configuration. Catalog entry is the king configuration; an adult/child limit was not verified."
+    },
+    "amenities": ["free-wi-fi"],
+    "descriptions": {
+      "en": "One king bed. An armchair and a rain shower in a natural-stone bathroom are provided.",
+      "uz": "Bitta king karavot. Xonada kreslo, tabiiy toshli hammomda yomg‘ir dushi bor.",
+      "ko": "킹사이즈 침대 1개. 안락의자가 있고 천연석 욕실에 레인 샤워가 설치되어 있습니다.",
+      "ru": "Одна кровать king-size. В номере есть кресло, а в ванной из натурального камня — тропический душ.",
+      "ja": "キングベッド1台。 客室にアームチェアがあり、天然石のバスルームにはレインシャワーを備えています。"
+    },
+    "sources": ["https://www.sofitel-munich.com/rooms-suites/luxury-room/"],
+    "verifiedOn": "2026-12-29",
+    "currency": "EUR",
+    "demoPrice": 24500,
+    "photos": []
+  },
+  {
+    "hotel": "fairmont-hotel-vier-jahreszeiten",
+    "slug": "fairmont-garden-view-queen",
+    "name": "Fairmont Garden View Queen",
+    "size": 25,
+    "beds": [
+      {
+        "bedType": "QUEEN",
+        "quantity": 1
+      }
+    ],
+    "occupancy": {
+      "total": 1,
+      "adults": 1,
+      "note": "The operator describes this category as a single room."
+    },
+    "amenities": [],
+    "descriptions": {
+      "en": "One queen bed. The room faces the hotel garden or courtyard.",
+      "uz": "Bitta queen karavot. Xona mehmonxona bog‘i yoki ichki hovlisiga qaragan.",
+      "ko": "퀸사이즈 침대 1개. 호텔 정원 또는 안뜰을 향한 객실입니다.",
+      "ru": "Одна кровать queen-size. Номер выходит на сад или во внутренний двор отеля.",
+      "ja": "クイーンベッド1台。 ホテルの庭園または中庭に面した客室です。"
+    },
+    "sources": [
+      "https://www.fairmont.com/en/hotels/hamburg/fairmont-hotel-vier-jahreszeiten/rooms/dbaci.room.html",
+      "https://www.fairmont.com/en/hotels/hamburg/fairmont-hotel-vier-jahreszeiten/rooms.html"
+    ],
+    "verifiedOn": "2026-12-29",
+    "currency": "EUR",
+    "demoPrice": 24000,
+    "photos": []
+  },
+  {
+    "hotel": "fairmont-hotel-vier-jahreszeiten",
+    "slug": "deluxe-garden-view-king",
+    "name": "Deluxe Garden View King",
+    "size": 32,
+    "beds": [
+      {
+        "bedType": "KING",
+        "quantity": 1
+      }
+    ],
+    "occupancy": {
+      "total": 2
+    },
+    "amenities": [],
+    "descriptions": {
+      "en": "One king bed. The room faces the hotel garden or courtyard.",
+      "uz": "Bitta king karavot. Xona mehmonxona bog‘i yoki ichki hovlisiga qaragan.",
+      "ko": "킹사이즈 침대 1개. 호텔 정원 또는 안뜰을 향한 객실입니다.",
+      "ru": "Одна кровать king-size. Номер выходит на сад или во внутренний двор отеля.",
+      "ja": "キングベッド1台。 ホテルの庭園または中庭に面した客室です。"
+    },
+    "sources": [
+      "https://www.fairmont.com/en/hotels/hamburg/fairmont-hotel-vier-jahreszeiten/rooms/kgaz.room.html"
+    ],
+    "verifiedOn": "2026-12-29",
+    "currency": "EUR",
+    "demoPrice": 30000,
+    "photos": []
+  }
+]

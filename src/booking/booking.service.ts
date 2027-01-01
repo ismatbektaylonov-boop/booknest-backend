@@ -1,3 +1,4 @@
+import { demoInventoryFilter } from '../room/demo-inventory.js';
 import {
   BadRequestException,
   Injectable,
@@ -213,7 +214,12 @@ export class BookingService {
           const selected = await rooms
             .aggregate<{ _id: Types.ObjectId }>([
               {
-                $match: { hotelId, roomTypeId, roomStatus: RoomStatus.ACTIVE },
+                $match: {
+                  hotelId,
+                  roomTypeId,
+                  roomStatus: RoomStatus.ACTIVE,
+                  ...demoInventoryFilter(type.isDemo),
+                },
               },
               ...excludeOccupiedRooms(stay, now),
               { $sort: { _id: 1 } },

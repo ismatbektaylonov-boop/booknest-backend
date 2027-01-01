@@ -23,7 +23,7 @@ const origin = 'http://localhost:7006';
 const compiled = process.env.BOOKNEST_COMPILED_SMOKE === '1';
 const endpoint = 'http://127.0.0.1:7005';
 const bookingFields =
-  '_id bookingReference bookingStatus paymentStatus hotelName roomTypeName holdExpiresAt confirmedAt cancelledAt completedAt priceSnapshot { currency currencyMinorUnits nightlyPrice totalPrice numberOfRooms numberOfNights }';
+  '_id bookingReference bookingStatus paymentStatus isDemo hotelName roomTypeName holdExpiresAt confirmedAt cancelledAt completedAt priceSnapshot { currency currencyMinorUnits nightlyPrice totalPrice numberOfRooms numberOfNights }';
 const dateAt = (offset: number) =>
   new Date(Date.now() + 86_400_000 * offset).toISOString().slice(0, 10);
 
@@ -109,7 +109,7 @@ describe('booking with an isolated replica set', () => {
   async function availability(checkIn = dateAt(5), checkOut = dateAt(8)) {
     return gql(
       `query($input:CheckRoomAvailabilityInput!){
-      checkRoomAvailability(input:$input){available}
+      checkRoomAvailability(input:$input){available isDemo}
     }`,
       {
         input: {
@@ -237,6 +237,7 @@ describe('booking with an isolated replica set', () => {
       hotelId,
       roomTypeName: 'Fixture Suite',
       roomTypeSlug: 'fixture-suite',
+      isDemo: true,
       roomStatus: 'ACTIVE',
       roomMaxAdults: 2,
       roomMaxChildren: 1,
@@ -250,13 +251,19 @@ describe('booking with an isolated replica set', () => {
     typeId = type._id.toHexString();
     const rooms = await database.getModel('Room', RoomSchema);
     roomId = (
-      await rooms.create({ hotelId, roomTypeId: typeId, roomNumber: '101' })
+      await rooms.create({
+        hotelId,
+        roomTypeId: typeId,
+        roomNumber: '101',
+        isDemo: true,
+      })
     )._id.toHexString();
     secondRoomId = (
       await rooms.create({
         hotelId,
         roomTypeId: typeId,
         roomNumber: '102',
+        isDemo: true,
         roomStatus: 'MAINTENANCE',
       })
     )._id.toHexString();
@@ -308,7 +315,9 @@ describe('booking with an isolated replica set', () => {
     const held = await hold();
     expect(held.errors).toBeUndefined();
     const booking = held.data.createBookingHold;
+    expect((await availability()).data.checkRoomAvailability.isDemo).toBe(true);
     expect(booking).toMatchObject({
+      isDemo: true,
       bookingStatus: 'HELD',
       paymentStatus: 'UNPAID',
       hotelName: '예약 호텔',
@@ -370,6 +379,26 @@ describe('booking with an isolated replica set', () => {
       true,
     );
     expect(await (await store.occupancy()).countDocuments()).toBe(0);
+  });
+
+  it('excludes legacy inventory from a demo room type in search and checkout', async () => {
+    const rooms = await database.getModel('Room', RoomSchema);
+    const legacy = await rooms.create({
+      hotelId,
+      roomTypeId: typeId,
+      roomNumber: 'LEGACY-FIXTURE',
+    });
+    try {
+      expect((await hold()).data.createBookingHold.isDemo).toBe(true);
+      expect((await search()).data.searchHotels.total).toBe(0);
+      expect((await availability()).data.checkRoomAvailability).toEqual({
+        available: false,
+        isDemo: true,
+      });
+      expect(code(await hold())).toBe('BOOKING_UNAVAILABLE');
+    } finally {
+      await rooms.deleteOne({ _id: legacy._id });
+    }
   });
 
   it('enforces role, ownership, validation, price agreement, and private field boundaries', async () => {
@@ -470,20 +499,24 @@ describe('booking with an isolated replica set', () => {
     expect(await occupancy.distinct('roomId')).toHaveLength(2);
   });
 
-  it('rolls back a booking insert when the occupancy write fails', async () => {
-    const occupancy = await store.occupancy();
-    const fail = vi
-      .spyOn(occupancy, 'insertMany')
-      .mockRejectedValueOnce(new Error('Synthetic insert failure'));
-    try {
-      expect(code(await hold())).toBe('INTERNAL_SERVER_ERROR');
-      expect(await (await store.bookings()).countDocuments()).toBe(0);
-      expect(await occupancy.countDocuments()).toBe(0);
-    } finally {
-      fail.mockRestore();
-    }
-    expect(code(await hold())).toBeUndefined();
-  });
+  // The injected failure uses the Nest app in this process.
+  it.skipIf(compiled)(
+    'rolls back a booking insert when the occupancy write fails',
+    async () => {
+      const occupancy = await store.occupancy();
+      const fail = vi
+        .spyOn(occupancy, 'insertMany')
+        .mockRejectedValueOnce(new Error('Synthetic insert failure'));
+      try {
+        expect(code(await hold())).toBe('INTERNAL_SERVER_ERROR');
+        expect(await (await store.bookings()).countDocuments()).toBe(0);
+        expect(await occupancy.countDocuments()).toBe(0);
+      } finally {
+        fail.mockRestore();
+      }
+      expect(code(await hold())).toBeUndefined();
+    },
+  );
 
   it('ignores expired holds, reclaims their nights and keeps lifecycle cleanup idempotent', async () => {
     const held = (await hold()).data.createBookingHold;

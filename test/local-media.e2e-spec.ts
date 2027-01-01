@@ -79,6 +79,35 @@ describe('public local media route', () => {
     ).toBe('https://images.example.test/original.jpg');
   });
 
+  it('serves room-specific assets from nested hotel and room-type directories', async () => {
+    const nested = '/uploads/rooms/sample/deluxe-twin/cover.webp';
+    expect(await storage.store(nested, image, integrity)).toBe('stored');
+    await expect(
+      storage.requireLocalImages(
+        [{ url: nested }],
+        'rooms',
+        'sample',
+        'deluxe-twin',
+      ),
+    ).resolves.toBeUndefined();
+    await expect(
+      storage.requireLocalImages(
+        [{ url: nested }],
+        'rooms',
+        'sample',
+        'another-room',
+      ),
+    ).rejects.toThrow();
+    expect((await request(app.getHttpServer()).get(nested)).status).toBe(200);
+    expect(
+      (
+        await request(app.getHttpServer()).get(
+          '/uploads/rooms/sample/deluxe-twin/%2e%2e%2fprivate.webp',
+        )
+      ).status,
+    ).toBe(404);
+  });
+
   it('rejects private files, encoded paths, symlinks, missing files, and damaged media', async () => {
     await storage.ensureDirectories();
     await mkdir(join(root, 'members', 'sample'));

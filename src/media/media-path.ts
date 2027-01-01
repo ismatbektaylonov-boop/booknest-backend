@@ -22,19 +22,28 @@ const publicPath = new RegExp(
   `^/uploads/(${PUBLIC_MEDIA_AREAS.join('|')})/(${slug})/(${slug}\\.(jpg|jpeg|png|webp|avif))$`,
 );
 
+const roomPath = new RegExp(
+  `^/uploads/(rooms)/(${slug})/(${slug})/(${slug}\\.(jpg|jpeg|png|webp|avif))$`,
+);
+
 export function parsePublicMediaPath(value: string) {
-  const parts = publicPath.exec(value);
+  const nested = roomPath.exec(value);
+  const parts = nested
+    ? [nested[0], nested[1], nested[2], nested[4], nested[5]]
+    : publicPath.exec(value);
   if (
     !parts ||
     parts[0] !== value ||
     parts[2].length > 180 ||
-    parts[3].length > 180
+    parts[3].length > 180 ||
+    (nested && nested[3].length > 180)
   )
     return;
   const [, area, owner, filename, ext] = parts;
   return {
     area: area as PublicMediaArea,
     owner,
+    roomType: nested?.[3],
     filename,
     contentType: IMAGE_TYPES[ext as keyof typeof IMAGE_TYPES],
   };

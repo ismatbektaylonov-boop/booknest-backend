@@ -70,8 +70,10 @@ export class LocalMediaStorage {
     const root = await realpath(this.root);
     const area = join(root, asset.area);
     await this.directory(area, false);
-    const directory = join(area, asset.owner);
-    await this.directory(directory, create);
+    const owner = join(area, asset.owner);
+    await this.directory(owner, create);
+    const directory = asset.roomType ? join(owner, asset.roomType) : owner;
+    if (asset.roomType) await this.directory(directory, create);
     if ((await realpath(directory)) !== directory)
       throw new Error('Invalid media directory');
     return {
@@ -132,12 +134,17 @@ export class LocalMediaStorage {
     images: readonly { url: string }[] | undefined,
     area: PublicMediaArea,
     owner: string,
+    roomType?: string,
   ) {
     for (const { url } of images ?? []) {
       const path = parsePublicMediaPath(url);
       if (
         path &&
-        (path.area !== area || path.owner !== owner || !(await this.read(url)))
+        (path.area !== area ||
+          (path.roomType
+            ? path.owner !== owner || path.roomType !== roomType
+            : path.owner !== (roomType ? owner + '-' + roomType : owner)) ||
+          !(await this.read(url)))
       ) {
         throw new BadRequestException(
           'Local image is missing, invalid, or belongs to a different catalog item',

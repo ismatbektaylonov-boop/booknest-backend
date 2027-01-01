@@ -28,9 +28,17 @@ import { normalizeRoomNumber } from './room-number.js';
 import { RoomSchema, type RoomRecord } from './room.schema.js';
 
 function toRoom(record: RoomRecord) {
-  const { _id, hotelId, roomTypeId, ...fields } = record;
+  const {
+    _id,
+    hotelId,
+    roomTypeId,
+    demoSeedKey: _demoSeedKey,
+    isDemo,
+    ...fields
+  } = record;
   return {
     ...fields,
+    isDemo: isDemo === true,
     _id: _id.toHexString(),
     hotelId: hotelId.toHexString(),
     roomTypeId: roomTypeId.toHexString(),
@@ -59,16 +67,19 @@ export class RoomService {
     session: ClientSession,
   ) {
     const valid = await types
-      .exists({
+      .findOne({
         _id: roomTypeId,
         hotelId,
         roomStatus: { $ne: RoomTypeStatus.ARCHIVED },
       })
-      .session(session);
+      .select('isDemo')
+      .session(session)
+      .lean();
     if (!valid)
       throw new BadRequestException(
         'Room type must exist and belong to the selected hotel',
       );
+    return valid.isDemo === true;
   }
 
   async create(actor: AuthenticatedSession, input: CreateRoomInput) {
@@ -76,13 +87,19 @@ export class RoomService {
     const roomTypeId = objectId(input.roomTypeId);
     const [model, types] = await Promise.all([this.model(), this.types()]);
     return this.access.write(actor, hotelId, async (_hotel, session) => {
-      await this.requireRoomType(types, hotelId, roomTypeId, session);
+      const isDemo = await this.requireRoomType(
+        types,
+        hotelId,
+        roomTypeId,
+        session,
+      );
       const [record] = await rejectDuplicate(
         model.create(
           [
             {
               hotelId,
               roomTypeId,
+              isDemo,
               roomNumber: normalizeRoomNumber(input.roomNumber),
               roomFloor: input.roomFloor,
             },
@@ -141,8 +158,19 @@ export class RoomService {
     const roomTypeId =
       input.roomTypeId === undefined ? undefined : objectId(input.roomTypeId);
     return this.change(actor, id, async (room, session) => {
-      if (roomTypeId)
-        await this.requireRoomType(types, room.hotelId, roomTypeId, session);
+      if (
+        roomTypeId &&
+        (await this.requireRoomType(
+          types,
+          room.hotelId,
+          roomTypeId,
+          session,
+        )) !==
+          (room.isDemo === true)
+      )
+        throw new BadRequestException(
+          'Demo and regular inventory cannot be mixed',
+        );
       return {
         ...allowedUpdate(input, ['roomNumber', 'roomFloor']),
         ...(roomTypeId &&

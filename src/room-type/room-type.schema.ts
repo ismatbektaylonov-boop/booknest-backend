@@ -38,6 +38,8 @@ export const RoomTypeSchema = new Schema(
       required: true,
       immutable: true,
     },
+    isDemo: { type: Boolean, immutable: true },
+    demoSeedKey: { type: String, immutable: true },
     roomTypeName: { type: String, trim: true, required: true, maxlength: 120 },
     roomTypeSlug: { type: String, required: true, immutable: true },
     roomDescription: { type: String, trim: true, maxlength: 4000 },

@@ -23,6 +23,7 @@ export class RoomType extends CatalogRecord {
   @Field(() => Int) roomMaxGuests!: number;
   @Field(() => [RoomBed]) roomBeds!: RoomBed[];
   @Field(() => MinorUnitAmount) roomBasePrice!: number;
+  @Field() isDemo!: boolean;
   @Field() roomCurrency!: string;
   @Field(() => Int) roomCurrencyMinorUnits!: number;
   @Field(() => [HotelImage]) roomImages!: HotelImage[];

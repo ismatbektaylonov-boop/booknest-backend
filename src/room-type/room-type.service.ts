@@ -1,3 +1,4 @@
+import { demoInventoryFilter } from '../room/demo-inventory.js';
 import { LocalMediaStorage } from '../media/local-media.storage.js';
 import { protectReservedInventory } from '../inventory/reservation-protection.js';
 import type { Locale } from '../i18n/locale.js';
@@ -181,7 +182,8 @@ export class RoomTypeService {
       await this.media.requireLocalImages(
         input.roomImages,
         'rooms',
-        hotel.hotelSlug + '-' + roomTypeSlug,
+        hotel.hotelSlug,
+        roomTypeSlug,
       );
       const roomCurrency =
         input.roomCurrency ??
@@ -268,7 +270,8 @@ export class RoomTypeService {
       await this.media.requireLocalImages(
         input.roomImages ?? (active ? current.roomImages : undefined),
         'rooms',
-        hotel.hotelSlug + '-' + current.roomTypeSlug,
+        hotel.hotelSlug,
+        current.roomTypeSlug,
       );
       if (requestedAmenities)
         await this.validateAmenities(
@@ -335,7 +338,8 @@ export class RoomTypeService {
         await this.media.requireLocalImages(
           current.roomImages,
           'rooms',
-          hotel.hotelSlug + '-' + current.roomTypeSlug,
+          hotel.hotelSlug,
+          current.roomTypeSlug,
         );
         const visible = await hotels
           .aggregate<{ _id: Types.ObjectId }>([
@@ -356,7 +360,12 @@ export class RoomTypeService {
         );
         if (
           !(await rooms
-            .exists({ hotelId, roomTypeId: _id, roomStatus: RoomStatus.ACTIVE })
+            .exists({
+              hotelId,
+              roomTypeId: _id,
+              roomStatus: RoomStatus.ACTIVE,
+              ...demoInventoryFilter(current.isDemo),
+            })
             .session(session))
         ) {
           throw new BadRequestException(

@@ -32,6 +32,7 @@ export class AvailableRoomTypePage extends CatalogPage {
 
 @ObjectType()
 export class RoomAvailability {
+  @Field() isDemo!: boolean;
   @Field() available!: boolean;
   @Field() checkIn!: string;
   @Field() checkOut!: string;

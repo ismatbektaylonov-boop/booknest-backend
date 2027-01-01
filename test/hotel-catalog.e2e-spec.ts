@@ -1,3 +1,4 @@
+import { runRoomCatalogSeed } from '../src/scripts/room-catalog/seed.js';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
@@ -436,6 +437,138 @@ describe('verified hotel catalog against isolated MongoDB', () => {
       await rm(root, { recursive: true, force: true });
     }
   }, 30_000);
+
+  it('applies the reviewed room plan to isolated drafts and preserves inventory and administrator changes on retry', async () => {
+    const media = app!.get(LocalMediaStorage);
+    const bookings = db.collection('bookings');
+    const occupancy = db.collection('roomnightoccupancies');
+    const held = { _id: new mongo.ObjectId(), bookingStatus: 'HELD' };
+    const occupied = {
+      _id: new mongo.ObjectId(),
+      stayDate: '2030-01-01',
+      bookingId: held._id,
+    };
+    await bookings.insertOne(held);
+    await occupancy.insertOne(occupied);
+    const types = db.collection('roomtypes');
+    const units = db.collection('rooms');
+    const hotels = db.collection('hotels');
+    const baseline = await hotels.findOne({ hotelSlug: 'fairmont-tokyo' });
+    try {
+      const preview = await runRoomCatalogSeed(db, { media });
+      expect(preview).toMatchObject({
+        pendingRoomTypes: 21,
+        pendingPhysicalRooms: 63,
+        insertedRoomTypes: 0,
+        insertedPhysicalRooms: 0,
+        conflicts: 0,
+        inventoryBefore: { bookings: 1, occupancy: 1 },
+      });
+      expect(await types.countDocuments()).toBe(0);
+      expect(await units.countDocuments()).toBe(0);
+      await expect(
+        runRoomCatalogSeed(db, {
+          media,
+          apply: true,
+          expectedPlan: '0'.repeat(64),
+        }),
+      ).rejects.toThrow(/plan changed/);
+      const applied = await runRoomCatalogSeed(db, {
+        media,
+        apply: true,
+        expectedPlan: preview.planHash,
+      });
+      expect(applied).toMatchObject({
+        insertedRoomTypes: 21,
+        insertedPhysicalRooms: 63,
+      });
+      expect(
+        await types.countDocuments({
+          isDemo: true,
+          roomStatus: 'DRAFT',
+          roomImages: { $size: 0 },
+        }),
+      ).toBe(21);
+      expect(
+        await units.countDocuments({
+          isDemo: true,
+          roomStatus: 'OUT_OF_SERVICE',
+          roomNumber: /^DEMO-/,
+        }),
+      ).toBe(63);
+      expect(
+        await hotels.findOne({ hotelSlug: 'fairmont-tokyo' }),
+      ).toMatchObject({
+        updatedAt: baseline!.updatedAt,
+        hotelStatus: 'DRAFT',
+        hotelImages: baseline!.hotelImages,
+      });
+      const record = await types.findOne({
+        demoSeedKey: 'fairmont-tokyo/fairmont-king',
+      });
+      expect(record).toMatchObject({
+        roomCurrency: 'JPY',
+        roomBasePrice: 48000,
+        roomMaxGuests: 4,
+      });
+      expect(record?.translations).toMatchObject({
+        ko: { description: expect.stringContaining('대리석') },
+        ja: { description: expect.any(String) },
+        uz: { description: expect.any(String) },
+        ru: { description: expect.any(String) },
+      });
+      const unit = await units.findOne({ roomTypeId: record?._id });
+      const timestamp = new Date('2026-01-01T00:00:00Z');
+      await types.updateOne(
+        { _id: record?._id },
+        {
+          $set: { roomDescription: 'Editor description', updatedAt: timestamp },
+        },
+      );
+      await units.updateOne(
+        { _id: unit?._id },
+        { $set: { roomNumber: 'DEMO EDITED', updatedAt: timestamp } },
+      );
+      expect(
+        await runRoomCatalogSeed(db, {
+          media,
+          apply: true,
+          expectedPlan: preview.planHash,
+        }),
+      ).toMatchObject({
+        pendingRoomTypes: 0,
+        pendingPhysicalRooms: 0,
+        insertedRoomTypes: 0,
+        insertedPhysicalRooms: 0,
+        conflicts: 0,
+      });
+      expect(await types.findOne({ _id: record?._id })).toMatchObject({
+        roomDescription: 'Editor description',
+        updatedAt: timestamp,
+      });
+      expect(await units.findOne({ _id: unit?._id })).toMatchObject({
+        roomNumber: 'DEMO EDITED',
+        updatedAt: timestamp,
+      });
+      expect(await bookings.findOne({ _id: held._id })).toEqual(held);
+      expect(await occupancy.findOne({ _id: occupied._id })).toEqual(occupied);
+      const hotelSearch = await request(app!.getHttpServer())
+        .post('/graphql')
+        .send({
+          query:
+            'query { searchHotels(input:{adults:1,hotelName:"Fairmont Tokyo"}) { total } }',
+        });
+      expect(hotelSearch.body.data.searchHotels.total).toBe(0);
+      await units.updateOne(
+        { _id: unit?._id },
+        { $set: { roomTypeId: new mongo.ObjectId() } },
+      );
+      expect((await runRoomCatalogSeed(db, { media })).conflicts).toBe(1);
+    } finally {
+      await bookings.deleteOne({ _id: held._id });
+      await occupancy.deleteOne({ _id: occupied._id });
+    }
+  }, 45_000);
 
   it('validates image evidence and keeps unclassified and uncovered drafts out of publication', async () => {
     const tampered = structuredClone(properties);

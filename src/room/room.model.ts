@@ -6,6 +6,7 @@ import { RoomStatus } from './room.enums.js';
 export class Room extends CatalogRecord {
   @Field(() => ID) hotelId!: string;
   @Field(() => ID) roomTypeId!: string;
+  @Field() isDemo!: boolean;
   @Field() roomNumber!: string;
   @Field(() => String, { nullable: true }) roomFloor?: string | null;
   @Field(() => RoomStatus) roomStatus!: RoomStatus;

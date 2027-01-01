@@ -15,6 +15,8 @@ export const RoomSchema = new Schema(
       ref: 'RoomType',
       required: true,
     },
+    isDemo: { type: Boolean, immutable: true },
+    demoSeedKey: { type: String, immutable: true },
     roomNumber: {
       type: String,
       required: true,
@@ -33,6 +35,13 @@ export const RoomSchema = new Schema(
 );
 
 RoomSchema.index({ hotelId: 1, roomNumber: 1 }, { unique: true });
+RoomSchema.index(
+  { hotelId: 1, demoSeedKey: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { demoSeedKey: { $type: 'string' } },
+  },
+);
 RoomSchema.index({ hotelId: 1, roomStatus: 1, roomNumber: 1, _id: 1 });
 RoomSchema.index({ roomTypeId: 1, roomStatus: 1 });
 

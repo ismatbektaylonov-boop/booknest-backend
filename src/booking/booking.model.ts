@@ -32,6 +32,7 @@ class BookingPrice {
 @ObjectType()
 export class Booking {
   @Field(() => ID) _id!: string;
+  @Field() isDemo!: boolean;
   @Field() bookingReference!: string;
   @Field(() => ID) memberId!: string;
   @Field(() => ID) hotelId!: string;

@@ -13,7 +13,7 @@ import { LocalMediaStorage } from './local-media.storage.js';
 export class MediaController {
   constructor(private readonly storage: LocalMediaStorage) {}
 
-  @Get(':area/:owner/:filename')
+  @Get([':area/:owner/:filename', 'rooms/:hotel/:roomType/:filename'])
   async image(
     @Req() request: Request,
     @Res({ passthrough: true }) response: Response,

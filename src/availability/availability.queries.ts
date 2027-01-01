@@ -1,3 +1,4 @@
+import { matchingDemoInventory } from '../room/demo-inventory.js';
 import { InternalServerErrorException } from '@nestjs/common';
 import type { InferSchemaType, PipelineStage, Types } from 'mongoose';
 import type { AmenitySchema } from '../amenity/amenity.schema.js';
@@ -106,13 +107,21 @@ export function qualifyRoomTypes(
         from: 'rooms',
         localField: '_id',
         foreignField: 'roomTypeId',
-        let: { offerHotelId: '$hotelId' },
+        let: {
+          offerHotelId: '$hotelId',
+          demoInventory: { $ifNull: ['$isDemo', false] },
+        },
         as: 'eligibleRooms',
         pipeline: [
           {
             $match: {
               roomStatus: RoomStatus.ACTIVE,
-              $expr: { $eq: ['$hotelId', '$$offerHotelId'] },
+              $expr: {
+                $and: [
+                  { $eq: ['$hotelId', '$$offerHotelId'] },
+                  matchingDemoInventory,
+                ],
+              },
             },
           },
           ...(stay ? excludeOccupiedRooms(stay, now) : []),

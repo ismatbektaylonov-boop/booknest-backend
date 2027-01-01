@@ -102,6 +102,7 @@ export function bookingView(
       name: 'name',
     }).name,
     bookingReference: record.bookingReference,
+    isDemo: true,
     hotelTimezone: record.hotelTimezone,
     checkIn: record.checkIn,
     checkOut: record.checkOut,

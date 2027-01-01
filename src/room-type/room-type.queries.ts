@@ -1,3 +1,4 @@
+import { matchingDemoInventory } from '../room/demo-inventory.js';
 import type { Locale } from '../i18n/locale.js';
 import { localizedFields, localizedSearch } from '../i18n/translated-text.js';
 import { BadRequestException } from '@nestjs/common';
@@ -76,8 +77,14 @@ export function publicRoomTypeRelations(): PipelineStage[] {
         localField: '_id',
         foreignField: 'roomTypeId',
         as: 'operationalRoom',
+        let: { demoInventory: { $ifNull: ['$isDemo', false] } },
         pipeline: [
-          { $match: { roomStatus: RoomStatus.ACTIVE } },
+          {
+            $match: {
+              roomStatus: RoomStatus.ACTIVE,
+              $expr: matchingDemoInventory,
+            },
+          },
           { $limit: 1 },
           { $project: { _id: 1 } },
         ],
@@ -173,12 +180,21 @@ export type RoomTypeView = RoomTypeRecord & {
 };
 
 export function toRoomType(record: RoomTypeView) {
-  const { _id, hotelId, roomImages, roomAmenities, inventoryRows, ...fields } =
-    record;
+  const {
+    _id,
+    hotelId,
+    roomImages,
+    roomAmenities,
+    inventoryRows,
+    demoSeedKey: _demoSeedKey,
+    isDemo,
+    ...fields
+  } = record;
   return {
     ...fields,
     _id: _id.toHexString(),
     hotelId: hotelId.toHexString(),
+    isDemo: isDemo === true,
     roomCurrencyMinorUnits: currencyMinorUnits(record.roomCurrency),
     roomAmenities: roomAmenities.map((id) => id.toHexString()),
     roomImages: [...roomImages].sort((a, b) => a.sortOrder - b.sortOrder),

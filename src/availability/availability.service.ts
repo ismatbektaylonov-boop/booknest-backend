@@ -126,13 +126,13 @@ export class AvailabilityService {
     const model = await this.database.getModel('RoomType', RoomTypeSchema);
     const [result] = await model
       .aggregate<{
-        roomType: { roomCurrency: string }[];
+        roomType: { roomCurrency: string; isDemo?: boolean }[];
         offer: { roomBasePrice: number }[];
       }>([
         { $match: eligibleType },
         {
           $facet: {
-            roomType: [{ $project: { roomCurrency: 1 } }],
+            roomType: [{ $project: { roomCurrency: 1, isDemo: 1 } }],
             offer: [
               ...qualifyRoomTypes(criteria, false),
               { $project: { roomBasePrice: 1 } },
@@ -148,6 +148,7 @@ export class AvailabilityService {
     const { rooms } = criteria;
     return {
       available: nightlyPrice !== null,
+      isDemo: roomType.isDemo === true,
       checkIn,
       checkOut,
       nights,
