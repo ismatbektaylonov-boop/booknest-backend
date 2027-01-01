@@ -25,7 +25,8 @@
     "seed:amenities": "npm run build && node dist/scripts/seed-amenities.js",
     "bookings:expire": "node dist/scripts/expire-booking-holds.js",
     "migrate:localization": "npm run build && node dist/scripts/migrate-localization.js",
-    "seed:hotels": "npm run build && node dist/scripts/seed-hotels.js"
+    "seed:hotels": "npm run build && node dist/scripts/seed-hotels.js",
+    "media:hotels": "npm run build && node dist/scripts/update-hotel-media.js"
   },
   "dependencies": {
     "@apollo/server": "^5.5.5",

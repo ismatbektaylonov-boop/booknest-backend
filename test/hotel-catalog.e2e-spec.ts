@@ -1,6 +1,6 @@
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { MongoMemoryReplSet } from 'mongodb-memory-server';
 import { mongo } from 'mongoose';
 import { randomBytes } from 'node:crypto';
 import request from 'supertest';
@@ -15,10 +15,11 @@ import { PasswordService } from '../src/auth/password.service.js';
 import { seedAmenities } from '../src/scripts/amenity-seed.js';
 import { seedDestinations } from '../src/scripts/destination-seed.js';
 import { loadHotelManifest } from '../src/scripts/hotel-catalog/manifest.js';
+import { runHotelMediaUpdate } from '../src/scripts/hotel-catalog/media-update.js';
 import { runHotelCatalogSeed } from '../src/scripts/hotel-catalog/seed.js';
 
 describe('verified hotel catalog against isolated MongoDB', () => {
-  let server: MongoMemoryServer | undefined;
+  let server: MongoMemoryReplSet | undefined;
   let client: mongo.MongoClient | undefined;
   let app: INestApplication<App> | undefined;
   let db: mongo.Db;
@@ -26,7 +27,10 @@ describe('verified hotel catalog against isolated MongoDB', () => {
   const properties = loadHotelManifest();
 
   beforeAll(async () => {
-    server = await MongoMemoryServer.create({ binary: { version: '8.0.18' } });
+    server = await MongoMemoryReplSet.create({
+      binary: { version: '8.0.18' },
+      replSet: { count: 1 },
+    });
     const uri = server.getUri();
     vi.stubEnv('NODE_ENV', 'test');
     vi.stubEnv('MONGODB_URI', uri);
@@ -170,6 +174,148 @@ describe('verified hotel catalog against isolated MongoDB', () => {
       { _id: rows[2]._id },
       { $set: { cityId: oldCity } },
     );
+  }, 30_000);
+
+  it('applies a reviewed media plan idempotently while preserving administrator edits and DRAFT status', async () => {
+    const hotels = db.collection<
+      Omit<HotelRecord, 'hotelImages'> & {
+        hotelImages: Pick<
+          HotelRecord['hotelImages'][number],
+          'url' | 'alt' | 'sortOrder' | 'isCover'
+        >[];
+      }
+    >('hotels');
+    const { slug } = properties[0];
+    const row = await hotels.findOne({ hotelSlug: slug });
+    expect(row).toBeTruthy();
+    const current = {
+      url: 'https://media.example.test/admin.jpg',
+      alt: 'Administrator description',
+      isCover: false,
+      sortOrder: 18,
+    };
+    await hotels.updateOne(
+      { hotelSlug: slug },
+      {
+        $set: { hotelImages: [current], hotelDescription: 'Editor saved text' },
+        $inc: { revision: 1 },
+      },
+    );
+    const candidate = {
+      hotelKey: slug,
+      hotelSlug: slug,
+      originalUrl: 'https://photos.example.test/reviewed.jpg',
+      originalSha256: '0'.repeat(64),
+      sourcePage: 'https://photos.example.test/source/reviewed',
+      author: 'Fixture photographer',
+      license: 'CC BY 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      attribution: 'Fixture credit',
+      subjectEvidence: 'Fixture identifies this hotel.',
+      alt: 'Verified fixture landscape',
+      role: 'cover',
+      verifiedOn: '2027-01-01',
+      width: 1920,
+      height: 1080,
+      contentType: 'image/jpeg',
+      delivery: {
+        url: 'https://media.example.test/approved.webp',
+        sha256: '1'.repeat(64),
+        bytes: 1000,
+        width: 1280,
+        height: 720,
+        contentType: 'image/webp',
+      },
+    };
+    const options = {
+      origin: 'https://media.example.test',
+      manifest: [candidate],
+      probe: vi.fn().mockResolvedValue(true),
+    };
+    try {
+      const before = await hotels.findOne({ hotelSlug: slug });
+      const dry = await runHotelMediaUpdate(db, options);
+      expect(dry).toMatchObject({
+        matched: 50,
+        draftCount: 50,
+        conflicts: 0,
+        pendingUpdates: 1,
+        updated: 0,
+      });
+      expect(dry.plans.find((p) => p.slug === slug)).toMatchObject({
+        verifiedCover: true,
+        backendReady: true,
+      });
+      expect(await hotels.findOne({ hotelSlug: slug })).toEqual(before);
+      const broken = await runHotelMediaUpdate(db, {
+        ...options,
+        probe: vi.fn().mockResolvedValue(false),
+      });
+      expect(broken).toMatchObject({ conflicts: 1, pendingUpdates: 0 });
+      await hotels.updateOne(
+        { hotelSlug: slug },
+        {
+          $set: { 'hotelImages.0.alt': 'Newer administrator credit' },
+          $inc: { revision: 1 },
+        },
+      );
+      await expect(
+        runHotelMediaUpdate(db, {
+          ...options,
+          apply: true,
+          expectedPlan: dry.planHash,
+        }),
+      ).rejects.toThrow(/reviewed media plan changed/);
+      const reviewed = await runHotelMediaUpdate(db, options);
+      const applied = await runHotelMediaUpdate(db, {
+        ...options,
+        apply: true,
+        expectedPlan: reviewed.planHash,
+      });
+      expect(applied.updated).toBe(1);
+      const updated = await hotels.findOne({ hotelSlug: slug });
+      expect(updated).toMatchObject({
+        hotelStatus: HotelStatus.DRAFT,
+        hotelDescription: 'Editor saved text',
+        hotelImages: [
+          { ...current, alt: 'Newer administrator credit' },
+          {
+            url: candidate.delivery.url,
+            alt: candidate.alt,
+            isCover: true,
+            sortOrder: 19,
+          },
+        ],
+      });
+      expect(
+        await runHotelMediaUpdate(db, {
+          ...options,
+          apply: true,
+          expectedPlan: reviewed.planHash,
+        }),
+      ).toMatchObject({ updated: 0, pendingUpdates: 0 });
+      expect(await hotels.findOne({ hotelSlug: slug })).toEqual(updated);
+      await hotels.updateOne(
+        { hotelSlug: properties[1].slug },
+        {
+          $set: { hotelImages: [{ ...current, url: candidate.delivery.url }] },
+        },
+      );
+      await hotels.updateOne(
+        { hotelSlug: slug },
+        { $set: { hotelImages: [current] } },
+      );
+      const wrongHotel = await runHotelMediaUpdate(db, options);
+      expect(
+        wrongHotel.plans.find((p) => p.slug === slug)?.conflicts,
+      ).toContain('Image is already associated with another hotel');
+    } finally {
+      if (row) await hotels.replaceOne({ _id: row._id }, row);
+      await hotels.updateOne(
+        { hotelSlug: properties[1].slug },
+        { $set: { hotelImages: [] } },
+      );
+    }
   }, 30_000);
 
   it('validates image evidence and keeps unclassified and uncovered drafts out of publication', async () => {
