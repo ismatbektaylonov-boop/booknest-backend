@@ -1,4 +1,8 @@
 import {
+  citySeedDocument,
+  countrySeedDocument,
+} from './destination-documents.js';
+import {
   CATEGORY_NAME_COLLATION,
   CategorySchema,
 } from '../category/category.schema.js';
@@ -11,12 +15,7 @@ import {
   destinations,
   seedCategoryFilter,
 } from './destination-data.js';
-import {
-  categoryText,
-  cityText,
-  countryText,
-  requireSeedText,
-} from './localized-seed-data.js';
+import { categoryText, requireSeedText } from './localized-seed-data.js';
 
 export async function seedDestinations(database: DatabaseService) {
   const [countries, cities, categoryModel] = await Promise.all([
@@ -29,33 +28,14 @@ export async function seedDestinations(database: DatabaseService) {
     const record = await insertIfMissing(
       countries,
       { countryCode: country.code },
-      {
-        countryCode: country.code,
-        countryName: country.name,
-        countrySlug: country.slug,
-        countryCurrency: country.currency,
-        countryDescription: country.description,
-        countryFeatured: country.featured ?? false,
-        translations: requireSeedText(countryText, country.code),
-      },
+      countrySeedDocument(country),
     );
 
-    for (const [
-      index,
-      [name, slug, latitude, longitude, description, timezone],
-    ] of country.cities.entries()) {
+    for (const [index, [, slug]] of country.cities.entries()) {
       await insertIfMissing(
         cities,
         { countryId: record._id, citySlug: slug },
-        {
-          cityName: name,
-          cityLatitude: latitude,
-          cityLongitude: longitude,
-          cityTimezone: timezone ?? country.timezone,
-          cityDescription: description,
-          cityFeatured: index === 0,
-          translations: requireSeedText(cityText, slug),
-        },
+        citySeedDocument(country, index, record._id),
       );
     }
   }

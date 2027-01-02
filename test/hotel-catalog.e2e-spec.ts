@@ -86,8 +86,8 @@ describe('verified hotel catalog against isolated MongoDB', () => {
     expect(clean.inserted).toBe(0);
     expect(clean.conflicts).toBe(0);
     expect(clean.referenceCounts).toEqual({
-      countries: 10,
-      cities: 29,
+      countries: 11,
+      cities: 30,
       categories: 6,
       amenities: 12,
     });

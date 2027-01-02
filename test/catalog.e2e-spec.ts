@@ -129,13 +129,13 @@ describe('Destination and category GraphQL API', () => {
     }
   });
 
-  it('seeds 10 countries, 29 cities, and 6 categories, preserving edits on reruns', async () => {
+  it('seeds 11 countries, 30 cities, and 6 categories, preserving edits on reruns', async () => {
     const database = app!.get(DatabaseService);
     const totals =
       '{ getCountries { total } getCities { total } getCategories { total } }';
     const counts = {
-      getCountries: { total: 10 },
-      getCities: { total: 29 },
+      getCountries: { total: 11 },
+      getCities: { total: 30 },
       getCategories: { total: 6 },
     };
     expect((await gql(totals)).data).toEqual(counts);
@@ -193,16 +193,16 @@ describe('Destination and category GraphQL API', () => {
     const empty = model.db.getClient().db('destination_preview');
     const plan = await previewDestinationSeed(empty);
     expect(plan.projected).toEqual({
-      countries: 10,
-      cities: 29,
+      countries: 11,
+      cities: 30,
       categories: 6,
       amenities: 0,
     });
     expect(plan.inserts.countries).toEqual(
-      expect.arrayContaining(['US', 'DE']),
+      expect.arrayContaining(['US', 'DE', 'RU']),
     );
     expect(plan.inserts.cities).toEqual(
-      expect.arrayContaining(['US/los-angeles', 'DE/munich']),
+      expect.arrayContaining(['US/los-angeles', 'DE/munich', 'RU/moscow']),
     );
     expect(await empty.listCollections().toArray()).toEqual([]);
 

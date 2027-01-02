@@ -37,6 +37,24 @@ function names(uz: string, ko: string, ru: string, ja: string) {
 
 // English remains in the existing canonical seed data.
 export const countryText = {
+  RU: texts(
+    [
+      'Rossiya',
+      'Rossiya Sharqiy Yevropa va Shimoliy Osiyo bo‘ylab cho‘zilgan. Bu yo‘nalish qo‘llanmasi Moskvadan boshlanadi.',
+    ],
+    [
+      '러시아',
+      '러시아는 동유럽과 북아시아에 걸쳐 있습니다. 이 여행 가이드는 모스크바에서 시작합니다.',
+    ],
+    [
+      'Россия',
+      'Россия простирается от Восточной Европы до Северной Азии. Этот путеводитель начинается с Москвы.',
+    ],
+    [
+      'ロシア',
+      'ロシアは東ヨーロッパから北アジアに広がります。この旅行ガイドはモスクワから始まります。',
+    ],
+  ),
   KR: texts(
     [
       'Janubiy Koreya',
@@ -211,6 +229,24 @@ export const countryText = {
 } as const;
 
 export const cityText = {
+  moscow: texts(
+    [
+      'Moskva',
+      'Moskvani uning tarixiy maydonlari, san’at galereyalari va Moskva daryosi bo‘yidagi bog‘lar orqali kashf eting.',
+    ],
+    [
+      '모스크바',
+      '역사적인 광장과 미술관, 모스크바강을 따라 이어지는 공원에서 도시를 둘러보세요.',
+    ],
+    [
+      'Москва',
+      'Знакомьтесь с Москвой через её исторические площади, художественные галереи и парки вдоль Москвы-реки.',
+    ],
+    [
+      'モスクワ',
+      '歴史ある広場や美術館、モスクワ川沿いの公園を巡りながら、街を知ることができます。',
+    ],
+  ),
   seoul: texts(
     [
       'Seul',

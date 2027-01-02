@@ -190,9 +190,9 @@ npm run seed:destinations -- --dry-run
 
 The preview reports current and projected totals, pending country codes and city and category slugs, and seed-key conflicts. It reads existing documents without creating collections or indexes. Review the target database and preview before running `npm run seed:destinations -- --apply`. Calling the seed with no flags also applies it.
 
-The destination seed supplies 10 countries, 29 cities, and 6 categories. With the separate amenity seed, the expected catalog includes 12 amenities. The seed matches countries by code, cities by country ID and slug, and categories by slug or name. It inserts missing records with their translations and leaves every existing record and timestamp intact. Image fields are left empty.
+The destination seed supplies 11 countries, 30 cities, and 6 categories. With the separate amenity seed, the expected catalog includes 12 amenities. The seed matches countries by code, cities by country ID and slug, and categories by slug or name. It inserts missing records with their translations and leaves every existing record and timestamp intact. Image fields are left empty.
 
-The expansion adds the United States (`US`, `USD`) and Germany (`DE`, `EUR`). Country and currency codes follow [ISO 3166-1](https://www.iso.org/iso-3166-country-codes.html) and the [SIX ISO 4217 register](https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html).
+The destination catalog includes the United States (`US`, `USD`), Germany (`DE`, `EUR`), and Russia (`RU`, `RUB`). Country and currency codes follow [ISO 3166-1](https://www.iso.org/iso-3166-country-codes.html) and the [SIX ISO 4217 register](https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html).
 
 | City        | Latitude |  Longitude | IANA time zone        | GeoNames record                                                |
 | ----------- | -------: | ---------: | --------------------- | -------------------------------------------------------------- |
@@ -211,7 +211,7 @@ Coordinates come from the [GeoNames gazetteer](https://www.geonames.org/export/)
 
 `AmenityModule` owns ordered, reusable amenity records with unique slugs and case-insensitive names. Administrators can activate or deactivate an amenity, archive it, and restore it. Archiving keeps references intact. Public hotel responses and amenity filters include only active amenities.
 
-Hotels start as `DRAFT`. Publishing from `DRAFT` or `INACTIVE` requires an active country, city and category, valid active amenities, and an active `MANAGER` if one is assigned. A publishable hotel has a name, 1–5 stars, description, address, location, check-in and check-out times, and one cover image. Administrators can deactivate an active hotel or archive a draft, active, or inactive hotel. Restoring an archived hotel returns it to `DRAFT`. Archived records are retained. An active hotel is hidden immediately when its country, city, or category becomes inactive or archived.
+Hotels start as `DRAFT`. Publishing from `DRAFT` or `INACTIVE` requires an active country, city and category, valid active amenities, and an active `MANAGER` if one is assigned. A publishable external hotel has a name, 1–5 stars, description, address, location, check-in and check-out times, and one cover image. Fictional branches use the brand and city-level publication rules below. Administrators can deactivate an active hotel or archive a draft, active, or inactive hotel. Restoring an archived hotel returns it to `DRAFT`. Archived records are retained. An active hotel is hidden immediately when its country, city, or category becomes inactive or archived.
 
 Images are supplied as metadata. Each entry has an HTTPS URL, alternative text, sort order, and an `isCover` flag. Galleries accept up to 20 unique URLs and one cover. Supply URLs only for images you have permission to use. BookNest does not fetch or upload images in this phase. Policies are optional structured text. Sending `hotelPolicies` replaces the current policy object.
 
@@ -289,7 +289,7 @@ All candidates start as drafts. An unverified classification is left blank on th
 
 ### Local catalog media
 
-The backend serves JPEG, PNG, WebP, and AVIF below `/uploads/<area>/<owner>/<filename>`. The public areas are `hotels`, `rooms`, `destinations`, and `categories`. Each path uses normalized names, and files are limited to 8 MiB. Reserve `members` for private files. It has no public route. Local publication checks verify the file belongs to the hotel or room type and can be read as the declared image format. Existing catalog HTTPS URLs continue to work.
+The backend serves JPEG, PNG, WebP, and AVIF below `/uploads/<area>/<owner>/<filename>`. The public areas are `hotels`, `brands`, `rooms`, `destinations`, and `categories`. Each path uses normalized names, and files are limited to 8 MiB. Reserve `members` for private files. It has no public route. Local publication checks verify the file belongs to the hotel or room type and can be read as the declared image format. Existing catalog HTTPS URLs continue to work.
 
 | Environment variable    | Purpose                                                                                                                                                                                                                        |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -328,6 +328,22 @@ tar -xzf /path/to/private-backups/booknest-media.tar.gz -C /path/to/new-empty-up
 ```
 
 Set the restored root and restart the backend. Run the media dry run, GET several known image URLs, and verify that a request beneath `/uploads/members/` returns 404. The archive and production filesystem must remain separate from Git.
+
+## Hotel brands and fictional properties
+
+The marketplace and dedicated brand pages use the same hotel records. Existing hotels default to `EXTERNAL_CATALOG`. `BRAND_DEMO` identifies a fictional property. `MANAGED_PROPERTY` is reserved for a future authorized operator workflow. BookNest Hotels & Resorts is a fictional concept with no physical hotels or fulfilled reservations.
+
+GraphQL exposes `getHotelBrands`, `getHotelBrand`, `getBrandHotels`, and `getFlagshipHotel`. Public branches require an active brand, active hotel, and visible destinations and category. Hotel lists and marketplace search accept optional `brandId` and `propertyClassification` filters. Existing sort orders apply. The dedicated brand page defaults to branch display order.
+
+Use `mapLocation` with `locationPrecision` for map pins. The legacy `hotelLocation` field remains available for verified exact coordinates. When an administrator sets exact coordinates, supply the HTTPS verification source. Approximate markers use the catalog city and are excluded from all radius and distance ranking queries.
+
+Preview the brand and destination migration with the following command.
+
+```sh
+npm run migrate:hotel-brands -- --dry-run
+```
+
+Review the plan hash before any approved application. The [Phase 08.6.5-A architecture and Atlas plan](docs/hotel-catalog/brands.md) includes the planned branches, editorial sections, media provenance, GraphQL operations, and future frontend requirements.
 
 ## Room types and physical inventory
 
@@ -462,7 +478,7 @@ For a future Next.js client, configure the same locales in [next-intl](https://n
 
 ### Localized seeds and migration
 
-The seeds supply localized text for 10 countries, 29 cities, 6 categories, and 12 amenities. Destinations and categories receive canonical English and their translated fields when inserted. Use the localization migration to backfill eligible missing fields on existing records. It preserves editor-supplied values, explicit clears, and timestamps. A changed canonical field is skipped so the migration cannot attach a translation of stale copy.
+The seeds supply localized text for 11 countries, 30 cities, 6 categories, and 12 amenities. Destinations and categories receive canonical English and their translated fields when inserted. Use the localization migration to backfill eligible missing fields on existing records. It preserves editor-supplied values, explicit clears, and timestamps. A changed canonical field is skipped so the migration cannot attach a translation of stale copy.
 
 ```sh
 npm run migrate:localization -- --dry-run

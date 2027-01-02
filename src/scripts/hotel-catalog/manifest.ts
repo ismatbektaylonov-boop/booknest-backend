@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { destinations, categories } from '../destination-data.js';
+import { marketplaceDestinations, categories } from '../destination-data.js';
 import { amenities } from '../amenity-data.js';
 import {
   validCoordinates,
@@ -93,7 +93,9 @@ const propertySchema = z
       });
     }
 
-    const country = destinations.find(({ code }) => code === hotel.country);
+    const country = marketplaceDestinations.find(
+      ({ code }) => code === hotel.country,
+    );
     if (!country?.cities.some(([, slug]) => slug === hotel.city)) {
       context.addIssue({
         code: 'custom',
@@ -164,7 +166,7 @@ export function loadHotelManifest(
       'The hotel manifest has duplicate slugs or official websites',
     );
   }
-  for (const { code } of destinations) {
+  for (const { code } of marketplaceDestinations) {
     if (hotels.filter(({ country }) => country === code).length !== 5) {
       throw new Error(
         `The hotel manifest must contain five hotels for ${code}`,

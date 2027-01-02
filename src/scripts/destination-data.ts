@@ -19,7 +19,7 @@ interface SeedCountry {
   cities: readonly SeedCity[];
 }
 
-export const destinations: readonly SeedCountry[] = [
+export const marketplaceDestinations: readonly SeedCountry[] = [
   {
     name: 'South Korea',
     slug: 'south-korea',
@@ -339,6 +339,27 @@ export const destinations: readonly SeedCountry[] = [
     ],
   },
 ];
+
+export const russia: SeedCountry = {
+  name: 'Russia',
+  slug: 'russia',
+  code: 'RU',
+  currency: 'RUB',
+  timezone: 'Europe/Moscow',
+  description:
+    'Russia spans eastern Europe and northern Asia. Moscow is the starting point for this destination guide.',
+  cities: [
+    [
+      'Moscow',
+      'moscow',
+      55.75204,
+      37.61781,
+      'Explore Moscow through its historic squares, art galleries, and parks along the Moskva River.',
+    ],
+  ],
+};
+
+export const destinations = [...marketplaceDestinations, russia];
 
 export const categories = [
   [
