@@ -1,3 +1,6 @@
+import { PropertyClassification } from '../hotel-brand/brand.enums.js';
+import { publicPropertyBrand } from '../hotel/hotel.queries.js';
+import { HotelSchema } from '../hotel/hotel.schema.js';
 import { demoInventoryFilter } from '../room/demo-inventory.js';
 import {
   BadRequestException,
@@ -159,6 +162,22 @@ export class BookingService {
           const hotel = await this.access.lockHotel(hotelId, session, {
             hotelStatus: HotelStatus.ACTIVE,
           });
+          if (
+            hotel.brandId ||
+            (hotel.propertyClassification &&
+              hotel.propertyClassification !==
+                PropertyClassification.EXTERNAL_CATALOG)
+          ) {
+            const hotels = await this.database.getModel('Hotel', HotelSchema);
+            const [visible] = await hotels
+              .aggregate([
+                { $match: { _id: hotelId } },
+                ...publicPropertyBrand(),
+                { $project: { _id: 1 } },
+              ])
+              .session(session);
+            if (!visible) throw new NotFoundException('Hotel not found');
+          }
           const hotelTimezone = await this.lockDestination(hotel, session);
           requireLocalCheckIn(stay, now, hotelTimezone);
 
@@ -167,6 +186,8 @@ export class BookingService {
               _id: roomTypeId,
               hotelId,
               roomStatus: RoomTypeStatus.ACTIVE,
+              ...(hotel.propertyClassification ===
+                PropertyClassification.BRAND_DEMO && { isDemo: true }),
             })
             .session(session)
             .lean();

@@ -20,6 +20,13 @@ export const HOTEL_TEXT = ['name', ...HOTEL_MANAGER_TEXT] as const;
 const maxLengths = {
   name: 120,
   description: 4000,
+  shortDescription: 350,
+  tagline: 180,
+  story: 4000,
+  philosophy: 1000,
+  disclosure: 500,
+  architecture: 1000,
+  interior: 1000,
   cancellationPolicy: 2000,
   childPolicy: 2000,
   petPolicy: 2000,

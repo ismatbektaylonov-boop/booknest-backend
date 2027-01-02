@@ -223,6 +223,8 @@ describe('multilingual hotel search and availability on isolated MongoDB', () =>
       hotelCheckOut: '11:00',
       hotelImages: [image],
       hotelLocation: { type: 'Point', coordinates: [139.69171, 35.6895] },
+      locationPrecision: 'EXACT',
+      hotelLocationSource: 'https://source.example.test/location',
       ...overrides,
     });
   }

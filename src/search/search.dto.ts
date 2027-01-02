@@ -1,3 +1,4 @@
+import { PropertyClassification } from '../hotel-brand/brand.enums.js';
 import {
   Field,
   Float,
@@ -62,6 +63,16 @@ class SearchGeoInput {
 
 @InputType()
 export class SearchHotelsInput extends OfferFiltersInput {
+  @Field(() => PropertyClassification, { nullable: true })
+  @whenDefined
+  @IsEnum(PropertyClassification)
+  propertyClassification?: PropertyClassification;
+
+  @Field(() => ID, { nullable: true })
+  @whenDefined
+  @IsMongoId()
+  brandId?: string;
+
   @Field(() => String, { nullable: true })
   @whenDefined
   @trimmed

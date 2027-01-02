@@ -1,3 +1,7 @@
+import {
+  LocationPrecision,
+  PropertyClassification,
+} from '../hotel-brand/brand.enums.js';
 import { isMediaReference } from '../media/media-path.js';
 
 export const MAX_HOTEL_IMAGES = 20;
@@ -28,6 +32,8 @@ export function validGallery(
 }
 
 export function hotelPublicationIssues(hotel: {
+  propertyClassification?: PropertyClassification | null;
+  locationPrecision?: LocationPrecision | null;
   hotelStars?: number | null;
   hotelDescription?: string | null;
   hotelAddress?: string | null;
@@ -45,15 +51,27 @@ export function hotelPublicationIssues(hotel: {
   ) {
     issues.push('Publication requires a star classification from 1 to 5');
   }
+  const isConcept =
+    hotel.propertyClassification === PropertyClassification.BRAND_DEMO;
+  if (
+    isConcept &&
+    (hotel.hotelAddress ||
+      hotel.hotelLocation ||
+      hotel.locationPrecision !== LocationPrecision.CITY_LEVEL)
+  )
+    issues.push(
+      'Fictional branches must use only their catalog city as a location',
+    );
   if (
     !hotel.hotelDescription ||
-    !hotel.hotelAddress ||
-    !hotel.hotelLocation ||
+    (!isConcept && (!hotel.hotelAddress || !hotel.hotelLocation)) ||
     !hotel.hotelCheckIn ||
     !hotel.hotelCheckOut
   ) {
     issues.push(
-      'Publication requires a description, address, location, and check-in and check-out times',
+      isConcept
+        ? 'Concept publication requires a description and check-in and check-out times'
+        : 'Publication requires a description, address, location, and check-in and check-out times',
     );
   }
   const cover = hotel.hotelImages.find((image) => image.isCover);

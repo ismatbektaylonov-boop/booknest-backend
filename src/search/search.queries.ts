@@ -7,7 +7,13 @@ import {
 import { CatalogStatus } from '../common/catalog/catalog.dto.js';
 import { objectId, validatedSlug } from '../common/catalog/catalog.js';
 import { HotelStatus } from '../hotel/hotel.enums.js';
-import { publicAmenities, publicDestinations } from '../hotel/hotel.queries.js';
+import { PropertyClassification } from '../hotel-brand/brand.enums.js';
+import { exactHotelLocations } from '../hotel/property-location.js';
+import {
+  propertyFilters,
+  publicAmenities,
+  publicDestinations,
+} from '../hotel/hotel.queries.js';
 import type { Locale } from '../i18n/locale.js';
 import { localizedSearch } from '../i18n/translated-text.js';
 import { RoomTypeStatus } from '../room-type/room-type.enums.js';
@@ -41,6 +47,7 @@ function hotelMatch(input: SearchHotelsInput, locale: Locale): PipelineStage {
   } = input;
   const match = {
     hotelStatus: HotelStatus.ACTIVE,
+    ...propertyFilters(input),
     ...(countryId && { countryId: objectId(countryId) }),
     ...(cityId && { cityId: objectId(cityId) }),
     ...(categoryIds && { categoryId: { $in: categoryIds.map(objectId) } }),
@@ -61,7 +68,7 @@ function hotelMatch(input: SearchHotelsInput, locale: Locale): PipelineStage {
       maxDistance: geo.radiusKm * 1000,
       distanceMultiplier: 0.001,
       spherical: true,
-      query: match,
+      query: { $and: [match, exactHotelLocations] },
     },
   };
 }
@@ -81,7 +88,22 @@ function eligibleOffers(
         localField: '_id',
         foreignField: 'hotelId',
         as: 'eligible',
+        let: {
+          demoProperty: {
+            $eq: ['$propertyClassification', PropertyClassification.BRAND_DEMO],
+          },
+        },
         pipeline: [
+          {
+            $match: {
+              $expr: {
+                $or: [
+                  { $ne: ['$$demoProperty', true] },
+                  { $eq: ['$isDemo', true] },
+                ],
+              },
+            },
+          },
           ...qualifyRoomTypes(criteria),
           { $project: { roomTypeName: 1, roomBasePrice: 1 } },
           {
@@ -182,7 +204,12 @@ export function hotelSearchPipeline(
         foreignField: '_id',
         as: 'hotels',
         pipeline: [
-          { $match: { hotelStatus: HotelStatus.ACTIVE } },
+          {
+            $match: {
+              hotelStatus: HotelStatus.ACTIVE,
+              ...(input.geo && exactHotelLocations),
+            },
+          },
           ...publicDestinations(true),
           ...publicAmenities(undefined, true),
         ],

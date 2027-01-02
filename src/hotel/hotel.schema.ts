@@ -1,5 +1,13 @@
 import { HOTEL_TEXT, translationSchema } from '../i18n/translated-text.js';
 import { Schema, type InferSchemaType, type Types } from 'mongoose';
+import {
+  LocationPrecision,
+  PropertyClassification,
+} from '../hotel-brand/brand.enums.js';
+import {
+  HotelBranchSchema,
+  HotelExperienceSchema,
+} from '../hotel-brand/brand.schema.js';
 import { HotelStatus } from './hotel.enums.js';
 import {
   LOCAL_TIME,
@@ -49,6 +57,12 @@ export const HotelSchema = new Schema(
       required: true,
     },
     hotelCatalogKey: { type: String, immutable: true },
+    propertyClassification: { type: String, enum: PropertyClassification },
+    brandId: { type: Schema.Types.ObjectId, ref: 'HotelBrand' },
+    branch: { type: HotelBranchSchema },
+    experienceSections: { type: [HotelExperienceSchema], default: undefined },
+    locationPrecision: { type: String, enum: LocationPrecision },
+    hotelLocationSource: String,
     hotelStars: {
       type: Number,
       required(this: { hotelStatus?: HotelStatus }) {
@@ -84,6 +98,33 @@ export const HotelSchema = new Schema(
   { timestamps: true, collection: 'hotels', versionKey: 'revision' },
 );
 
+// The two partial unique indexes protect branch identity and the sole flagship.
+HotelSchema.index(
+  { brandId: 1, 'branch.slug': 1 },
+  {
+    unique: true,
+    partialFilterExpression: {
+      brandId: { $type: 'objectId' },
+      'branch.slug': { $type: 'string' },
+    },
+  },
+);
+HotelSchema.index(
+  { brandId: 1, 'branch.flagship': 1 },
+  {
+    unique: true,
+    partialFilterExpression: {
+      brandId: { $type: 'objectId' },
+      'branch.flagship': true,
+    },
+  },
+);
+HotelSchema.index({
+  brandId: 1,
+  hotelStatus: 1,
+  'branch.displayOrder': 1,
+  _id: 1,
+});
 HotelSchema.index({ hotelLocation: '2dsphere' });
 HotelSchema.index({ hotelStatus: 1, createdAt: -1, _id: -1 });
 HotelSchema.index({ hotelStatus: 1, hotelFeatured: 1, createdAt: -1, _id: -1 });

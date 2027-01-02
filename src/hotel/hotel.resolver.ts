@@ -1,3 +1,4 @@
+import { SetHotelBrandBranchInput } from '../hotel-brand/brand.dto.js';
 import { CatalogLocale } from '../i18n/catalog-locale.decorator.js';
 import type { Locale } from '../i18n/locale.js';
 import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql';
@@ -113,6 +114,16 @@ export class HotelResolver {
     @Args('input') input: UpdateHotelByAdminInput,
   ) {
     return this.hotels.updateByAdmin(id, input);
+  }
+
+  @Roles(MemberRole.ADMIN)
+  @Mutation(() => ManagedHotel)
+  setHotelBrandBranch(
+    @AuthenticatedMember() actor: AuthenticatedSession,
+    @Args('id', { type: () => ID }) id: string,
+    @Args('input') input: SetHotelBrandBranchInput,
+  ) {
+    return this.hotels.setBrandBranch(actor, id, input);
   }
 
   @Roles(MemberRole.ADMIN)

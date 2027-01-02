@@ -41,6 +41,11 @@ import {
   trimmed,
   whenDefined,
 } from '../common/catalog/catalog.dto.js';
+import { HotelExperienceSectionInput } from '../hotel-brand/brand.dto.js';
+import {
+  LocationPrecision,
+  PropertyClassification,
+} from '../hotel-brand/brand.enums.js';
 import { HotelSort, HotelStatus } from './hotel.enums.js';
 import {
   LOCAL_TIME,
@@ -137,6 +142,14 @@ export class HotelPoliciesInput {
 
 @InputType()
 export class UpdateMyHotelInput {
+  @Field(() => [HotelExperienceSectionInput], { nullable: true })
+  @whenDefined
+  @IsArray()
+  @ArrayMaxSize(9)
+  @ValidateNested({ each: true })
+  @Type(() => HotelExperienceSectionInput)
+  experienceSections?: HotelExperienceSectionInput[];
+
   @TranslationInput(() => HotelManagerTranslationsInput)
   translations?: HotelManagerTranslationsInput;
 
@@ -214,6 +227,17 @@ export class CreateHotelInput extends OmitType(UpdateMyHotelInput, [
   @Type(() => HotelLocationInput)
   hotelLocation?: HotelLocationInput | null;
 
+  @Field(() => LocationPrecision, { nullable: true })
+  @whenDefined
+  @IsEnum(LocationPrecision)
+  locationPrecision?: LocationPrecision;
+
+  @Field(() => String, { nullable: true })
+  @IsOptional()
+  @MaxLength(2048)
+  @IsUrl({ protocols: ['https'], require_protocol: true, disallow_auth: true })
+  hotelLocationSource?: string | null;
+
   @Field(() => String, { nullable: true })
   @IsOptional()
   @trimmed
@@ -264,6 +288,15 @@ export class UpdateHotelByAdminInput extends PartialType(CreateHotelInput, {
 export class HotelListInput extends OmitType(CatalogListInput, [
   'sort',
 ] as const) {
+  @Field(() => PropertyClassification, { nullable: true })
+  @whenDefined
+  @IsEnum(PropertyClassification)
+  propertyClassification?: PropertyClassification;
+
+  @Field(() => ID, { nullable: true })
+  @whenDefined
+  @IsMongoId()
+  brandId?: string;
   @Field(() => HotelSort, { nullable: true })
   @whenDefined
   @IsEnum(HotelSort)

@@ -1,3 +1,4 @@
+import { PropertyClassification } from '../hotel-brand/brand.enums.js';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { Types } from 'mongoose';
@@ -34,7 +35,11 @@ import {
 } from './availability.queries.js';
 import { RoomNightOccupancySchema } from './room-night-occupancy.schema.js';
 
-type VisibleHotel = { _id: Types.ObjectId; hotelTimezone: string };
+type VisibleHotel = {
+  _id: Types.ObjectId;
+  hotelTimezone: string;
+  propertyClassification?: PropertyClassification;
+};
 type OfferPageRow = { offer: OfferRecord[]; counts: { total: number }[] };
 type DatedOfferCriteria = OfferCriteria & { stay: StayRange };
 const QUERY_TIMEOUT_MS = 15_000;
@@ -76,7 +81,13 @@ export class AvailabilityService {
     const model = await this.database.getModel('RoomType', RoomTypeSchema);
     const rows = await model
       .aggregate<OfferPageRow>([
-        { $match: { hotelId: hotel._id } },
+        {
+          $match: {
+            hotelId: hotel._id,
+            ...(hotel.propertyClassification ===
+              PropertyClassification.BRAND_DEMO && { isDemo: true }),
+          },
+        },
         ...qualifyRoomTypes(criteria),
         { $project: { roomTypeName: 1 } },
         {
@@ -122,6 +133,8 @@ export class AvailabilityService {
       hotelId: hotel._id,
       roomTypeSlug,
       roomStatus: RoomTypeStatus.ACTIVE,
+      ...(hotel.propertyClassification ===
+        PropertyClassification.BRAND_DEMO && { isDemo: true }),
     };
     const model = await this.database.getModel('RoomType', RoomTypeSchema);
     const [result] = await model
@@ -172,7 +185,7 @@ export class AvailabilityService {
       .aggregate<VisibleHotel>([
         { $match: { hotelSlug: slug, hotelStatus: HotelStatus.ACTIVE } },
         ...publicDestinations(),
-        { $project: { hotelTimezone: 1 } },
+        { $project: { hotelTimezone: 1, propertyClassification: 1 } },
         { $limit: 1 },
       ])
       .option({ maxTimeMS: QUERY_TIMEOUT_MS });

@@ -1,7 +1,20 @@
+import type { SetHotelBrandBranchInput } from '../hotel-brand/brand.dto.js';
+import {
+  BrandStatus,
+  HospitalityMediaProvenance,
+  LocationPrecision,
+  PropertyClassification,
+} from '../hotel-brand/brand.enums.js';
+import { validateHospitalityMedia } from '../hotel-brand/brand-media.js';
+import { BRANCH_TEXT, HotelBrandSchema } from '../hotel-brand/brand.schema.js';
+import { InventoryAccessService } from '../inventory/inventory-access.service.js';
+import { RoomTypeSchema } from '../room-type/room-type.schema.js';
+import { locationChanges } from './property-location.js';
 import { LocalMediaStorage } from '../media/local-media.storage.js';
 import { protectReservedInventory } from '../inventory/reservation-protection.js';
 import type { Locale } from '../i18n/locale.js';
 import {
+  CATALOG_TEXT,
   HOTEL_TEXT,
   HOTEL_MANAGER_TEXT,
   translationsForInsert,
@@ -69,7 +82,6 @@ const adminFields = [
   'cityId',
   'categoryId',
   'hotelAddress',
-  'hotelLocation',
   'hotelEmail',
   'hotelPhone',
   'hotelWebsite',
@@ -83,6 +95,7 @@ export class HotelService {
   constructor(
     private readonly database: DatabaseService,
     private readonly media: LocalMediaStorage,
+    private readonly inventory: InventoryAccessService,
   ) {}
 
   private model() {
@@ -113,7 +126,7 @@ export class HotelService {
           countryId: ids.countryId,
           ...(active && { cityStatus: CatalogStatus.ACTIVE }),
         })
-        .select('cityTimezone')
+        .select('cityTimezone cityLongitude cityLatitude')
         .lean(),
       categories.exists({
         _id: ids.categoryId,
@@ -128,7 +141,7 @@ export class HotelService {
       );
     if (!category)
       throw new BadRequestException('Category is missing or unavailable');
-    return city.cityTimezone;
+    return city;
   }
 
   private async verifyAmenities(ids: Types.ObjectId[], active: boolean) {
@@ -179,6 +192,10 @@ export class HotelService {
 
   async create(input: CreateHotelInput) {
     this.validateImages(input.hotelImages);
+    if (input.experienceSections !== undefined)
+      throw new BadRequestException(
+        'Assign the draft to a brand before editing experience sections',
+      );
     const hotelSlug = makeSlug(input.hotelName);
     await this.media.requireLocalImages(input.hotelImages, 'hotels', hotelSlug);
     const ids = {
@@ -187,7 +204,7 @@ export class HotelService {
       categoryId: objectId(input.categoryId),
     };
     const hotelAmenities = input.hotelAmenities?.map(objectId) ?? [];
-    const [model, hotelTimezone] = await Promise.all([
+    const [model, city] = await Promise.all([
       this.model(),
       this.destination(ids, false),
       this.verifyAmenities(hotelAmenities, false),
@@ -195,6 +212,8 @@ export class HotelService {
     const hotel = await rejectDuplicate(
       model.create({
         ...allowedUpdate(input, adminFields),
+        ...locationChanges(input),
+        propertyClassification: PropertyClassification.EXTERNAL_CATALOG,
         translations: translationsForInsert(input.translations, HOTEL_TEXT),
         ...ids,
         hotelAmenities,
@@ -202,7 +221,7 @@ export class HotelService {
       }),
       'Hotel slug already exists',
     );
-    return toHotel({ ...hotel.toObject(), hotelTimezone });
+    return this.managedResponse(hotel.toObject(), city);
   }
 
   publicList(
@@ -222,6 +241,36 @@ export class HotelService {
       true,
       locale,
     );
+  }
+
+  brandList(brandId: Types.ObjectId, input: HotelListInput, locale: Locale) {
+    return this.page(
+      input,
+      {
+        ...hotelFilters(input, HotelStatus.ACTIVE, input.featured, locale),
+        brandId,
+      },
+      true,
+      locale,
+      input.sort ? hotelSort(input.sort) : { 'branch.displayOrder': 1, _id: 1 },
+    );
+  }
+
+  async flagship(brandId: Types.ObjectId, locale: Locale) {
+    const model = await this.model();
+    const [hotel] = await model.aggregate<HotelViewRecord>([
+      {
+        $match: {
+          brandId,
+          'branch.flagship': true,
+          hotelStatus: HotelStatus.ACTIVE,
+        },
+      },
+      ...publicDestinations(),
+      ...publicAmenities(),
+      { $limit: 1 },
+    ]);
+    return hotel ? localizedHotel(hotel, locale) : null;
   }
 
   adminList(input: ManagedHotelListInput, locale?: Locale) {
@@ -248,6 +297,7 @@ export class HotelService {
     filter: QueryFilter<HotelRecord>,
     publicView: boolean,
     locale?: Locale,
+    sort = hotelSort(input.sort),
   ) {
     const model = await this.model();
     const projection = publicView ? publicAmenities() : withCity();
@@ -263,7 +313,7 @@ export class HotelService {
       counts: { total: number }[];
     }>([
       { $match: filter },
-      { $sort: hotelSort(input.sort) },
+      { $sort: sort },
       ...(publicView ? publicDestinations() : []),
       ...(matchAmenities ? publicAmenities(input.amenityIds) : []),
       { $facet: { items, counts: [{ $count: 'total' }] } },
@@ -327,28 +377,134 @@ export class HotelService {
   private async write(
     current: Awaited<ReturnType<HotelService['current']>>,
     changes: ReturnType<typeof translationUpdate>,
-    knownTimezone?: string,
   ) {
     const { model, scope, hotel } = current;
-    const next = await model
-      .findOneAndUpdate(
-        { ...scope, revision: hotel.revision },
-        { ...changes, $inc: { revision: 1 } },
-        { returnDocument: 'after', runValidators: true },
-      )
-      .lean<HotelRecord>();
+    const next = await rejectDuplicate(
+      model
+        .findOneAndUpdate(
+          { ...scope, revision: hotel.revision },
+          { ...changes, $inc: { revision: 1 } },
+          { returnDocument: 'after', runValidators: true },
+        )
+        .lean<HotelRecord>(),
+      'The branch slug or flagship is already assigned for this brand',
+    );
     if (!next)
       throw new ConflictException(
         'Hotel changed while processing the request; retry',
       );
-    const hotelTimezone = knownTimezone ?? (await this.timezone(next.cityId));
-    return toHotel({ ...next, hotelTimezone });
+    const cities = await this.database.getModel('City', CitySchema);
+    const city = await cities
+      .findById(next.cityId)
+      .select('cityTimezone cityLongitude cityLatitude')
+      .lean();
+    return this.managedResponse(next, city);
   }
 
-  private async timezone(id: Types.ObjectId) {
-    const cities = await this.database.getModel('City', CitySchema);
-    return (await cities.findById(id).select('cityTimezone').lean())
-      ?.cityTimezone;
+  private managedResponse(
+    hotel: HotelRecord,
+    city?: {
+      cityTimezone: string;
+      cityLongitude: number;
+      cityLatitude: number;
+    } | null,
+  ) {
+    return toHotel({
+      ...hotel,
+      hotelTimezone: city?.cityTimezone,
+      cityMarker: city
+        ? {
+            type: 'Point',
+            coordinates: [city.cityLongitude, city.cityLatitude],
+          }
+        : null,
+    });
+  }
+
+  async setBrandBranch(
+    actor: AuthenticatedSession,
+    id: string,
+    input: SetHotelBrandBranchInput,
+  ) {
+    this.inventory.requireAdmin(actor);
+    const brandId = objectId(input.brandId);
+    const [brands, types, hotels] = await Promise.all([
+      this.database.getModel('HotelBrand', HotelBrandSchema),
+      this.database.getModel('RoomType', RoomTypeSchema),
+      this.model(),
+    ]);
+    const hotelId = objectId(id);
+    await rejectDuplicate(
+      this.inventory.write(actor, hotelId, async (hotel, session) => {
+        if (
+          hotel.hotelStatus !== HotelStatus.DRAFT ||
+          hotel.hotelCatalogKey ||
+          hotel.propertyClassification ===
+            PropertyClassification.MANAGED_PROPERTY ||
+          hotel.hotelAddress ||
+          hotel.hotelLocation ||
+          hotel.hotelEmail ||
+          hotel.hotelPhone ||
+          hotel.hotelWebsite
+        )
+          throw new BadRequestException(
+            'Use a draft concept with no physical address, coordinates, or operational contact details',
+          );
+        if (
+          !(await brands
+            .exists({
+              _id: brandId,
+              isFictional: true,
+              status: { $ne: BrandStatus.ARCHIVED },
+            })
+            .session(session))
+        )
+          throw new BadRequestException('Select an existing fictional brand');
+        if (
+          hotel.branch &&
+          (hotel.branch.slug !== input.slug || !hotel.brandId?.equals(brandId))
+        )
+          throw new ConflictException(
+            'The branch slug and brand affiliation are stable after assignment',
+          );
+        if (
+          !hotel.branch &&
+          (hotel.hotelImages.length ||
+            (await types.exists({ hotelId }).session(session)))
+        )
+          throw new ConflictException(
+            'Assign the brand before creating inventory',
+          );
+        const { brandId: _id, translations, ...branch } = input;
+        const translated = translationsForInsert(translations, BRANCH_TEXT);
+        await hotels.updateOne(
+          { _id: hotelId },
+          {
+            $set: {
+              brandId,
+              propertyClassification: PropertyClassification.BRAND_DEMO,
+              locationPrecision: LocationPrecision.CITY_LEVEL,
+              branch: {
+                ...branch,
+                translations: Object.fromEntries(
+                  ['en', 'uz', 'ko', 'ru', 'ja'].flatMap((locale) => {
+                    const existing =
+                      hotel.branch?.translations?.[locale as Locale];
+                    const edits = translated?.[locale as Locale];
+                    return existing || edits
+                      ? [[locale, { ...existing, ...edits }]]
+                      : [];
+                  }),
+                ),
+              },
+            },
+          },
+          { session, runValidators: true },
+        );
+      }),
+      'The branch slug or flagship is already assigned for this brand',
+    );
+    return this.adminById(id);
   }
 
   updateByAdmin(id: string, input: UpdateHotelByAdminInput) {
@@ -375,13 +531,57 @@ export class HotelService {
     this.validateImages(input.hotelImages);
     const fields: Record<string, unknown> = managerId
       ? allowedUpdate(input, managerFields)
-      : allowedUpdate(input, adminFields);
+      : {
+          ...allowedUpdate(input, adminFields),
+          ...locationChanges(input, current.hotel),
+        };
     if (input.hotelAmenities !== undefined) {
       const amenityIds = input.hotelAmenities.map(objectId);
       await this.verifyAmenities(amenityIds, active);
       fields.hotelAmenities = amenityIds;
     }
-    let hotelTimezone: string | undefined;
+    if (
+      current.hotel.propertyClassification ===
+        PropertyClassification.BRAND_DEMO &&
+      (input.hotelAddress ||
+        input.hotelEmail ||
+        input.hotelPhone ||
+        input.hotelWebsite)
+    )
+      throw new BadRequestException(
+        'Fictional branches cannot claim a physical address or operational contact',
+      );
+    if (input.experienceSections !== undefined) {
+      if (!current.hotel.brandId)
+        throw new BadRequestException(
+          'Experience sections require a brand property',
+        );
+      if (
+        new Set(input.experienceSections.map(({ kind }) => kind)).size !==
+        input.experienceSections.length
+      )
+        throw new BadRequestException(
+          'Each experience section kind must be unique',
+        );
+      fields.experienceSections = await Promise.all(
+        input.experienceSections.map(async (section) => {
+          await validateHospitalityMedia(
+            this.media,
+            section.media ?? [],
+            'hotels',
+            current.hotel.hotelSlug,
+          );
+          return {
+            ...allowedUpdate(section, ['kind', 'title', 'description']),
+            media: section.media ?? [],
+            translations: translationsForInsert(
+              section.translations,
+              CATALOG_TEXT,
+            ),
+          };
+        }),
+      );
+    }
     if (
       !managerId &&
       (input.countryId !== undefined ||
@@ -405,14 +605,31 @@ export class HotelService {
       if (
         !destination.cityId.equals(current.hotel.cityId) ||
         !destination.countryId.equals(current.hotel.countryId)
-      )
+      ) {
         await protectReservedInventory(this.database, {
           hotelId: current.hotel._id,
         });
-      hotelTimezone = await this.destination(destination, active);
+        if (
+          current.hotel.propertyClassification !==
+            PropertyClassification.BRAND_DEMO &&
+          !input.hotelLocationSource &&
+          input.locationPrecision !== LocationPrecision.CITY_LEVEL
+        ) {
+          if (input.locationPrecision === LocationPrecision.EXACT)
+            throw new BadRequestException(
+              'Provide location evidence for the new destination',
+            );
+          fields.locationPrecision = LocationPrecision.UNSPECIFIED;
+          fields.hotelLocationSource = null;
+        }
+      }
+      await this.destination(destination, active);
       Object.assign(fields, destination);
     }
-    if (active) this.assertPublishable({ ...current.hotel, ...fields });
+    if (active) {
+      this.assertPublishable({ ...current.hotel, ...fields });
+      await this.assertBrandPublishable({ ...current.hotel, ...fields });
+    }
     await this.media.requireLocalImages(
       input.hotelImages ?? (active ? current.hotel.hotelImages : undefined),
       'hotels',
@@ -425,7 +642,52 @@ export class HotelService {
         input.translations,
         managerId ? HOTEL_MANAGER_TEXT : HOTEL_TEXT,
       ),
-      hotelTimezone,
+    );
+  }
+
+  private async assertBrandPublishable(hotel: HotelRecord) {
+    if (
+      hotel.propertyClassification === PropertyClassification.MANAGED_PROPERTY
+    )
+      throw new BadRequestException(
+        'Managed properties are reserved for a later release',
+      );
+    if (hotel.propertyClassification !== PropertyClassification.BRAND_DEMO)
+      return;
+    const brands = await this.database.getModel('HotelBrand', HotelBrandSchema);
+    if (
+      !hotel.brandId ||
+      !hotel.branch?.disclosure ||
+      !(await brands.exists({
+        _id: hotel.brandId,
+        status: BrandStatus.ACTIVE,
+        isFictional: true,
+      }))
+    )
+      throw new BadRequestException(
+        'A concept requires a public fictional brand and a concept disclosure',
+      );
+    const concepts =
+      hotel.experienceSections
+        ?.flatMap((section) => section.media)
+        .filter(
+          (image) =>
+            image.provenance ===
+            HospitalityMediaProvenance.AI_GENERATED_CONCEPT,
+        ) ?? [];
+    const gallery = hotel.hotelImages.flatMap(({ url }) => {
+      const source = concepts.find((image) => image.url === url);
+      return source ? [source] : [];
+    });
+    if (gallery.length !== hotel.hotelImages.length)
+      throw new BadRequestException(
+        'The concept gallery requires matching provenance for every image',
+      );
+    await validateHospitalityMedia(
+      this.media,
+      gallery,
+      'hotels',
+      hotel.hotelSlug,
     );
   }
 
@@ -459,15 +721,15 @@ export class HotelService {
       await protectReservedInventory(this.database, {
         hotelId: current.hotel._id,
       });
-    let hotelTimezone: string | undefined;
     if (next === HotelStatus.ACTIVE) {
       this.assertPublishable(current.hotel);
+      await this.assertBrandPublishable(current.hotel);
       await this.media.requireLocalImages(
         current.hotel.hotelImages,
         'hotels',
         current.hotel.hotelSlug,
       );
-      [hotelTimezone] = await Promise.all([
+      await Promise.all([
         this.destination(current.hotel, true),
         this.verifyAmenities(current.hotel.hotelAmenities, true),
         current.hotel.managerId
@@ -475,6 +737,6 @@ export class HotelService {
           : undefined,
       ]);
     }
-    return this.write(current, { $set: { hotelStatus: next } }, hotelTimezone);
+    return this.write(current, { $set: { hotelStatus: next } });
   }
 }

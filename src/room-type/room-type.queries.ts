@@ -1,3 +1,4 @@
+import { PropertyClassification } from '../hotel-brand/brand.enums.js';
 import { matchingDemoInventory } from '../room/demo-inventory.js';
 import type { Locale } from '../i18n/locale.js';
 import { localizedFields, localizedSearch } from '../i18n/translated-text.js';
@@ -63,8 +64,24 @@ export function publicRoomTypeRelations(): PipelineStage[] {
         localField: 'hotelId',
         foreignField: '_id',
         as: 'visibleHotel',
+        let: { demoRoom: { $eq: ['$isDemo', true] } },
         pipeline: [
-          { $match: { hotelStatus: HotelStatus.ACTIVE } },
+          {
+            $match: {
+              hotelStatus: HotelStatus.ACTIVE,
+              $expr: {
+                $or: [
+                  {
+                    $ne: [
+                      '$propertyClassification',
+                      PropertyClassification.BRAND_DEMO,
+                    ],
+                  },
+                  { $eq: ['$$demoRoom', true] },
+                ],
+              },
+            },
+          },
           ...publicDestinations(),
           { $project: { _id: 1 } },
         ],

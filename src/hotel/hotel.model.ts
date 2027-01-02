@@ -1,6 +1,16 @@
 import { HotelTranslations } from '../i18n/translation.model.js';
 import { Field, Float, ID, Int, ObjectType } from '@nestjs/graphql';
 import { CatalogPage, CatalogRecord } from '../common/catalog/catalog.model.js';
+import {
+  LocationPrecision,
+  PropertyClassification,
+} from '../hotel-brand/brand.enums.js';
+import {
+  HotelBranch,
+  HotelExperienceSection,
+  ManagedHotelBranch,
+  ManagedHotelExperienceSection,
+} from '../hotel-brand/brand.model.js';
 import { HotelStatus } from './hotel.enums.js';
 
 @ObjectType()
@@ -50,15 +60,28 @@ abstract class HotelFields extends CatalogRecord {
   @Field(() => HotelPolicies, { nullable: true })
   hotelPolicies?: HotelPolicies | null;
   @Field() hotelFeatured!: boolean;
+  @Field(() => PropertyClassification)
+  propertyClassification!: PropertyClassification;
+  @Field(() => LocationPrecision) locationPrecision!: LocationPrecision;
+  @Field(() => HotelLocation, { nullable: true })
+  mapLocation?: HotelLocation | null;
 }
 
 @ObjectType()
 export class Hotel extends HotelFields {
+  @Field(() => HotelBranch, { nullable: true }) branch?: HotelBranch | null;
+  @Field(() => [HotelExperienceSection])
+  experienceSections!: HotelExperienceSection[];
   @Field(() => Int) hotelStars!: number;
 }
 
 @ObjectType()
 export class ManagedHotel extends HotelFields {
+  @Field(() => ManagedHotelBranch, { nullable: true })
+  branch?: ManagedHotelBranch | null;
+  @Field(() => [ManagedHotelExperienceSection])
+  experienceSections!: ManagedHotelExperienceSection[];
+  @Field(() => String, { nullable: true }) hotelLocationSource?: string | null;
   @Field(() => Int, { nullable: true }) hotelStars?: number | null;
   @Field(() => HotelTranslations, { nullable: true })
   translations?: HotelTranslations;

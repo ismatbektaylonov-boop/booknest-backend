@@ -1,3 +1,9 @@
+import {
+  BrandStatus,
+  LocationPrecision,
+  PropertyClassification,
+} from '../hotel-brand/brand.enums.js';
+import { precisionOf, propertyClassification } from './property-location.js';
 import { InternalServerErrorException } from '@nestjs/common';
 import type { Locale } from '../i18n/locale.js';
 import {
@@ -19,6 +25,7 @@ export function hotelFilters(
   locale?: Locale,
 ) {
   return {
+    ...propertyFilters(input),
     ...(status && { hotelStatus: status }),
     ...(featured !== undefined && { hotelFeatured: featured }),
     ...(input.stars !== undefined && { hotelStars: input.stars }),
@@ -35,6 +42,21 @@ export function hotelFilters(
       [''],
       ['name', 'description'],
     ),
+  };
+}
+
+export function propertyFilters(input: {
+  brandId?: string;
+  propertyClassification?: PropertyClassification;
+}) {
+  return {
+    ...(input.brandId && { brandId: objectId(input.brandId) }),
+    ...(input.propertyClassification && {
+      propertyClassification:
+        input.propertyClassification === PropertyClassification.EXTERNAL_CATALOG
+          ? { $in: [null, PropertyClassification.EXTERNAL_CATALOG] }
+          : input.propertyClassification,
+    }),
   };
 }
 
@@ -67,7 +89,16 @@ export function withCity(
         pipeline: [
           ...(active ? [{ $match: { cityStatus: CatalogStatus.ACTIVE } }] : []),
           ...(!includeDetails
-            ? [{ $project: { cityTimezone: 1, countryId: 1 } }]
+            ? [
+                {
+                  $project: {
+                    cityTimezone: 1,
+                    countryId: 1,
+                    cityLongitude: 1,
+                    cityLatitude: 1,
+                  },
+                },
+              ]
             : []),
         ],
       },
@@ -82,7 +113,29 @@ export function withCity(
           },
         ]
       : []),
-    { $set: { hotelTimezone: { $first: '$city.cityTimezone' } } },
+    {
+      $set: {
+        hotelTimezone: { $first: '$city.cityTimezone' },
+        cityMarker: {
+          $cond: [
+            {
+              $and: [
+                { $isNumber: { $first: '$city.cityLongitude' } },
+                { $isNumber: { $first: '$city.cityLatitude' } },
+              ],
+            },
+            {
+              type: 'Point',
+              coordinates: [
+                { $first: '$city.cityLongitude' },
+                { $first: '$city.cityLatitude' },
+              ],
+            },
+            null,
+          ],
+        },
+      },
+    },
     ...(includeDetails
       ? [{ $set: { city: { $first: '$city' } } }]
       : [{ $unset: 'city' }]),
@@ -107,6 +160,7 @@ export function publicDestinations(
     },
   ];
   return [
+    ...publicPropertyBrand(),
     ...withCity(true, includeDetails),
     ...joins.flatMap<PipelineStage.FacetPipelineStage>(
       ({ collection, field, status, as }) => [
@@ -128,6 +182,56 @@ export function publicDestinations(
           : [{ $unset: as }]),
       ],
     ),
+  ];
+}
+
+export function publicPropertyBrand(): PipelineStage.FacetPipelineStage[] {
+  return [
+    {
+      $match: {
+        propertyClassification: {
+          $in: [
+            null,
+            PropertyClassification.EXTERNAL_CATALOG,
+            PropertyClassification.BRAND_DEMO,
+          ],
+        },
+      },
+    },
+    {
+      $lookup: {
+        from: 'hotelbrands',
+        localField: 'brandId',
+        foreignField: '_id',
+        pipeline: [
+          { $match: { status: BrandStatus.ACTIVE } },
+          { $project: { isFictional: 1 } },
+        ],
+        as: 'activePropertyBrand',
+      },
+    },
+    {
+      $match: {
+        $or: [
+          {
+            propertyClassification: {
+              $in: [null, PropertyClassification.EXTERNAL_CATALOG],
+            },
+            brandId: null,
+          },
+          {
+            propertyClassification: PropertyClassification.EXTERNAL_CATALOG,
+            'activePropertyBrand.isFictional': false,
+          },
+          {
+            propertyClassification: PropertyClassification.BRAND_DEMO,
+            'activePropertyBrand.isFictional': true,
+            'branch.disclosure': { $type: 'string', $ne: '' },
+          },
+        ],
+      },
+    },
+    { $unset: 'activePropertyBrand' },
   ];
 }
 
@@ -170,6 +274,7 @@ export function publicAmenities(
 
 export type HotelViewRecord = Omit<HotelRecord, 'revision'> & {
   hotelTimezone?: string | null;
+  cityMarker?: { type: string; coordinates: number[] } | null;
 };
 
 export function toHotel(record: HotelViewRecord) {
@@ -181,10 +286,28 @@ export function toHotel(record: HotelViewRecord) {
     managerId,
     hotelAmenities,
     hotelImages,
+    brandId,
+    branch,
+    cityMarker,
+    experienceSections,
     ...hotel
   } = record;
+  const locationPrecision = precisionOf(record);
   return {
     ...hotel,
+    propertyClassification: propertyClassification(
+      record.propertyClassification,
+    ),
+    locationPrecision,
+    mapLocation:
+      locationPrecision === LocationPrecision.CITY_LEVEL
+        ? cityMarker
+        : locationPrecision === LocationPrecision.EXACT
+          ? record.hotelLocation
+          : null,
+    branch:
+      brandId && branch ? { ...branch, brandId: brandId.toHexString() } : null,
+    experienceSections: experienceSections ?? [],
     _id: _id.toHexString(),
     countryId: countryId.toHexString(),
     cityId: cityId.toHexString(),
@@ -218,6 +341,27 @@ export function localizedHotel(record: HotelViewRecord, locale: Locale) {
   return {
     ...hotel,
     hotelStars,
+    hotelAddress:
+      hotel.propertyClassification === PropertyClassification.BRAND_DEMO
+        ? null
+        : hotel.hotelAddress,
+    hotelLocation:
+      hotel.locationPrecision === LocationPrecision.EXACT
+        ? hotel.hotelLocation
+        : null,
+    branch:
+      hotel.branch &&
+      localizedFields(hotel.branch, locale, {
+        architecture: 'architecture',
+        interior: 'interior',
+        disclosure: 'disclosure',
+      }),
+    experienceSections: hotel.experienceSections.map((section) =>
+      localizedFields(section, locale, {
+        name: 'title',
+        description: 'description',
+      }),
+    ),
     hotelPolicies: Object.keys(policies).length
       ? policies
       : hotel.hotelPolicies,

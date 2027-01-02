@@ -3,12 +3,13 @@ import { ConfigService } from '@nestjs/config';
 import type { Environment } from '../config/environment.js';
 import { LocalMediaStorage } from './local-media.storage.js';
 import { MediaController } from './media.controller.js';
-import { MediaResolver } from './media.resolver.js';
+import { HospitalityMediaResolver, MediaResolver } from './media.resolver.js';
 
 @Module({
   controllers: [MediaController],
   providers: [
     MediaResolver,
+    HospitalityMediaResolver,
     {
       provide: LocalMediaStorage,
       inject: [ConfigService],

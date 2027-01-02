@@ -2,6 +2,7 @@ import { isURL } from 'class-validator';
 
 export const PUBLIC_MEDIA_AREAS = [
   'hotels',
+  'brands',
   'rooms',
   'destinations',
   'categories',

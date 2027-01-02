@@ -7,6 +7,7 @@ import type { Request, Response } from 'express';
 import { AmenityModule } from './amenity/amenity.module.js';
 import { RoomModule } from './room/room.module.js';
 import { RoomTypeModule } from './room-type/room-type.module.js';
+import { HotelBrandModule } from './hotel-brand/brand.module.js';
 import { HotelModule } from './hotel/hotel.module.js';
 import { CountryModule } from './country/country.module.js';
 import { CityModule } from './city/city.module.js';
@@ -39,6 +40,7 @@ import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
     CategoryModule,
     AmenityModule,
     HotelModule,
+    HotelBrandModule,
     RoomTypeModule,
     RoomModule,
     SearchModule,

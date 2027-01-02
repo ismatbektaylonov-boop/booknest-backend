@@ -1,3 +1,4 @@
+import { PropertyClassification } from '../hotel-brand/brand.enums.js';
 import { demoInventoryFilter } from '../room/demo-inventory.js';
 import { LocalMediaStorage } from '../media/local-media.storage.js';
 import { protectReservedInventory } from '../inventory/reservation-protection.js';
@@ -202,6 +203,8 @@ export class RoomTypeService {
         roomCurrency,
         roomTypeSlug,
         hotelId,
+        ...(hotel.propertyClassification ===
+          PropertyClassification.BRAND_DEMO && { isDemo: true }),
         roomAmenities: amenityIds,
       };
       validateDetails({
@@ -333,6 +336,13 @@ export class RoomTypeService {
           session,
         );
       if (next === RoomTypeStatus.ACTIVE) {
+        if (
+          hotel.propertyClassification === PropertyClassification.BRAND_DEMO &&
+          current.isDemo !== true
+        )
+          throw new BadRequestException(
+            'Fictional properties require demo room types',
+          );
         validateDetails(current);
         assertPublishable(current);
         await this.media.requireLocalImages(
