@@ -108,6 +108,17 @@ describe('public local media route', () => {
     ).toBe(404);
   });
 
+  it('serves authorized assets from the public brand directory', async () => {
+    const brand = '/uploads/brands/sample/identity.webp';
+    expect(await storage.store(brand, image, integrity)).toBe('stored');
+    const response = await request(app.getHttpServer()).get(brand);
+    expect(response.status).toBe(200);
+    expect(response.headers['content-type']).toBe('image/webp');
+    await expect(
+      storage.requireLocalImages([{ url: brand }], 'brands', 'other'),
+    ).rejects.toThrow(/different catalog item/);
+  });
+
   it('rejects private files, encoded paths, symlinks, missing files, and damaged media', async () => {
     await storage.ensureDirectories();
     await mkdir(join(root, 'members', 'sample'));
